@@ -160,6 +160,15 @@ in Theorem 2 belongs to a path of the opposite family.
 Thus Lemma 3 applies whenever the intersection graph is
 2-vertex-connected.
 
+The path-intersection criterion is sufficient, not necessary. For
+$(a,b,u,v)=(3,4,2,3)$, so that $D=\{-3,-1,1,4\}$ and $Q=7$, the
+intersection graph has a leaf $P_0$ adjacent only to $N_1$ and hence
+has a cut vertex, while $H_6(D)$ is 2-vertex-connected. The latter
+is a finite, directly checkable 13-vertex example included in the
+[verifier](../experiments/P034_residue_path_certificate.py).
+Thus the intersection-graph criterion alone does not resolve
+the unrestricted gcd-one case.
+
 ## Divisible within-pair gaps
 
 **Theorem 4.** Suppose $u\mid v$ or $v\mid u$. Then, for every
