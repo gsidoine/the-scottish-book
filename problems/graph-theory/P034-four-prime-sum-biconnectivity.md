@@ -105,6 +105,42 @@ The four labels necessarily yield two negative and two nonnegative offsets. Put 
 
 If the proposed sufficient condition holds in general, the existing P033 prime-palette density theorem implies P034 for **every sufficiently large odd order**, not merely infinitely many odd orders. This is a conditional implication, not a resolution.
 
+## Exact connectivity and divisible-gap cases
+
+Write the offsets as $D=\{-a,-a+u,b-v,b\}$, where
+$a\ge u+1$, $b\ge v$ and $Q=a+b$.
+
+**Theorem.** The graph $H_m(D)$ has exactly
+
+$$
+\gcd(Q,u,v)
+$$
+
+connected components for every $m\ge Q-1$. Thus the gcd-one
+obstruction is also **sufficient for ordinary connectivity**,
+for arbitrary offset spans.
+
+**Divisible-gap theorem.** If one of the within-pair gaps $u,v$
+divides the other, then
+
+$$
+H_m(D)\text{ is 2-vertex-connected}
+\quad\Longleftrightarrow\quad
+\gcd(Q,u,v)=1\qquad(m\ge Q-1).
+$$
+
+Both statements have complete elementary proofs in the
+[residue-path theorem note](../../theorems/P034-residue-path-connectivity-and-divisible-gaps.md).
+The proof uses the Fine–Wilf connectivity principle for residue
+graphs and an intersection-of-paths criterion for absence of
+bridges. The equal-gap case $u=v=d$ is included for every $d\ge1$,
+with no bound on the span.
+
+The results do **not** settle the original prime-sum problem for
+all odd orders: the prime-label requirement is an additional
+arithmetic constraint, and the general critical-span case with
+neither within-pair gap dividing the other remains open.
+
 ## Remaining question
 
 It remains unknown whether $\kappa_2(n)=4$ for **every** odd $n\ge7$. The infinite-family theorem and the finite verification through $n=3001$ do not establish a uniform construction. A counterexample would be an odd order at which every four-prime palette has a cut vertex or is disconnected.
