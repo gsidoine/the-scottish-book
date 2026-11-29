@@ -236,7 +236,8 @@ remains open.
 The [independent finite verifier](../experiments/P034_residue_path_certificate.py)
 tests the component formula in 58,905 configurations with
 $Q\le35$, the equal-gap biconnectivity criterion in 59,730
-configurations with $Q\le90$, and 1,000 seeded larger-span
+configurations with $Q\le90$, the divisible-gap criterion in
+100,709 configurations with $Q\le52$, and 1,000 seeded larger-span
 component tests. The proofs above do not depend on these checks.
 
 The residue-incidence argument is a direct application of the
