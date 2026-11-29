@@ -101,8 +101,8 @@ $$
 
 This second subgraph likewise has $g$ connected classes, indexed
 by $t-i\equiv1-Q\pmod g$. Hence the combined graph joins the
-first family of residue classes by the translation $i\mapsto
-i+Q$ modulo $g$. Its number of connected components is
+first family of residue classes by the translation
+$i\mapsto i+Q$ modulo $g$. Its number of connected components is
 
 $$
 \gcd(g,Q)=\gcd(Q,u,v).
