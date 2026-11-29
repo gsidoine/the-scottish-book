@@ -155,10 +155,13 @@ For the graph $H_{Q-1}(D)$ every vertex has degree two or three:
 $A_k$ has both positive edges for $k\le a-2$, both negative
 edges for $k\ge a$, and one of each at $k=a-1$; a right
 vertex always has one extreme edge and at least one inner edge.
-Every endpoint of each negative or positive path described
-in Theorem 2 belongs to a path of the opposite family.
-Thus Lemma 3 applies whenever the intersection graph is
-2-vertex-connected.
+The negative paths have endpoints among
+$A_{a-u},\ldots,A_{a-1}$ and $B_b,\ldots,B_{b+u-1}$;
+the positive paths have endpoints among
+$B_{b-v},\ldots,B_{b-1}$ and $A_{a-1},\ldots,A_{a+v-2}$.
+All these endpoints lie in the vertex range of the opposite
+path family, so Lemma 3 applies whenever the intersection
+graph is 2-vertex-connected.
 
 The path-intersection criterion is sufficient, not necessary. For
 $(a,b,u,v)=(3,4,2,3)$, so that $D=\{-3,-1,1,4\}$ and $Q=7$, the
