@@ -122,6 +122,11 @@ def main():
     assert divisible == 100709
     print(f"Divisible-gap criterion: {divisible:,} configurations, all passed.")
 
+    # The incidence-graph criterion is sufficient but not necessary.
+    # (a,b,u,v)=(3,4,2,3) is biconnected although its incidence
+    # graph has a degree-one path vertex P_0.
+    assert biconnected(graph(3, 4, 2, 3))
+
     rng = Random(34)
     for _ in range(1000):
         Q = rng.randrange(91, 701)
