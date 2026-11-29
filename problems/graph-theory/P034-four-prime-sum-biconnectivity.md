@@ -3,8 +3,8 @@
 <!-- DOSSIER-SUMMARY -->
 > **Research question:** For every odd n≥7, do four distinct prime sums suffice to make the graph on [n] 2-vertex-connected?  
 > **Formulation:** candidate. **Novelty:** unverified; prime-sum connectivity predecessor.  
-> **Verified/known progress:** Four labels are optimal for infinitely many odd orders. An elementary arbitrary-span theorem gives 2-connectivity whenever either same-sign offset pair is consecutive; with fixed twin primes 269, 271 and bounded prime gaps it yields a proof of the infinite family without the previous residue certificate.  
-> **Finite evidence:** Elementary ear decomposition, with optional 31,980-case (limit 40) or 131,040-case (limit 64) exact checks; 1,498 odd orders through 3001; earlier 6,171-case arithmetic certificate and 211,587 critical-span graph checks.  
+> **Verified/known progress:** For four-offset graphs, exact component count gcd(Q,u,v) at every m≥Q−1; if either within-pair gap divides the other, 2-vertex-connectivity holds exactly when gcd=1. Four prime sums suffice infinitely often, while the universal P034 assertion remains open.  
+> **Finite evidence:** Self-contained residue-path proofs; 58,905 critical component tests, 59,730 equal-gap tests, 100,709 divisible-gap tests, 1,498 odd prime-sum orders through 3001, plus earlier 211,587 critical-span checks.  
 > **Symbolic prize:** A Coffee (symbolic) — A construction using four prime sums for every odd order at least seven, or an exceptional order.  
 > **Navigation:** [Full problem catalogue](../../README.md#problem-catalogue) · [Status and scope](../../README.md#status-and-scope) · [Literature and audits](../../README.md#literature-and-audits)
 <!-- /DOSSIER-SUMMARY -->
@@ -104,6 +104,42 @@ The four labels necessarily yield two negative and two nonnegative offsets. Put 
 **Bounded-span theorem (computer-assisted).** If $Q\le50$ and the three offset differences have gcd one, the graph is 2-vertex-connected for **every $m\ge Q-1$**. Its exact [finite certificate](../../experiments/P034_critical_span_certificate.py) verifies all $211{,}587$ qualifying quadruples at the critical size; the extension proposition then covers arbitrarily large $m$. The general critical-span assertion for $Q>50$ remains unproved. There is also an [elementary arbitrary-span family](../../theorems/P034-four-offset-graph-reduction.md#an-unbounded-span-family): for every $a\ge2$ and $e\ge0$, the offsets $\{-a,-a+1,e,e+1\}$ give a 2-vertex-connected graph for all $m\ge a+e$. The proof constructs a cycle through all but one vertex and attaches the remaining vertex to two points of that cycle. This strengthens the earlier finite test of 47,162 width-parameter patterns and does not resolve P034 for all odd $n$.
 
 If the proposed sufficient condition holds in general, the existing P033 prime-palette density theorem implies P034 for **every sufficiently large odd order**, not merely infinitely many odd orders. This is a conditional implication, not a resolution.
+
+## Exact connectivity and divisible-gap cases
+
+Write the offsets as $D=\{-a,-a+u,b-v,b\}$, where
+$a\ge u+1$, $b\ge v$ and $Q=a+b$.
+
+**Theorem.** The graph $H_m(D)$ has exactly
+
+$$
+\gcd(Q,u,v)
+$$
+
+connected components for every $m\ge Q-1$. Thus the gcd-one
+obstruction is also **sufficient for ordinary connectivity**,
+for arbitrary offset spans.
+
+**Divisible-gap theorem.** If one of the within-pair gaps $u,v$
+divides the other, then
+
+$$
+H_m(D)\text{ is 2-vertex-connected}
+\quad\Longleftrightarrow\quad
+\gcd(Q,u,v)=1\qquad(m\ge Q-1).
+$$
+
+Both statements have complete elementary proofs in the
+[residue-path theorem note](../../theorems/P034-residue-path-connectivity-and-divisible-gaps.md).
+The proof uses the Fine–Wilf connectivity principle for residue
+graphs and an intersection-of-paths criterion for absence of
+bridges. The equal-gap case $u=v=d$ is included for every $d\ge1$,
+with no bound on the span.
+
+The results do **not** settle the original prime-sum problem for
+all odd orders: the prime-label requirement is an additional
+arithmetic constraint, and the general critical-span case with
+neither within-pair gap dividing the other remains open.
 
 ## Remaining question
 

@@ -42,6 +42,33 @@ Both the sign pattern and the gcd-one condition are necessary. They are not suff
 
 The bipartite incidence matrix of $H_m(D)$ has four constant diagonals. Closely related literature includes S. Nicoloso and U. Pietropaoli, [*Bipartite finite Toeplitz graphs*](https://doi.org/10.1016/j.dam.2013.05.020), *Discrete Applied Mathematics* **165** (2014), 233–244, and S. Akbari, S. Hossein Ghorban, S. Malik and S. Qajar, [*Conditions for regularity and for 2-connectivity of Toeplitz graphs*](https://combinatorialpress.com/um/vol110/), *Utilitas Mathematica* **110** (2019), 305–314. The standard finite Toeplitz graph uses undirected absolute differences; $H_m(D)$ uses a rectangular bipartite incidence matrix with signed offsets. No equivalence with the present critical-span assertion has been established. Neither the change of coordinates nor the general theory of Toeplitz graphs is claimed as new.
 
+## Exact component count and divisible-gap theorem
+
+The [residue-path decomposition](P034-residue-path-connectivity-and-divisible-gaps.md)
+establishes, for every signed four-offset set
+$D=\{-a,-a+u,b-v,b\}$ with $a\ge u+1$ and $b\ge v$,
+
+$$
+\boxed{c(H_m(D))=\gcd(a+b,u,v)\qquad(m\ge a+b-1).}
+$$
+
+Thus the gcd-one condition is **necessary and sufficient for
+ordinary connectivity** throughout the critical-and-larger range.
+The proof applies a self-contained Fine–Wilf residue-incidence lemma
+to the intersections of two arithmetic path families.
+
+The same argument proves the full **2-vertex-connectivity**
+criterion whenever $u\mid v$ or $v\mid u$:
+
+$$
+H_m(D)\text{ is 2-vertex-connected}
+\iff \gcd(a+b,u,v)=1,\qquad m\ge a+b-1.
+$$
+
+This includes arbitrarily large offset spans for which neither
+within-pair gap is one. The unrestricted case of nondivisible gaps
+still requires exclusion of bridges, and remains unproved.
+
 ## Extension stability
 
 Write $D=\{d_1,d_2,d_3,d_4\}$ with
