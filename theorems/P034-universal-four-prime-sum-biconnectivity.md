@@ -1,6 +1,6 @@
 # Four prime sums suffice for 2-connectivity at every odd order
 
-**Status:** unconditional computer-assisted proof of P034; historical priority unverified. The sharper critical-span conjecture for arbitrary integer offsets remains open.
+**Status:** unconditional computer-assisted proof of P034; historical priority unverified. The sharper [critical-span theorem](P034-finite-offset-biconnectivity.md) has a separate elementary proof.
 
 For a finite set $S$ of primes, let $G_n(S)$ have vertices $1,\ldots,n$, with distinct vertices $x,y$ adjacent when $x+y\in S$. Let $\kappa_2(n)$ be the smallest cardinality of $S$ for which this graph is 2-vertex-connected, when such a set exists.
 
@@ -152,7 +152,7 @@ For every odd $n\ge5$, vertex $1$ and vertex $n$ need at least two incident labe
 
 ## 5. Scope and references
 
-The prime-sum theorem is resolved internally with an explicit finite certificate. The sharper integer-offset conjecture, asking for the same 2-connectivity criterion already at $m=Q-1$, is not resolved by Theorem 3.
+The prime-sum theorem is resolved internally with an explicit finite certificate. The sharper integer-offset conjecture, asking for the same 2-connectivity criterion already at $m=Q-1$, is not resolved by Theorem 3, but is established independently by the later [parity theorem](P034-finite-offset-biconnectivity.md).
 
 Related work includes:
 
