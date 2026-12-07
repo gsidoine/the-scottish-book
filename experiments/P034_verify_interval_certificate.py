@@ -2,8 +2,9 @@
 """Check the exact interval certificate for four prime sums (P034).
 
 For every odd n in a certified interval [lo,hi], the four labels satisfy
-p<q<=n<r<s, n-1>=3*(s-p), and the P033 triple connectivity bound.
-The six-cycle lemma in the theorem supplies 2-vertex-connectivity.
+p<q<=n<r<s, n-1>=3*(s-p), and gcd-one half-differences.
+The four-offset component theorem and six-cycle lemma supply connectivity
+and 2-vertex-connectivity, respectively.
 This verifier uses integer arithmetic and trial division only.
 """
 import csv
@@ -31,7 +32,7 @@ def main():
             assert all(x % 2 and prime(x) for x in (p,q,r,s))
             assert gcd((q-p)//2, (r-p)//2) == 1
             assert lo-1 >= 3*(s-p)
-            # Linear inequalities for the P033 three-label lemma at both extremes.
+            # Redundant endpoint bounds retained for comparison with P033.
             assert lo >= 5*(r-lo)-2
             assert hi >= 5*(hi-p)-2
             expected = hi + 2
