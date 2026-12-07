@@ -169,8 +169,7 @@ intersection graph has a leaf $P_0$ adjacent only to $N_1$ and hence
 has a cut vertex, while $H_6(D)$ is 2-vertex-connected. The latter
 is a finite, directly checkable 13-vertex example included in the
 [verifier](../experiments/P034_residue_path_certificate.py).
-Thus the intersection-graph criterion alone does not resolve
-the unrestricted gcd-one case.
+Thus the intersection-graph criterion alone does not resolve the unrestricted gcd-one case. The later [parity theorem](P034-finite-offset-biconnectivity.md) resolves it by a different argument.
 
 ## Divisible within-pair gaps
 
@@ -237,9 +236,7 @@ $$
 for every $m\ge a+b-1$. The case $d>1$ covers arbitrarily
 large spans with neither pair of offsets consecutive.
 
-The restriction that one within-pair gap divides the other is
-only a sufficient *family condition*, not an assertion that
-the unrestricted gcd-one problem has been resolved. The
+The divisible-gap result is a special case of the later [finite-offset theorem](P034-finite-offset-biconnectivity.md), which resolves the unrestricted gcd-one problem. The
 [original four-prime-sum problem](P034-universal-four-prime-sum-biconnectivity.md)
 is resolved independently by the long-interval six-cycle theorem and a finite certificate.
 

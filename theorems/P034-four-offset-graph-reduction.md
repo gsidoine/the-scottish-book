@@ -66,8 +66,7 @@ H_m(D)\text{ is 2-vertex-connected}
 $$
 
 This includes arbitrarily large offset spans for which neither
-within-pair gap is one. The unrestricted case of nondivisible gaps
-still requires exclusion of bridges, and remains unproved.
+within-pair gap is one. The unrestricted case is now resolved by the [finite-offset parity theorem](P034-finite-offset-biconnectivity.md).
 
 ## Extension stability
 
@@ -190,15 +189,19 @@ kernel.
 
 The [six-cycle theorem](P034-universal-four-prime-sum-biconnectivity.md#2-long-interval-2-connectivity) proves that each connected component is 2-vertex-connected whenever $m\ge3Q$. Combining it with the exact component formula proves the gcd-one characterization in that range. Together with effective prime estimates and exact finite certificates, this resolves P034 at every odd order at least seven, independently of the following sharper conjecture.
 
-## Structural conjecture
+<a id="structural-conjecture"></a>
 
-**Critical-span conjecture (unproved).** For every four integers $d_1<d_2<0\le d_3<d_4$ whose differences have gcd one, is $H_{Q-1}(D)$ 2-vertex-connected, where $Q=d_4-d_1$?
+## Critical-span theorem
 
-By the extension proposition this would also hold for every $m\ge Q-1$. It is stronger than the earlier sufficient-condition candidate $m\ge2W-1$ when $D\subseteq[-W,W]$, because $Q\le2W$. No proof or counterexample for arbitrary $Q$ is established here.
+**Critical-span theorem.** For every four integers $d_1<d_2<0\le d_3<d_4$ whose differences have gcd one, $H_{Q-1}(D)$ is 2-vertex-connected, where $Q=d_4-d_1$.
 
-## Consequence if the criterion holds
+By the extension proposition this would also hold for every $m\ge Q-1$. It is stronger than the earlier sufficient-condition candidate $m\ge2W-1$ when $D\subseteq[-W,W]$, because $Q\le2W$. The [parity proof](P034-finite-offset-biconnectivity.md) establishes this for arbitrary spans and extends it to all finite offset sets with at least two offsets on each side of zero.
 
-**Proposition 3 (conditional).** The four-offset criterion, together with the established [P033 prime-palette density theorem](P033-prime-palette-density-and-reflection-criterion.md), implies that four distinct prime sums make $G_n(S)$ 2-vertex-connected for every sufficiently large odd $n$.
+<a id="consequence-if-the-criterion-holds"></a>
+
+## Consequence for prime sums
+
+**Proposition 3.** The four-offset criterion, together with the established [P033 prime-palette density theorem](P033-prime-palette-density-and-reflection-criterion.md), implies that four distinct prime sums make $G_n(S)$ 2-vertex-connected for every sufficiently large odd $n$.
 
 **Proof.** Fix $0<\delta<1/5$. The P033 density theorem gives, for every sufficiently large odd $n$, primes $p<q<n<r$, each within $\delta n$ of $n$, with
 
@@ -212,6 +215,6 @@ $$
 W<\frac{\delta n}{2}+1,\qquad m=\frac{n-1}{2}\ge2W-1
 $$
 
-for sufficiently large $n$. The proposed four-offset criterion therefore gives 2-vertex-connectivity. $\square$
+for sufficiently large $n$. The four-offset theorem therefore gives 2-vertex-connectivity. $\square$
 
-The critical-span criterion remains unproved. The prime-sum problem itself is resolved by the [long-interval six-cycle theorem and finite certificate](P034-universal-four-prime-sum-biconnectivity.md), without that hypothesis. The previously established [infinite-family theorem](P034-infinitely-many-four-prime-biconnected.md) is also independent of the critical-span conjecture.
+The critical-span criterion is now proved. The prime-sum problem itself is resolved by the [long-interval six-cycle theorem and finite certificate](P034-universal-four-prime-sum-biconnectivity.md), without that hypothesis. The previously established [infinite-family theorem](P034-infinitely-many-four-prime-biconnected.md) is also independent of the critical-span conjecture.

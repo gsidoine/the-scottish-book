@@ -2,9 +2,9 @@
 
 <!-- DOSSIER-SUMMARY -->
 > **Research question:** For every odd n≥7, do four distinct prime sums suffice to make the graph on [n] 2-vertex-connected?  
-> **Formulation:** proved internally. **Novelty:** historical priority unverified; exact all-odd-order theorem with effective prime estimates and a finite certificate; related prime-sum and Toeplitz graph literature.  
-> **Verified/known progress:** Four distinct prime sums are necessary and sufficient for 2-vertex-connectivity at every odd order n≥7; the long-interval six-cycle theorem bypasses the still-open critical-span offset conjecture.  
-> **Finite evidence:** Elementary six-cycle proof; effective P033 prime-triple proposition above 10^10; 1,498 exact small-order checks and 108 exact palette intervals covering odd orders 3,003–11,057,258,195; not yet Lean-formalized.  
+> **Formulation:** proved internally. **Novelty:** historical priority unverified; sharp finite-offset theorem; related Toeplitz, Hankel and periodicity literature.  
+> **Verified/known progress:** Four prime sums are optimal at every odd order n≥7; the sharp critical-span theorem classifies all components of finite signed-offset graphs by a gcd and proves each is 2-vertex-connected.  
+> **Finite evidence:** Elementary parity proof for the general offset theorem, without computation; original prime-sum proof uses effective estimates, 1,498 small-order checks and 108 exact interval palettes; not yet Lean-formalized.  
 > **Symbolic prize:** A Coffee (symbolic) — A construction using four prime sums for every odd order at least seven, or an exceptional order.  
 > **Navigation:** [Full problem catalogue](../../README.md#problem-catalogue) · [Status and scope](../../README.md#status-and-scope) · [Literature and audits](../../README.md#literature-and-audits)
 <!-- /DOSSIER-SUMMARY -->
@@ -29,7 +29,11 @@ $$
 
 The [complete proof](../../theorems/P034-universal-four-prime-sum-biconnectivity.md) proves an elementary six-cycle criterion for every four-offset graph with $m\ge3Q$, where $Q$ is the offset span. It combines this with the effective P033 prime-triple proposition and two exact finite certificates: the 1,498 small odd orders and [108 interval palettes](../../experiments/P034_palette_intervals.csv), covering every odd order from 3,003 through 11,057,258,195. This resolves the original problem without requiring the stronger critical-span conjecture.
 
-The partial results below are retained for their independent structural content and earlier proof methods.
+## Sharp finite-offset theorem
+
+The [elementary parity proof](../../theorems/P034-finite-offset-biconnectivity.md) resolves the stronger structural conjecture. Let $D$ contain at least two negative and two nonnegative integers, let $Q=\max D-\min D$ and $h=\gcd\{t-\min D:t\in D\}$. For every $m\ge Q-1$, the graph $H_m(D)$ has exactly $h$ residue components, each 2-vertex-connected. The bound is sharp for every $Q\ge3$. No finite computation is needed for this structural theorem.
+
+The earlier results below are retained for their independent structural content and proof methods.
 
 ## Rigorous baseline: four are necessary for odd n
 
@@ -95,7 +99,7 @@ The finite check establishes precisely the stated range; it is not a universal p
 
 The complete prime-sum graph and its Hamiltonian questions have an established literature, including [Chen–Fu–Guo (2021)](https://doi.org/10.1007/s00373-020-02241-1) and [Croot–Jin (2026)](https://doi.org/10.1007/s00373-025-02999-2). The existing [P033](P033-prime-sum-three-palette.md) deals with **connectivity** using three labels; that does not imply 2-vertex-connectivity. The established even-order construction of Chen–Fu–Guo yields the infinite family above, but does not settle every odd order. In particular, central three-sum palettes with one sum above n typically give vertex n degree one.
 
-The remaining question concerns the *sparse-label 2-vertex-connectivity extremum*; the prime-sum graph itself is an established object. A specialist priority check against rainbow/Hamiltonian prime-set literature remains mandatory.
+The original question concerns the *sparse-label 2-vertex-connectivity extremum*; the prime-sum graph itself is an established object. A specialist priority check against rainbow/Hamiltonian prime-set literature remains mandatory.
 
 ## Interval-reflection reduction
 
@@ -113,9 +117,9 @@ $$
 
 The four labels necessarily yield two negative and two nonnegative offsets. Put $Q=d_4-d_1$. The [extension proposition](../../theorems/P034-four-offset-graph-reduction.md#extension-stability) proves that, once $H_m(D)$ is 2-vertex-connected for any $m\ge Q-1$, it remains so for every larger $m$. Thus the statement for all $m\ge Q-1$ is equivalent to its critical case $m=Q-1$.
 
-**Bounded-span theorem (computer-assisted).** If $Q\le50$ and the three offset differences have gcd one, the graph is 2-vertex-connected for **every $m\ge Q-1$**. Its exact [finite certificate](../../experiments/P034_critical_span_certificate.py) verifies all $211{,}587$ qualifying quadruples at the critical size; the extension proposition then covers arbitrarily large $m$. The general critical-span assertion for $Q>50$ remains unproved. There is also an [elementary arbitrary-span family](../../theorems/P034-four-offset-graph-reduction.md#an-unbounded-span-family): for every $a\ge2$ and $e\ge0$, the offsets $\{-a,-a+1,e,e+1\}$ give a 2-vertex-connected graph for all $m\ge a+e$. The proof constructs a cycle through all but one vertex and attaches the remaining vertex to two points of that cycle. This strengthens the earlier finite test of 47,162 width-parameter patterns and does not resolve P034 for all odd $n$.
+**Bounded-span theorem (computer-assisted).** If $Q\le50$ and the three offset differences have gcd one, the graph is 2-vertex-connected for **every $m\ge Q-1$**. Its exact [finite certificate](../../experiments/P034_critical_span_certificate.py) verifies all $211{,}587$ qualifying quadruples at the critical size; the extension proposition then covers arbitrarily large $m$. The general assertion now follows from the sharp finite-offset theorem. There is also an [elementary arbitrary-span family](../../theorems/P034-four-offset-graph-reduction.md#an-unbounded-span-family): for every $a\ge2$ and $e\ge0$, the offsets $\{-a,-a+1,e,e+1\}$ give a 2-vertex-connected graph for all $m\ge a+e$. The proof constructs a cycle through all but one vertex and attaches the remaining vertex to two points of that cycle. This strengthens the earlier finite test of 47,162 width-parameter patterns and does not resolve P034 for all odd $n$.
 
-If the proposed sufficient condition holds in general, the existing P033 prime-palette density theorem implies P034 for **every sufficiently large odd order**, not merely infinitely many odd orders. This earlier conditional implication has been superseded for P034 by the unconditional long-interval theorem; the critical-span hypothesis itself remains open.
+If the proposed sufficient condition holds in general, the existing P033 prime-palette density theorem implies P034 for **every sufficiently large odd order**, not merely infinitely many odd orders. The implication is now unconditional; the original all-order proof remains independent of the sharper theorem.
 
 ## Exact connectivity and divisible-gap cases
 
@@ -148,7 +152,7 @@ graphs and an intersection-of-paths criterion for absence of
 bridges. The equal-gap case $u=v=d$ is included for every $d\ge1$,
 with no bound on the span.
 
-These residue-path results do not on their own settle the prime-label requirement. The general critical-span case with neither within-pair gap dividing the other remains open.
+These residue-path results do not on their own settle the prime-label requirement. The parity proof now covers all within-pair gaps.
 
 ## Cubic kernels and finite reduction at fixed gaps
 
@@ -172,15 +176,15 @@ verifies all $318{,}150$ gcd-one representative configurations
 with $1\le u,v\le24$. Hence for these gap sizes,
 the critical graph is 2-vertex-connected **for every permissible
 $a,b$ with gcd one**, including arbitrarily large offset spans.
-The general case with unbounded $u,v$ remains open.
+The parity proof now covers unbounded gaps.
 
 The same structural note exhibits a critical graph on 13 vertices
 whose cubic kernel is the Petersen graph. Since that kernel is
 non-Hamiltonian, Hamiltonicity of all cubic kernels is not a
 possible route to the general conjecture.
 
-## Remaining structural question
+## Status of the structural theorem
 
-The original P034 problem is resolved internally. For arbitrary integer offsets with two negative and two nonnegative labels and gcd-one differences, it remains open whether 2-vertex-connectivity holds at the critical size $m=Q-1$, rather than at the sufficient bound $m\ge3Q$ established above.
+Both the original P034 problem and the critical-span structural conjecture are resolved internally. The latter extends to arbitrary finite offset sets with at least two offsets of each sign; every residue component is 2-vertex-connected at the sharp threshold.
 
 Historical novelty of the universal prime-sum theorem and the structural results requires specialist comparison with prime-sum Hamiltonicity and bounded-label graph constructions. The universal theorem has not been formalized in Lean or submitted as a manuscript.
