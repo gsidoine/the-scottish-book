@@ -1022,9 +1022,9 @@
       "file": "problems/graph-theory/P034-four-prime-sum-biconnectivity.md",
       "question": "For every odd n≥7, do four distinct prime sums suffice to make the graph on [n] 2-vertex-connected?",
       "status": "proved internally",
-      "novelty": "historical priority unverified; exact all-odd-order theorem with effective prime estimates and a finite certificate; related prime-sum and Toeplitz graph literature",
-      "result": "Four distinct prime sums are necessary and sufficient for 2-vertex-connectivity at every odd order n≥7; the long-interval six-cycle theorem bypasses the still-open critical-span offset conjecture",
-      "verification": "Elementary six-cycle proof; effective P033 prime-triple proposition above 10^10; 1,498 exact small-order checks and 108 exact palette intervals covering odd orders 3,003–11,057,258,195; not yet Lean-formalized",
+      "novelty": "historical priority unverified; sharp finite-offset theorem; related Toeplitz, Hankel and periodicity literature",
+      "result": "Four prime sums are optimal at every odd order n≥7; the sharp critical-span theorem classifies all components of finite signed-offset graphs by a gcd and proves each is 2-vertex-connected",
+      "verification": "Elementary parity proof for the general offset theorem, without computation; original prime-sum proof uses effective estimates, 1,498 small-order checks and 108 exact interval palettes; not yet Lean-formalized",
       "sources": [
         {
           "name": "Chen–Fu–Guo (2021), Hamiltonicity in Prime Sum Graphs",
