@@ -2,14 +2,14 @@
 
 <!-- DOSSIER-SUMMARY -->
 > **Research question:** For every odd n≥7, do four distinct prime sums suffice to make the graph on [n] 2-vertex-connected?  
-> **Formulation:** candidate. **Novelty:** unverified; prime-sum connectivity predecessor.  
-> **Verified/known progress:** The critical four-offset graph has a cubic kernel on 2(u+v−1) vertices, periodic under explicit parameter shifts. Every gcd-one configuration with 1≤u,v≤24 is 2-vertex-connected for all permissible spans; the unrestricted P034 conjecture remains open.  
-> **Finite evidence:** Complete kernel-periodicity proof, exact Petersen-kernel example and 318,150 gcd-one representative graph checks (386,976 total, u,v≤24); previous component, divisible-gap and prime-sum certificates retained.  
+> **Formulation:** proved internally. **Novelty:** historical priority unverified; exact all-odd-order theorem with effective prime estimates and a finite certificate; related prime-sum and Toeplitz graph literature.  
+> **Verified/known progress:** Four distinct prime sums are necessary and sufficient for 2-vertex-connectivity at every odd order n≥7; the long-interval six-cycle theorem bypasses the still-open critical-span offset conjecture.  
+> **Finite evidence:** Elementary six-cycle proof; effective P033 prime-triple proposition above 10^10; 1,498 exact small-order checks and 108 exact palette intervals covering odd orders 3,003–11,057,258,195; not yet Lean-formalized.  
 > **Symbolic prize:** A Coffee (symbolic) — A construction using four prime sums for every odd order at least seven, or an exceptional order.  
 > **Navigation:** [Full problem catalogue](../../README.md#problem-catalogue) · [Status and scope](../../README.md#status-and-scope) · [Literature and audits](../../README.md#literature-and-audits)
 <!-- /DOSSIER-SUMMARY -->
 
-**Area:** graph theory and number theory. **Status:** candidate; an infinite family is proved, while the all-odd-order assertion and its historical priority remain unresolved.
+**Area:** graph theory and number theory. **Status:** proved internally by an unconditional computer-assisted proof; historical priority unverified.
 
 ## The question
 
@@ -18,6 +18,18 @@ For a set $S$ of odd primes, let $G_n(S)$ have vertex set $[n]$, with an edge be
 **P034.** For every odd $n\ge7$, can four distinct prime sums make $G_n(S)$ 2-vertex-connected?
 
 Equivalently, does the minimum number $\kappa_2(n)$ of prime sums giving 2-vertex-connectivity equal **four for every odd $n\ge7$**?
+
+## Universal theorem
+
+For every odd integer $n\ge7$,
+
+$$
+\boxed{\kappa_2(n)=4.}
+$$
+
+The [complete proof](../../theorems/P034-universal-four-prime-sum-biconnectivity.md) proves an elementary six-cycle criterion for every four-offset graph with $m\ge3Q$, where $Q$ is the offset span. It combines this with the effective P033 prime-triple proposition and two exact finite certificates: the 1,498 small odd orders and [108 interval palettes](../../experiments/P034_palette_intervals.csv), covering every odd order from 3,003 through 11,057,258,195. This resolves the original problem without requiring the stronger critical-span conjecture.
+
+The partial results below are retained for their independent structural content and earlier proof methods.
 
 ## Rigorous baseline: four are necessary for odd n
 
@@ -60,7 +72,7 @@ give a 2-vertex-connected $G_n(S)$ for all sufficiently large such
 $n$. The proof uses the unconditional Polymath8b prime-gap theorem
 and the explicit spanning ear construction. It does **not** use the
 6,171-case modular certificate from the earlier independent proof.
-The all-odd-order assertion remains open.
+This infinite-family argument is independent of the later universal theorem.
 
 ## Finite evidence and witness method
 
@@ -103,7 +115,7 @@ The four labels necessarily yield two negative and two nonnegative offsets. Put 
 
 **Bounded-span theorem (computer-assisted).** If $Q\le50$ and the three offset differences have gcd one, the graph is 2-vertex-connected for **every $m\ge Q-1$**. Its exact [finite certificate](../../experiments/P034_critical_span_certificate.py) verifies all $211{,}587$ qualifying quadruples at the critical size; the extension proposition then covers arbitrarily large $m$. The general critical-span assertion for $Q>50$ remains unproved. There is also an [elementary arbitrary-span family](../../theorems/P034-four-offset-graph-reduction.md#an-unbounded-span-family): for every $a\ge2$ and $e\ge0$, the offsets $\{-a,-a+1,e,e+1\}$ give a 2-vertex-connected graph for all $m\ge a+e$. The proof constructs a cycle through all but one vertex and attaches the remaining vertex to two points of that cycle. This strengthens the earlier finite test of 47,162 width-parameter patterns and does not resolve P034 for all odd $n$.
 
-If the proposed sufficient condition holds in general, the existing P033 prime-palette density theorem implies P034 for **every sufficiently large odd order**, not merely infinitely many odd orders. This is a conditional implication, not a resolution.
+If the proposed sufficient condition holds in general, the existing P033 prime-palette density theorem implies P034 for **every sufficiently large odd order**, not merely infinitely many odd orders. This earlier conditional implication has been superseded for P034 by the unconditional long-interval theorem; the critical-span hypothesis itself remains open.
 
 ## Exact connectivity and divisible-gap cases
 
@@ -136,10 +148,7 @@ graphs and an intersection-of-paths criterion for absence of
 bridges. The equal-gap case $u=v=d$ is included for every $d\ge1$,
 with no bound on the span.
 
-The results do **not** settle the original prime-sum problem for
-all odd orders: the prime-label requirement is an additional
-arithmetic constraint, and the general critical-span case with
-neither within-pair gap dividing the other remains open.
+These residue-path results do not on their own settle the prime-label requirement. The general critical-span case with neither within-pair gap dividing the other remains open.
 
 ## Cubic kernels and finite reduction at fixed gaps
 
@@ -170,8 +179,8 @@ whose cubic kernel is the Petersen graph. Since that kernel is
 non-Hamiltonian, Hamiltonicity of all cubic kernels is not a
 possible route to the general conjecture.
 
-## Remaining question
+## Remaining structural question
 
-It remains unknown whether $\kappa_2(n)=4$ for **every** odd $n\ge7$. The infinite-family theorem and the finite verification through $n=3001$ do not establish a uniform construction. A counterexample would be an odd order at which every four-prime palette has a cut vertex or is disconnected.
+The original P034 problem is resolved internally. For arbitrary integer offsets with two negative and two nonnegative labels and gcd-one differences, it remains open whether 2-vertex-connectivity holds at the critical size $m=Q-1$, rather than at the sufficient bound $m\ge3Q$ established above.
 
-Historical novelty of the universal conjecture requires further specialist comparison with prime-sum Hamiltonicity and bounded-label graph constructions.
+Historical novelty of the universal prime-sum theorem and the structural results requires specialist comparison with prime-sum Hamiltonicity and bounded-label graph constructions. The universal theorem has not been formalized in Lean or submitted as a manuscript.

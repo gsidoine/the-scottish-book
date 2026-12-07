@@ -118,6 +118,9 @@ jobs:
       - name: Verify P034 cubic periodicity and bounded gap rectangles through 24
         run: python experiments/P034_cubic_kernel_rectangle.py --max-gap 24
 
+      - name: Verify P034 universal prime-palette interval certificate
+        run: python experiments/P034_verify_interval_certificate.py
+
       - name: Verify P036 Pasch overlap rank conditions
         run: python experiments/P036_pasch_overlap_ranks.py
 
