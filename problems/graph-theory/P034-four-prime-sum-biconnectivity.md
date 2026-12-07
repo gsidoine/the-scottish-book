@@ -141,6 +141,35 @@ all odd orders: the prime-label requirement is an additional
 arithmetic constraint, and the general critical-span case with
 neither within-pair gap dividing the other remains open.
 
+## Cubic kernels and finite reduction at fixed gaps
+
+For $D=\{-a,-a+u,b-v,b\}$, the critical graph on $2(a+b)-1$
+vertices has exactly $2(u+v-1)$ degree-three vertices and all
+other vertices have degree two. When $\gcd(a+b,u,v)=1$, suppressing
+the degree-two vertices gives a connected cubic multigraph;
+the original graph is 2-vertex-connected exactly when this
+kernel has no bridges.
+
+The [periodicity lemma](../../theorems/P034-cubic-kernels-and-periodicity.md)
+reduces every fixed-gap pair $(u,v)$ to the finite rectangle
+
+$$
+u+1\le a\le2u+v-1,\qquad
+v\le b\le2v+u-2.
+$$
+
+An exact [certificate](../../experiments/P034_cubic_kernel_rectangle.py)
+verifies all $318{,}150$ gcd-one representative configurations
+with $1\le u,v\le24$. Hence for these gap sizes,
+the critical graph is 2-vertex-connected **for every permissible
+$a,b$ with gcd one**, including arbitrarily large offset spans.
+The general case with unbounded $u,v$ remains open.
+
+The same structural note exhibits a critical graph on 13 vertices
+whose cubic kernel is the Petersen graph. Since that kernel is
+non-Hamiltonian, Hamiltonicity of all cubic kernels is not a
+possible route to the general conjecture.
+
 ## Remaining question
 
 It remains unknown whether $\kappa_2(n)=4$ for **every** odd $n\ge7$. The infinite-family theorem and the finite verification through $n=3001$ do not establish a uniform construction. A counterexample would be an odd order at which every four-prime palette has a cut vertex or is disconnected.
