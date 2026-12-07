@@ -134,10 +134,11 @@ For (b), the nonnegative paths correspond exactly under
 $A_k\mapsto A_k$, $B_j\mapsto B_{j+u}$.
 The negative paths gain a two-edge stretch. Along any such
 path, the $A$-type degree-three vertices have index at
-most $a+v-2$, whereas every $B$-type degree-three
-vertex has index $j\ge b-v\ge v-1$ and occurs after
-$A_{a+j}$, whose index is at least $a+v-1$.
-Thus all $A$-type degree-three vertices precede the
+most $a+v-2$. Every $B$-type degree-three vertex $B_j$
+has $j\ge b-v\ge v-1$. If it is not terminal on its
+negative path, its successor is $A_{a+j}$, with index
+at least $a+v-1$; if it is terminal, no vertices follow.
+Thus all $A$-type degree-three vertices precede all
 $B$-type degree-three vertices. Their order and incidence,
 including that of $A_{a-1}$, are preserved by the extension.
 This proves (b). $\square$
