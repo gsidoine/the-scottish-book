@@ -115,7 +115,11 @@ n-1\ge3(s-p).
 \tag{1}
 $$
 
-If the three-label graph $G_n(\{p,q,r\})$ is connected, its spanning supergraph $G_n(\{p,q,r,s\})$ is connected, and hence is 2-vertex-connected by Theorem 3.
+If the half-differences of the first three primes have gcd one, the four-offset component formula gives ordinary connectivity, including the boundary case $q=n$. Thus it suffices to have (1) and
+
+$$
+\gcd((q-p)/2,(r-p)/2)=1.
+$$
 
 For every $n\ge10^{10}$, the [effective prime-triple proposition in P033](P033-universal-three-prime-sum-connectivity.md#2-effective-existence-above-ten-billion) supplies primes $p<q$ in $(5n/6,n)$ and a prime $r$ in $(n,7n/6]$ with
 
@@ -123,7 +127,7 @@ $$
 \gcd((q-p)/2,(r-p)/2)=1.
 $$
 
-The proof of that proposition also gives more than $0.988(n/6)/\log n$ primes in the upper interval, so another distinct prime can be chosen there. The original triple connects the graph by the P033 deterministic lemma: its maximum deviation from $n$ is at most $n/6$, and therefore satisfies the stated bound $n\ge5\max(n-p,r-n)-2$. Order the two upper primes increasingly if necessary, retaining both in the palette. Since $s-p<n/3$, integrality gives (1). This proves the upper bound for all odd $n\ge10^{10}$.
+The proof of that proposition also gives more than $0.988(n/6)/\log n$ primes in the upper interval, so another distinct prime can be chosen there. Order the two upper primes increasingly, retaining both in the palette. The gcd of the three half-differences from $p$ is one because the original triple is retained. Since the largest label is at most $7n/6$ and $p>5n/6$, the label span is strictly less than $n/3$. Integrality gives (1). Theorem 3 and the component formula give the upper bound for every odd $n\ge10^{10}$.
 
 The cited effective proposition is unconditional. Its analytic inputs are the explicit bounds of Bennett–Martin–O'Bryant–Rechnitzer, Theorem 1.2, and the Montgomery–Vaughan Brun–Titchmarsh inequality. In particular the proposition is not an inference from an ineffective asymptotic or from RH/GRH.
 
@@ -138,16 +142,9 @@ For $3003\le n<10^{10}$, the [interval certificate](../experiments/P034_palette_
 - the odd endpoints $L,U$ cover consecutive odd orders without gaps;
 - $3\le p<q\le L\le U\le r-2<r<s$, and the four labels are odd primes;
 - $\gcd((q-p)/2,(r-p)/2)=1$;
-- $L-1\ge3(s-p)$;
-- $L\ge5(r-L)-2$ and $U\ge5(U-p)-2$.
+- $L-1\ge3(s-p)$.
 
-For every odd $n\in[L,U]$, the last two inequalities imply
-
-$$
-n\ge5\max(n-p,r-n)-2
-$$
-
-by monotonicity of the two linear expressions. The deterministic P033 lemma therefore gives ordinary connectivity of the triple. The fourth inequality gives (1) throughout the same interval. Theorem 3 then gives 2-connectivity of the four-label graph. No graph traversal of an enormous interval is needed.
+The verifier additionally checks the two earlier P033-style endpoint inequalities $L\ge5(r-L)-2$ and $U\ge5(U-p)-2$; these are redundant in the present proof. For every odd $n\in[L,U]$, the gcd of all three offset differences is one, and (1) holds. By the component formula and Theorem 3 the four-label graph is 2-vertex-connected, including when $n=q$. No graph traversal of an enormous interval is needed.
 
 The first row starts at $3003$ and the last ends at $11,057,258,195$. This exceeds the effective analytic threshold. The verifier proves primality by trial division up to the integer square root; it does not rely on the algorithm used to discover the certificate.
 
