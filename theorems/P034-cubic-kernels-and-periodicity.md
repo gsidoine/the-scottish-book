@@ -243,7 +243,7 @@ the four corresponding sums are prime.
 ## Status and references
 
 The universal four-offset 2-connectivity conjecture
-remains open for unbounded $u,v$. The periodicity lemma
+at critical size remains open for unbounded $u,v$. The [original prime-sum problem](P034-universal-four-prime-sum-biconnectivity.md) is resolved separately by a long-interval argument. The periodicity lemma
 and cubic reduction are elementary; Theorem 5 has an
 exact finite-computation dependency. No historical
 priority is asserted for these statements.

@@ -240,8 +240,8 @@ large spans with neither pair of offsets consecutive.
 The restriction that one within-pair gap divides the other is
 only a sufficient *family condition*, not an assertion that
 the unrestricted gcd-one problem has been resolved. The
-[original four-prime-sum conjecture](../problems/graph-theory/P034-four-prime-sum-biconnectivity.md)
-remains open.
+[original four-prime-sum problem](P034-universal-four-prime-sum-biconnectivity.md)
+is resolved independently by the long-interval six-cycle theorem and a finite certificate.
 
 ## Verification and literature
 

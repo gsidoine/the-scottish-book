@@ -1,5 +1,7 @@
 # Consequences of the November 2026 RH and Dirichlet-GRH formal verification
 
+**Historical scope.** This dated assessment records the state at the time of writing. The [subsequent P034 theorem](../theorems/P034-universal-four-prime-sum-biconnectivity.md) resolves the original four-prime-sum problem unconditionally, without RH or GRH.
+
 **Assessment date:** 23 November 2026.
 
 ## Verification status and logical scope

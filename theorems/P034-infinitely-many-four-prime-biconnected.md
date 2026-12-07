@@ -1,6 +1,6 @@
 # Four prime sums give 2-vertex-connectivity infinitely often
 
-**Status:** unconditional, computer-assisted corollary of Chen–Fu–Guo's Hamiltonian construction and the Polymath8b bounded-prime-gap theorem. It does not settle the [all-odd-order question](../problems/graph-theory/P034-four-prime-sum-biconnectivity.md).
+**Status:** unconditional, computer-assisted corollary of Chen–Fu–Guo's Hamiltonian construction and the Polymath8b bounded-prime-gap theorem. This independent infinite-family proof is retained alongside the later [universal theorem](P034-universal-four-prime-sum-biconnectivity.md).
 
 For a finite set of primes $S$, let $G_n(S)$ be the graph on $[n]$ in which distinct $x,y$ are adjacent precisely when $x+y\in S$. Write $\kappa_2(n)$ for the smallest size of $S$ making $G_n(S)$ 2-vertex-connected, when such a set exists.
 

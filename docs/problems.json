@@ -1021,10 +1021,10 @@
       "area": "graph theory",
       "file": "problems/graph-theory/P034-four-prime-sum-biconnectivity.md",
       "question": "For every odd n≥7, do four distinct prime sums suffice to make the graph on [n] 2-vertex-connected?",
-      "status": "candidate",
-      "novelty": "unverified; prime-sum connectivity predecessor",
-      "result": "The critical four-offset graph has a cubic kernel on 2(u+v−1) vertices, periodic under explicit parameter shifts. Every gcd-one configuration with 1≤u,v≤24 is 2-vertex-connected for all permissible spans; the unrestricted P034 conjecture remains open",
-      "verification": "Complete kernel-periodicity proof, exact Petersen-kernel example and 318,150 gcd-one representative graph checks (386,976 total, u,v≤24); previous component, divisible-gap and prime-sum certificates retained",
+      "status": "proved internally",
+      "novelty": "historical priority unverified; exact all-odd-order theorem with effective prime estimates and a finite certificate; related prime-sum and Toeplitz graph literature",
+      "result": "Four distinct prime sums are necessary and sufficient for 2-vertex-connectivity at every odd order n≥7; the long-interval six-cycle theorem bypasses the still-open critical-span offset conjecture",
+      "verification": "Elementary six-cycle proof; effective P033 prime-triple proposition above 10^10; 1,498 exact small-order checks and 108 exact palette intervals covering odd orders 3,003–11,057,258,195; not yet Lean-formalized",
       "sources": [
         {
           "name": "Chen–Fu–Guo (2021), Hamiltonicity in Prime Sum Graphs",
@@ -1045,6 +1045,10 @@
         {
           "name": "Akbari–Ghorban–Malik–Qajar (2019), Conditions for regularity and for 2-connectivity of Toeplitz graphs",
           "url": "https://combinatorialpress.com/um/vol110/"
+        },
+        {
+          "name": "Bennett–Martin–O'Bryant–Rechnitzer (2018), Explicit bounds for primes in arithmetic progressions",
+          "url": "https://arxiv.org/abs/1802.00085"
         }
       ],
       "rewards": [

@@ -141,7 +141,7 @@ not needed in the proof.
 This derives the infinite-family theorem without an *additional*
 finite residue certificate or the even-order Hamiltonian construction
 used in the [earlier independent proof](P034-infinitely-many-four-prime-biconnected.md).
-The all-odd-order conjecture remains open. The deduction does **not** assume infinitely many twin primes: it uses
+The all-odd-order prime-sum result is established separately in the [universal theorem](P034-universal-four-prime-sum-biconnectivity.md). The deduction here does **not** assume infinitely many twin primes: it uses
 only the single verified pair $269,271$ and an established bounded-prime-gap
 theorem. Polymath8b's published proof has its own analytic and numerical
 inputs; the present deduction does not independently verify those inputs.

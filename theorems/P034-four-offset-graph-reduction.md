@@ -186,6 +186,10 @@ Consequently the universal bridge-elimination conjecture
 cannot be proved by establishing Hamiltonicity of every cubic
 kernel.
 
+## Unconditional long-interval theorem
+
+The [six-cycle theorem](P034-universal-four-prime-sum-biconnectivity.md#2-long-interval-2-connectivity) proves that each connected component is 2-vertex-connected whenever $m\ge3Q$. Combining it with the exact component formula proves the gcd-one characterization in that range. Together with effective prime estimates and exact finite certificates, this resolves P034 at every odd order at least seven, independently of the following sharper conjecture.
+
 ## Structural conjecture
 
 **Critical-span conjecture (unproved).** For every four integers $d_1<d_2<0\le d_3<d_4$ whose differences have gcd one, is $H_{Q-1}(D)$ 2-vertex-connected, where $Q=d_4-d_1$?
@@ -210,4 +214,4 @@ $$
 
 for sufficiently large $n$. The proposed four-offset criterion therefore gives 2-vertex-connectivity. $\square$
 
-The universal four-offset criterion has not been proved; Proposition 3 is not a proof of the all-odd-order P034 conjecture. The previously established [infinite-family theorem](P034-infinitely-many-four-prime-biconnected.md) is unconditional and independent of this proposed criterion.
+The critical-span criterion remains unproved. The prime-sum problem itself is resolved by the [long-interval six-cycle theorem and finite certificate](P034-universal-four-prime-sum-biconnectivity.md), without that hypothesis. The previously established [infinite-family theorem](P034-infinitely-many-four-prime-biconnected.md) is also independent of the critical-span conjecture.
