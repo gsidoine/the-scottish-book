@@ -189,11 +189,15 @@ kernel.
 
 The [six-cycle theorem](P034-universal-four-prime-sum-biconnectivity.md#2-long-interval-2-connectivity) proves that each connected component is 2-vertex-connected whenever $m\ge3Q$. Combining it with the exact component formula proves the gcd-one characterization in that range. Together with effective prime estimates and exact finite certificates, this resolves P034 at every odd order at least seven, independently of the following sharper conjecture.
 
+<a id="structural-conjecture"></a>
+
 ## Critical-span theorem
 
 **Critical-span theorem.** For every four integers $d_1<d_2<0\le d_3<d_4$ whose differences have gcd one, $H_{Q-1}(D)$ is 2-vertex-connected, where $Q=d_4-d_1$.
 
 By the extension proposition this would also hold for every $m\ge Q-1$. It is stronger than the earlier sufficient-condition candidate $m\ge2W-1$ when $D\subseteq[-W,W]$, because $Q\le2W$. The [parity proof](P034-finite-offset-biconnectivity.md) establishes this for arbitrary spans and extends it to all finite offset sets with at least two offsets on each side of zero.
+
+<a id="consequence-if-the-criterion-holds"></a>
 
 ## Consequence for prime sums
 
