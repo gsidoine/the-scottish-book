@@ -3,8 +3,8 @@
 <!-- DOSSIER-SUMMARY -->
 > **Research question:** For every odd n≥7, do four distinct prime sums suffice to make the graph on [n] 2-vertex-connected?  
 > **Formulation:** candidate. **Novelty:** unverified; prime-sum connectivity predecessor.  
-> **Verified/known progress:** For four-offset graphs, exact component count gcd(Q,u,v) at every m≥Q−1; if either within-pair gap divides the other, 2-vertex-connectivity holds exactly when gcd=1. Four prime sums suffice infinitely often, while the universal P034 assertion remains open.  
-> **Finite evidence:** Self-contained residue-path proofs; 58,905 critical component tests, 59,730 equal-gap tests, 100,709 divisible-gap tests, 1,498 odd prime-sum orders through 3001, plus earlier 211,587 critical-span checks.  
+> **Verified/known progress:** The critical four-offset graph has a cubic kernel on 2(u+v−1) vertices, periodic under explicit parameter shifts. Every gcd-one configuration with 1≤u,v≤24 is 2-vertex-connected for all permissible spans; the unrestricted P034 conjecture remains open.  
+> **Finite evidence:** Complete kernel-periodicity proof, exact Petersen-kernel example and 318,150 gcd-one representative graph checks (386,976 total, u,v≤24); previous component, divisible-gap and prime-sum certificates retained.  
 > **Symbolic prize:** A Coffee (symbolic) — A construction using four prime sums for every odd order at least seven, or an exceptional order.  
 > **Navigation:** [Full problem catalogue](../../README.md#problem-catalogue) · [Status and scope](../../README.md#status-and-scope) · [Literature and audits](../../README.md#literature-and-audits)
 <!-- /DOSSIER-SUMMARY -->
@@ -140,6 +140,35 @@ The results do **not** settle the original prime-sum problem for
 all odd orders: the prime-label requirement is an additional
 arithmetic constraint, and the general critical-span case with
 neither within-pair gap dividing the other remains open.
+
+## Cubic kernels and finite reduction at fixed gaps
+
+For $D=\{-a,-a+u,b-v,b\}$, the critical graph on $2(a+b)-1$
+vertices has exactly $2(u+v-1)$ degree-three vertices and all
+other vertices have degree two. When $\gcd(a+b,u,v)=1$, suppressing
+the degree-two vertices gives a connected cubic multigraph;
+the original graph is 2-vertex-connected exactly when this
+kernel has no bridges.
+
+The [periodicity lemma](../../theorems/P034-cubic-kernels-and-periodicity.md)
+reduces every fixed-gap pair $(u,v)$ to the finite rectangle
+
+$$
+u+1\le a\le2u+v-1,\qquad
+v\le b\le2v+u-2.
+$$
+
+An exact [certificate](../../experiments/P034_cubic_kernel_rectangle.py)
+verifies all $318{,}150$ gcd-one representative configurations
+with $1\le u,v\le24$. Hence for these gap sizes,
+the critical graph is 2-vertex-connected **for every permissible
+$a,b$ with gcd one**, including arbitrarily large offset spans.
+The general case with unbounded $u,v$ remains open.
+
+The same structural note exhibits a critical graph on 13 vertices
+whose cubic kernel is the Petersen graph. Since that kernel is
+non-Hamiltonian, Hamiltonicity of all cubic kernels is not a
+possible route to the general conjecture.
 
 ## Remaining question
 

@@ -162,6 +162,30 @@ The [exact finite verifier](../experiments/P034_critical_span_certificate.py) en
 
 The finite verification is a component of the proof; it is not a symbolic proof for arbitrary $Q$. An independent NetworkX implementation agreed on 300 randomly sampled test cases.
 
+## Cubic kernels and fixed-gap finite reduction
+
+For $D=\{-a,-a+u,b-v,b\}$, the critical graph
+$H_{a+b-1}(D)$ has exactly $2(u+v-1)$ vertices of degree three;
+all other vertices have degree two. In the connected case,
+suppressing the degree-two vertices produces a cubic multigraph
+whose bridges are exactly the obstruction to 2-vertex-connectivity.
+
+The [periodicity lemma and bounded-gap theorem](P034-cubic-kernels-and-periodicity.md)
+show that, for each fixed pair $u,v$, only
+$(u+v-1)^2$ parameter pairs $(a,b)$ need to be checked:
+the cubic kernel is invariant under $a\mapsto a+v$ when $a\ge2u$
+and under $b\mapsto b+u$ when $b\ge2v-1$.
+An exact finite certificate verifies the gcd-one cases for all
+$1\le u,v\le24$, establishing 2-vertex-connectivity for
+**arbitrarily large spans** with those fixed gap bounds.
+No uniform theorem for unbounded $u,v$ follows.
+
+The same note identifies a 13-vertex critical graph whose
+degree-two suppression is the non-Hamiltonian Petersen graph.
+Consequently the universal bridge-elimination conjecture
+cannot be proved by establishing Hamiltonicity of every cubic
+kernel.
+
 ## Structural conjecture
 
 **Critical-span conjecture (unproved).** For every four integers $d_1<d_2<0\le d_3<d_4$ whose differences have gcd one, is $H_{Q-1}(D)$ 2-vertex-connected, where $Q=d_4-d_1$?
