@@ -3,8 +3,8 @@
 <!-- DOSSIER-SUMMARY -->
 > **Research question:** For every odd n≥7, do four distinct prime sums suffice to make the graph on [n] 2-vertex-connected?  
 > **Formulation:** candidate. **Novelty:** unverified; prime-sum connectivity predecessor.  
-> **Verified/known progress:** For four-offset graphs, exact component count gcd(Q,u,v) at every m≥Q−1; if either within-pair gap divides the other, 2-vertex-connectivity holds exactly when gcd=1. Four prime sums suffice infinitely often, while the universal P034 assertion remains open.  
-> **Finite evidence:** Self-contained residue-path proofs; 58,905 critical component tests, 59,730 equal-gap tests, 100,709 divisible-gap tests, 1,498 odd prime-sum orders through 3001, plus earlier 211,587 critical-span checks.  
+> **Verified/known progress:** The critical four-offset graph has a cubic kernel on 2(u+v−1) vertices, periodic under explicit parameter shifts. Every gcd-one configuration with 1≤u,v≤24 is 2-vertex-connected for all permissible spans; the unrestricted P034 conjecture remains open.  
+> **Finite evidence:** Complete kernel-periodicity proof, exact Petersen-kernel example and 318,150 gcd-one representative graph checks (386,976 total, u,v≤24); previous component, divisible-gap and prime-sum certificates retained.  
 > **Symbolic prize:** A Coffee (symbolic) — A construction using four prime sums for every odd order at least seven, or an exceptional order.  
 > **Navigation:** [Full problem catalogue](../../README.md#problem-catalogue) · [Status and scope](../../README.md#status-and-scope) · [Literature and audits](../../README.md#literature-and-audits)
 <!-- /DOSSIER-SUMMARY -->
