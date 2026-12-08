@@ -1022,9 +1022,9 @@
       "file": "problems/graph-theory/P034-four-prime-sum-biconnectivity.md",
       "question": "For every odd n≥7, do four distinct prime sums suffice to make the graph on [n] 2-vertex-connected?",
       "status": "proved internally",
-      "novelty": "historical priority unverified; sharp finite-offset theorem; related Toeplitz, Hankel and periodicity literature",
-      "result": "Four prime sums are optimal at every odd order n≥7; the sharp critical-span theorem classifies all components of finite signed-offset graphs by a gcd and proves each is 2-vertex-connected",
-      "verification": "Elementary parity proof for the general offset theorem, without computation; original prime-sum proof uses effective estimates, 1,498 small-order checks and 108 exact interval palettes; not yet Lean-formalized",
+      "novelty": "historical priority unverified; sharp edge connectivity in finite signed-offset graphs; related Toeplitz, Hankel and periodicity literature",
+      "result": "Four prime sums are optimal at every odd order n≥7; with k offsets of each sign, m≥span(D)−k+1 guarantees exactly the gcd residue components, each k-edge-connected and 2-vertex-connected; the edge threshold is sharp",
+      "verification": "Elementary parity and induction proofs of the structural theorem; no computation required. The independent all-order four-prime theorem uses effective estimates and exact finite certificates; not yet Lean-formalized",
       "sources": [
         {
           "name": "Chen–Fu–Guo (2021), Hamiltonicity in Prime Sum Graphs",
@@ -1049,6 +1049,10 @@
         {
           "name": "Bennett–Martin–O'Bryant–Rechnitzer (2018), Explicit bounds for primes in arithmetic progressions",
           "url": "https://arxiv.org/abs/1802.00085"
+        },
+        {
+          "name": "Hellwig–Volkmann (2008), Maximally edge-connected and vertex-connected graphs and digraphs: A survey",
+          "url": "https://doi.org/10.1016/j.disc.2007.06.035"
         }
       ],
       "rewards": [
@@ -1562,6 +1566,38 @@
         {
           "kind": "coffee",
           "condition": "A proof or counterexample to the exact dyadic prime-Hamming cube coloring formula.",
+          "status": "symbolic"
+        }
+      ]
+    },
+    {
+      "id": "P051",
+      "title": "Sharp vertex connectivity of finite offset graphs",
+      "area": "graph theory",
+      "file": "problems/graph-theory/P051-sharp-offset-vertex-connectivity.md",
+      "question": "For k≥3 and a finite integer offset set D with at least k negative and k nonnegative elements, does m≥span(D)−k+1 imply that every component of H_m(D) is k-vertex-connected?",
+      "status": "candidate",
+      "novelty": "unverified; related to Fine–Wilf periodicity with holes and vertex connectivity of structured graphs",
+      "result": "Exact gcd components, minimum degree at least k, k-edge-connectivity and 2-vertex-connectivity proved in P034 at the conjectured threshold; general k-vertex-connectivity unresolved",
+      "verification": "Exact deletion tests at the critical length for all 12,376 minimal six-offset palettes through span 16 and 6,435 minimal eight-offset palettes through span 14; no counterexample; not a proof",
+      "sources": [
+        {
+          "name": "P034: Sharp edge connectivity of finite bipartite offset graphs",
+          "url": "https://github.com/gsidoine/the-scottish-book/blob/main/theorems/P034-sharp-edge-connectivity.md"
+        },
+        {
+          "name": "Blanchet-Sadri–Bal–Sisodia (2008), Graph connectivity, partial words, and a theorem of Fine and Wilf",
+          "url": "https://doi.org/10.1016/j.ic.2008.02.003"
+        },
+        {
+          "name": "Hellwig–Volkmann (2008), Maximally edge-connected and vertex-connected graphs and digraphs: A survey",
+          "url": "https://doi.org/10.1016/j.disc.2007.06.035"
+        }
+      ],
+      "rewards": [
+        {
+          "kind": "research-prize",
+          "condition": "A proof of the sharp vertex-connectivity conjecture for all k≥3, or an explicit counterexample.",
           "status": "symbolic"
         }
       ]
