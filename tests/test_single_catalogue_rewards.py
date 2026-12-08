@@ -37,8 +37,12 @@ class SingleCatalogueRewardTests(unittest.TestCase):
         self.assertEqual(len(self.labels), len(set(self.labels.values())))
         archive = json.loads((ROOT / "data/rewards-historical.json").read_text(encoding="utf-8"))
         self.assertEqual(len(archive["historical_vocabulary"]), 8)
+        # The former reward vocabulary was retired after P050. New entries
+        # must not acquire fictitious historical assignments.
+        historical_ids = [f"P{i:03d}" for i in range(1, 51)]
         self.assertEqual([r["id"] for r in archive["previous_assignments"]],
-                         [p["id"] for p in self.records])
+                         historical_ids)
+        self.assertEqual([p["id"] for p in self.records[:50]], historical_ids)
         rewards_note = (ROOT / "REWARDS.md").read_text(encoding="utf-8")
         for name in self.labels.values():
             self.assertIn(name, rewards_note)
