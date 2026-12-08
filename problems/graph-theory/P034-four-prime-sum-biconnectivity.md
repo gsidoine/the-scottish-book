@@ -3,7 +3,7 @@
 <!-- DOSSIER-SUMMARY -->
 > **Research question:** For every odd n≥7, do four distinct prime sums suffice to make the graph on [n] 2-vertex-connected?  
 > **Formulation:** proved internally. **Novelty:** historical priority unverified; sharp edge connectivity in finite signed-offset graphs; related Toeplitz, Hankel and periodicity literature.  
-> **Verified/known progress:** Four prime sums are optimal at every odd order n≥7; with k offsets of each sign, m≥span(D)−k+1 guarantees exactly the gcd residue components, each k-edge-connected and 2-vertex-connected; the edge threshold is sharp.  
+> **Verified/known progress:** Four prime sums are optimal at every odd order n≥7; with at least k negative and k nonnegative offsets, m≥span(D)−k+1 guarantees exactly the gcd residue components, each k-edge-connected and 2-vertex-connected; the edge threshold is sharp.  
 > **Finite evidence:** Elementary parity and induction proofs of the structural theorem; no computation required. The independent all-order four-prime theorem uses effective estimates and exact finite certificates; not yet Lean-formalized.  
 > **Symbolic prize:** A Coffee (symbolic) — A construction using four prime sums for every odd order at least seven, or an exceptional order.  
 > **Navigation:** [Full problem catalogue](../../README.md#problem-catalogue) · [Status and scope](../../README.md#status-and-scope) · [Literature and audits](../../README.md#literature-and-audits)
