@@ -1023,7 +1023,7 @@
       "question": "For every odd n≥7, do four distinct prime sums suffice to make the graph on [n] 2-vertex-connected?",
       "status": "proved internally",
       "novelty": "historical priority unverified; sharp edge connectivity in finite signed-offset graphs; related Toeplitz, Hankel and periodicity literature",
-      "result": "Four prime sums are optimal at every odd order n≥7; with k offsets of each sign, m≥span(D)−k+1 guarantees exactly the gcd residue components, each k-edge-connected and 2-vertex-connected; the edge threshold is sharp",
+      "result": "Four prime sums are optimal at every odd order n≥7; with at least k negative and k nonnegative offsets, m≥span(D)−k+1 guarantees exactly the gcd residue components, each k-edge-connected and 2-vertex-connected; the edge threshold is sharp",
       "verification": "Elementary parity and induction proofs of the structural theorem; no computation required. The independent all-order four-prime theorem uses effective estimates and exact finite certificates; not yet Lean-formalized",
       "sources": [
         {
@@ -1587,7 +1587,7 @@
         },
         {
           "name": "Blanchet-Sadri–Bal–Sisodia (2008), Graph connectivity, partial words, and a theorem of Fine and Wilf",
-          "url": "https://doi.org/10.1016/j.ic.2008.02.003"
+          "url": "https://doi.org/10.1016/j.ic.2007.11.007"
         },
         {
           "name": "Hellwig–Volkmann (2008), Maximally edge-connected and vertex-connected graphs and digraphs: A survey",
