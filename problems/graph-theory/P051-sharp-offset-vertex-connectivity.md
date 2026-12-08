@@ -1,0 +1,53 @@
+# P051 — Sharp vertex connectivity of finite offset graphs
+
+<!-- DOSSIER-SUMMARY -->
+> **Research question:** For k≥3 and a finite integer offset set D with at least k negative and k nonnegative elements, does m≥span(D)−k+1 imply that every component of H_m(D) is k-vertex-connected?  
+> **Formulation:** candidate. **Novelty:** unverified; related to Fine–Wilf periodicity with holes and vertex connectivity of structured graphs.  
+> **Verified/known progress:** Exact gcd components, minimum degree at least k, k-edge-connectivity and 2-vertex-connectivity proved in P034 at the conjectured threshold; general k-vertex-connectivity unresolved.  
+> **Finite evidence:** Exact deletion tests at the critical length for all 12,376 minimal six-offset palettes through span 16 and 6,435 minimal eight-offset palettes through span 14; no counterexample; not a proof.  
+> **Symbolic prize:** A Research Prize (symbolic) — A proof of the sharp vertex-connectivity conjecture for all k≥3, or an explicit counterexample.  
+> **Navigation:** [Full problem catalogue](../../README.md#problem-catalogue) · [Status and scope](../../README.md#status-and-scope) · [Literature and audits](../../README.md#literature-and-audits)
+<!-- /DOSSIER-SUMMARY -->
+
+## Conjecture
+
+For a finite set $D\subset\mathbb Z$, let $H_m(D)$ be the bipartite graph on $A_0,\ldots,A_m$ and $B_0,\ldots,B_{m-1}$, with $A_iB_j$ an edge if $j-i\in D$. Let $k\ge3$, suppose $D$ contains at least $k$ negative and $k$ nonnegative integers, and write
+
+$$
+Q=\max D-\min D,\qquad h=\gcd\{t-\min D:t\in D\}.
+$$
+
+**P051.** If $m\ge Q-k+1$, is every connected component of $H_m(D)$ $k$-vertex-connected?
+
+A graph is $k$-vertex-connected if it has more than $k$ vertices and remains connected after deleting any set of fewer than $k$ vertices.
+
+## Established results
+
+The [sharp edge-connectivity theorem](../../theorems/P034-sharp-edge-connectivity.md) proves that at this threshold the components are precisely
+
+$$
+\{A_i:i\equiv r\pmod h\}\cup\{B_j:j-\min D\equiv r\pmod h\},
+\qquad r\in\mathbb Z/h\mathbb Z.
+$$
+
+Each has minimum degree at least $k$, is $k$-edge-connected and is 2-vertex-connected. The case $k=2$ is resolved by P034. The sharpness example in that theorem has a vertex of degree $k-1$ at $m=Q-k$, so the proposed uniform vertex threshold cannot be lowered.
+
+The conjecture reduces to exactly $k$ offsets of each sign at the critical length: any path of length at most $k$ uses at most $k$ offsets and can be included in a subpalette with those counts and no greater span. After deleting fewer than $k$ vertices, replace every segment through deleted vertices by a surviving path in such a subpalette, assuming the conjecture for minimal palettes. The larger-size case follows by successively adjoining the terminal vertices using $k$ distinct offsets of the appropriate sign.
+
+Equivalently, assign binary letters or holes to the two index intervals, with fewer than $k$ holes in total. If every prescribed shift agrees on pairs of non-hole positions, the surviving letters must be constant on each residue class above. The component size requirement follows from the proved minimum-degree bound.
+
+## Finite evidence
+
+The [exact C++17 verifier](../../experiments/P051_higher_connectivity.cpp) checks the predicted residue partition and every deletion of $k-1$ vertices from each component, including nonprimitive palettes. Reproduction:
+
+```sh
+g++ -O3 -std=c++17 experiments/P051_higher_connectivity.cpp -o /tmp/p051-verify
+/tmp/p051-verify 3 16
+/tmp/p051-verify 4 14
+```
+
+The two enumerations cover 12,376 and 6,435 palettes respectively, all at $m=Q-k+1$. No counterexample occurs in these ranges. These are finite tests, not a proof.
+
+## Related literature
+
+The relationship between vertex deletion and arithmetic periodicity is developed for partial words in Blanchet-Sadri, Bal and Sisodia, *Graph connectivity, partial words, and a theorem of Fine and Wilf*, Inform. Comput. **206** (2008), 676–693. For general maximal connectivity criteria see Hellwig and Volkmann (2008), as cited in the supporting theorem. The present signed two-word formulation requires further specialist priority comparison. No historical originality or complete Lean proof is claimed.
