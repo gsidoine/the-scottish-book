@@ -2,9 +2,9 @@
 
 <!-- DOSSIER-SUMMARY -->
 > **Research question:** For every odd n≥7, do four distinct prime sums suffice to make the graph on [n] 2-vertex-connected?  
-> **Formulation:** proved internally. **Novelty:** historical priority unverified; sharp finite-offset theorem; related Toeplitz, Hankel and periodicity literature.  
-> **Verified/known progress:** Four prime sums are optimal at every odd order n≥7; the sharp critical-span theorem classifies all components of finite signed-offset graphs by a gcd and proves each is 2-vertex-connected.  
-> **Finite evidence:** Elementary parity proof for the general offset theorem, without computation; original prime-sum proof uses effective estimates, 1,498 small-order checks and 108 exact interval palettes; not yet Lean-formalized.  
+> **Formulation:** proved internally. **Novelty:** historical priority unverified; sharp edge connectivity in finite signed-offset graphs; related Toeplitz, Hankel and periodicity literature.  
+> **Verified/known progress:** Four prime sums are optimal at every odd order n≥7; with at least k negative and k nonnegative offsets, m≥span(D)−k+1 guarantees exactly the gcd residue components, each k-edge-connected and 2-vertex-connected; the edge threshold is sharp.  
+> **Finite evidence:** Elementary parity and induction proofs of the structural theorem; no computation required. The independent all-order four-prime theorem uses effective estimates and exact finite certificates; not yet Lean-formalized.  
 > **Symbolic prize:** A Coffee (symbolic) — A construction using four prime sums for every odd order at least seven, or an exceptional order.  
 > **Navigation:** [Full problem catalogue](../../README.md#problem-catalogue) · [Status and scope](../../README.md#status-and-scope) · [Literature and audits](../../README.md#literature-and-audits)
 <!-- /DOSSIER-SUMMARY -->
@@ -32,6 +32,14 @@ The [complete proof](../../theorems/P034-universal-four-prime-sum-biconnectivity
 ## Sharp finite-offset theorem
 
 The [elementary parity proof](../../theorems/P034-finite-offset-biconnectivity.md) resolves the stronger structural conjecture. Let $D$ contain at least two negative and two nonnegative integers, let $Q=\max D-\min D$ and $h=\gcd\{t-\min D:t\in D\}$. For every $m\ge Q-1$, the graph $H_m(D)$ has exactly $h$ residue components, each 2-vertex-connected. The bound is sharp for every $Q\ge3$. No finite computation is needed for this structural theorem.
+
+## Sharp higher edge connectivity
+
+The [general theorem](../../theorems/P034-sharp-edge-connectivity.md) proves that, if $D$ contains at least $k$ offsets of each sign (zero counted with the nonnegative offsets), then $m\ge Q-k+1$ guarantees the exact gcd residue components, each $k$-edge-connected and 2-vertex-connected. This threshold is uniformly sharp for edge connectivity. For primitive palettes with exactly $k$ offsets of each sign, $\lambda=\delta=k$.
+
+The proof uses parity and induction on the number of offsets, without finite computation. A rectangular characterization and eventual optimality of $2k$ prime sums for $k$-edge-connectivity follow.
+
+The higher vertex-connectivity conjecture is separately recorded as [P051](P051-sharp-offset-vertex-connectivity.md). It remains open for general $k\ge3$.
 
 The earlier results below are retained for their independent structural content and proof methods.
 
@@ -187,4 +195,4 @@ possible route to the general conjecture.
 
 Both the original P034 problem and the critical-span structural conjecture are resolved internally. The latter extends to arbitrary finite offset sets with at least two offsets of each sign; every residue component is 2-vertex-connected at the sharp threshold.
 
-Historical novelty of the universal prime-sum theorem and the structural results requires specialist comparison with prime-sum Hamiltonicity and bounded-label graph constructions. The universal theorem has not been formalized in Lean or submitted as a manuscript.
+Historical novelty of the universal prime-sum theorem and the structural results requires specialist comparison with prime-sum Hamiltonicity and bounded-label graph constructions. Neither the universal prime-sum theorem nor the structural offset theorems have been formalized in Lean. Historical priority and publication remain separate matters.

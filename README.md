@@ -20,7 +20,7 @@ The collection also retains a historical encouragement to problem formulation:
 
 > “The purpose of life is to prove and to conjecture.” — Paul Erdős ([MacTutor, University of St Andrews](https://mathshistory.st-andrews.ac.uk/Biographies/Erdos/quotations/))
 
-This collection currently contains **50 numbered research entries (P001–P050)**. New proposals do not receive a permanent identifier until reviewed.
+This collection currently contains **51 numbered research entries (P001–P051)**. New proposals do not receive a permanent identifier until reviewed.
 
 ## Catalogue
 
@@ -32,10 +32,10 @@ The catalogue contains all numbered entries in a single sequence. Mathematical f
 
 | Status | Entries | Meaning |
 |---|---:|---|
-| Candidate | 34 | Precisely defined open question with a substantive unresolved mathematical target; novelty is not certified |
+| Candidate | 35 | Precisely defined open question with a substantive unresolved mathematical target; novelty is not certified |
 | Reframe | 8 (P007, P009, P012, P013, P025, P029, P032, P037) | A predecessor or insufficiently independent target requires a stronger mathematical formulation |
 | Needs specification | 2 (P008, P022) | A sharper quantified problem or nontrivial asymptotic target is required |
-| Proved internally | 4 (P005, P010, P033, P034) | P005 and P010 have complete Lean certificates; P033 and P034 have effective all-order proofs with exact finite computer-assisted certificates. Historical priority and publication remain separate matters |
+| Proved internally | 4 (P005, P010, P033, P034) | P005 and P010 have complete Lean certificates; P033 and the original P034 prime-sum theorem have effective all-order proofs with exact finite computer-assisted certificates; P034 also includes a computation-free sharp edge-connectivity theorem. Historical priority and publication remain separate matters |
 | Known result | 1 (P048) | The statement is resolved by established mathematics; retained to preserve its permanent identifier |
 | Disproved | 1 (P030) | Congruence matching bound and explicit Hall counterexample; historical priority unverified |
 
@@ -47,7 +47,7 @@ The original Scottish Book included prizes associated with particular questions,
 
 ## Established results
 
-The collection records the [P005 coprime-permutation switch theorem](theorems/P005-universal-hub-switch-connectivity.md), the [P010 minimum coprime-adjacency formula](theorems/P010-exact-coprime-adjacencies.md), and the [P033 three-prime-sum connectivity theorem](theorems/P033-universal-three-prime-sum-connectivity.md). P005 and P010 have complete Lean certificates; P033 has an effective mathematical proof with an exact finite certificate, but not a full Lean formalization. The [P030 matching conjecture](problems/number-theory/P030-double-prime-perfect-matchings.md) is disproved. The [P034 four-prime-sum 2-connectivity theorem](theorems/P034-universal-four-prime-sum-biconnectivity.md) establishes the optimal four-label bound for every odd order at least seven using a six-cycle argument, effective prime estimates and an exact finite certificate; the [sharp finite-offset theorem](theorems/P034-finite-offset-biconnectivity.md) now classifies the components and establishes their 2-vertex-connectivity by an elementary parity argument, without computation. Mathematical validity, formalization, historical priority and publication are recorded separately.
+The collection records the [P005 coprime-permutation switch theorem](theorems/P005-universal-hub-switch-connectivity.md), the [P010 minimum coprime-adjacency formula](theorems/P010-exact-coprime-adjacencies.md), and the [P033 three-prime-sum connectivity theorem](theorems/P033-universal-three-prime-sum-connectivity.md). P005 and P010 have complete Lean certificates; P033 has an effective mathematical proof with an exact finite certificate, but not a full Lean formalization. The [P030 matching conjecture](problems/number-theory/P030-double-prime-perfect-matchings.md) is disproved. The [P034 four-prime-sum 2-connectivity theorem](theorems/P034-universal-four-prime-sum-biconnectivity.md) establishes the optimal four-label bound for every odd order at least seven using a six-cycle argument, effective prime estimates and an exact finite certificate; the [sharp finite-offset theorem](theorems/P034-finite-offset-biconnectivity.md) classifies the components and establishes their 2-vertex-connectivity by an elementary parity argument. The [sharp edge-connectivity theorem](theorems/P034-sharp-edge-connectivity.md) extends this to arbitrary k-edge-connectivity at the threshold span(D)−k+1; the [corresponding higher vertex-connectivity conjecture](problems/graph-theory/P051-sharp-offset-vertex-connectivity.md) remains open as P051. Mathematical validity, formalization, historical priority and publication are recorded separately.
 
 ## Manuscript record
 
@@ -81,7 +81,7 @@ The [P001–P041 literature comparison](audits/literature-comparison-P001-P041.m
 
 ## Problem catalogue
 
-This is the **single numbered catalogue of all 50 entries**. The canonical catalogue is [data/problems.json](data/problems.json); its derived tables and [GitHub Pages browser](https://gsidoine.github.io/the-scottish-book/) are generated. [Searchable browser](https://gsidoine.github.io/the-scottish-book/).
+This is the **single numbered catalogue of all 51 entries**. The canonical catalogue is [data/problems.json](data/problems.json); its derived tables and [GitHub Pages browser](https://gsidoine.github.io/the-scottish-book/) are generated. [Searchable browser](https://gsidoine.github.io/the-scottish-book/).
 
 <!-- CATALOG:START -->
 | ID | Question | Area | Formulation | Novelty | Reward |
@@ -119,7 +119,7 @@ This is the **single numbered catalogue of all 50 entries**. The canonical catal
 | [P031](problems/number-theory/P031-coprime-sidon-extremum.md) | How large can a pairwise-coprime Sidon set be? | number theory | candidate | not certified; Sidon sets of primes and additive-multiplicative restrictions require a specialist search | A Book (symbolic) — A sharp asymptotic for the maximum size of a pairwise-coprime Sidon subset of an initial interval. |
 | [P032](problems/graph-theory/P032-prime-sum-bipartite-diameter.md) | Is the prime-sum bipartite diameter eventually seven? | graph theory | reframe | strong overlap: bounded prime differences and Erdős Problem 17; exact quantifiers not equivalent | A Dinner (symbolic) — A proof of eventual diameter seven in prime-sum bipartite graphs, or infinitely many failures. |
 | [P033](problems/graph-theory/P033-prime-sum-three-palette.md) | Can three prime sums connect all integers? | graph theory | proved internally | historical priority unverified; universal all-n three-prime connectivity proved by an effective prime-progression sieve and an exact finite certificate; earlier Hamiltonian prime-set results are related but distinct | A Research Prize (symbolic) — A proof that three prime sums always connect the graph on an initial interval, or a counterexample. |
-| [P034](problems/graph-theory/P034-four-prime-sum-biconnectivity.md) | Four prime sums without cut vertices | graph theory | proved internally | historical priority unverified; sharp finite-offset theorem; related Toeplitz, Hankel and periodicity literature | A Coffee (symbolic) — A construction using four prime sums for every odd order at least seven, or an exceptional order. |
+| [P034](problems/graph-theory/P034-four-prime-sum-biconnectivity.md) | Four prime sums without cut vertices | graph theory | proved internally | historical priority unverified; sharp edge connectivity in finite signed-offset graphs; related Toeplitz, Hankel and periodicity literature | A Coffee (symbolic) — A construction using four prime sums for every odd order at least seven, or an exceptional order. |
 | [P035](problems/number-theory/P035-primitive-sidon-coloring.md) | Sidon coloring by divisibility antichains | additive combinatorics | candidate | high overlap risk: Sidon–Ramsey coloring and primitive sets | A Research Prize (symbolic) — An asymptotically optimal Sidon and divisibility-antichain coloring, or a larger lower bound. |
 | [P036](problems/probability/P036-random-schur-hypergraph-two-core.md) | When does a random Schur hypergraph acquire a 2-core? | probability | candidate | unverified; Schur Ramsey thresholds are close but the peeling observable is different | A Dinner (symbolic) — The critical scale and limiting law for the first nonempty two-core in a random Schur hypergraph. |
 | [P037](problems/graph-theory/P037-induced-gcd-cycle-prime-gap-deficit.md) | Prime-gap deficit of induced cycles in the non-coprime graph | graph theory | reframe | leading induced-cycle asymptotic and unbounded deficit already proved; residual maximal-deficit question presently transfers classical prime-gap fluctuations | A Coffee (symbolic) — The maximal-order growth of the induced-cycle prime-gap deficit. |
@@ -136,4 +136,5 @@ This is the **single numbered catalogue of all 50 entries**. The canonical catal
 | [P048](problems/number-theory/P048-coprime-squarefree-permutations.md) | Coprime permutations with squarefree sums | arithmetic combinatorics | known result | resolved by the classical Bertrand prime-reflection construction; not an open problem | — |
 | [P049](problems/probability/P049-random-coprimality-matrix-rank.md) | Rank of a randomly thinned coprimality matrix | probability | candidate | unverified; full-matrix rank classical, random principal-submatrix limit needs a targeted specialist comparison | A Research Prize (symbolic) — A proved limit and explicit characterization of the rank density for every fixed retention probability. |
 | [P050](problems/graph-theory/P050-prime-hamming-cube-colorings.md) | Prime-Hamming cube colorings at dyadic dimensions | graph theory | candidate | high overlap risk: hypercube distance colorings; first-order asymptotics already follow from established coding theory | A Coffee (symbolic) — A proof or counterexample to the exact dyadic prime-Hamming cube coloring formula. |
+| [P051](problems/graph-theory/P051-sharp-offset-vertex-connectivity.md) | Sharp vertex connectivity of finite offset graphs | graph theory | candidate | unverified; related to Fine–Wilf periodicity with holes and vertex connectivity of structured graphs | A Research Prize (symbolic) — A proof of the sharp vertex-connectivity conjecture for all k≥3, or an explicit counterexample. |
 <!-- CATALOG:END -->

@@ -1,5 +1,7 @@
 # Connectivity and biconnectivity of finite offset graphs
 
+The [sharp higher edge-connectivity theorem](P034-sharp-edge-connectivity.md) extends this result to the shorter threshold for palettes with more offsets. The corresponding higher vertex-connectivity question is [P051](../problems/graph-theory/P051-sharp-offset-vertex-connectivity.md).
+
 Let $D\subset\mathbb Z$ be finite, with at least two negative and two nonnegative elements. The graph $H_m(D)$ has vertices $A_0,\ldots,A_m$ and $B_0,\ldots,B_{m-1}$, with $A_kB_j$ an edge if and only if $j-k\in D$.
 
 **Theorem.** Put $d=\min D$, $Q=\max D-d$ and $h=\gcd\{t-d:t\in D\}$. If $m\ge Q-1$, the connected components are precisely
