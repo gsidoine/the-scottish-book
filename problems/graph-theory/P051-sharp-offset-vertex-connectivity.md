@@ -50,6 +50,8 @@ The [sparse quotient criteria](../../theorems/P051-sparse-quotient-cores.md) giv
 
 The [overlapping Haar-window theorem](../../theorems/P051-overlapping-Haar-windows.md) proves the vertex-connectivity conclusion for a translated core of only $\lceil k/2\rceil+1$ offsets of each sign and prime period $T\ge k$, at $m\ge\max(T,Q-k+1)$. A subgroup condition extends the result to composite periods. Palettes with distinct positive pairwise differences show that translated cores and complete bipartite window constructions cannot cover every case.
 
+The [sparse outlier theorem](../../theorems/P051-sparse-outlier-palettes.md) proves the conjecture for every admissibly translated geometric-sum ruler and for a wider class of palettes with a separated final mark. A primitive six-offset Golomb ruler shows that connected complete-shift cores of the required degree cannot always be found, even in the distinct-difference regime. Incomplete-shift bridges resolve this example. A separator-size bound for four-cycle-free bipartite graphs is also established.
+
 ## Finite evidence
 
 The [exact C++17 verifier](../../experiments/P051_higher_connectivity.cpp) checks the predicted residue partition and every deletion of $k-1$ vertices from each component, including nonprimitive palettes. Reproduction:
