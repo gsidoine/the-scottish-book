@@ -36,6 +36,12 @@ The conjecture reduces to exactly $k$ offsets of each sign at the critical lengt
 
 Equivalently, assign binary letters or holes to the two index intervals, with fewer than $k$ holes in total. If every prescribed shift agrees on pairs of non-hole positions, the surviving letters must be constant on each residue class above. The component size requirement follows from the proved minimum-degree bound.
 
+## Partial theorem and formal statement
+
+The [full residue-shift criterion](../../theorems/P051-full-residue-shifts.md) proves the sharp vertex-connectivity bound for minimal palettes satisfying explicit arithmetic conditions on the contracted path quotient. In particular it covers palettes with paired negative and positive gap sets, provided their signed gaps are distinct modulo the distance between the central offsets. The proof combines complete residue shifts with a vertex-transitive quotient and a path contraction lemma. The unrestricted conjecture remains open.
+
+A [Lean 4 statement](../../formal/P051/README.md) encodes the original finite graph, the exact span bound and componentwise connectivity after fewer than $k$ vertex deletions. It contains an intentional unfinished proof of the conjecture; no Lean proof of P051 is claimed.
+
 ## Finite evidence
 
 The [exact C++17 verifier](../../experiments/P051_higher_connectivity.cpp) checks the predicted residue partition and every deletion of $k-1$ vertices from each component, including nonprimitive palettes. Reproduction:
