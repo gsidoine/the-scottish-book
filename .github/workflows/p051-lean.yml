@@ -1,0 +1,42 @@
+name: P051 Lean statement
+on:
+  pull_request:
+    paths:
+      - 'formal/P051/**'
+      - '.github/workflows/p051-lean.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'formal/P051/**'
+      - '.github/workflows/p051-lean.yml'
+  workflow_dispatch:
+
+jobs:
+  statement:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan and the pinned Lean toolchain
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            | sh -s -- -y --no-modify-path
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Resolve pinned dependencies
+        working-directory: formal/P051
+        run: |
+          lake update
+          lean --version
+          git diff --exit-code -- lake-manifest.json
+      - name: Retrieve compiled Mathlib cache
+        working-directory: formal/P051
+        run: lake exe cache get
+      - name: Elaborate the open conjecture and check definition examples
+        working-directory: formal/P051
+        run: lake build P051
+      - name: Confirm open status
+        working-directory: formal/P051
+        run: |
+          set -o pipefail
+          lake env lean P051.lean 2>&1 | tee p051-axioms.log
+          grep -F "'P051.sharpVertexConnectivity' depends on axioms:" p051-axioms.log | grep -F sorryAx
