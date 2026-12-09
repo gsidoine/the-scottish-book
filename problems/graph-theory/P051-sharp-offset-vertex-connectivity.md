@@ -54,6 +54,8 @@ The [sparse outlier theorem](../../theorems/P051-sparse-outlier-palettes.md) pro
 
 The [inductive separator-rigidity theorem](../../theorems/P051-inductive-separator-rigidity.md) establishes periodic completion for any smaller palette obtained by omitting one offset of each sign, including an extreme. Assuming the conjecture at order $k-1$, a separator at order $k$ must consist of exactly $k-1$ vertices, all in one residue component of every such smaller palette. Each deleted vertex must have at least two surviving neighbours on each side of a disconnected partition, and none can be a terminal vertex. At order three these restrictions are unconditional. They do not yet exclude all interior separators.
 
+The [twin-separator theorem](../../theorems/P051-twin-separators.md) proves that no pair of vertices with identical neighbourhoods separates a primitive six-offset graph at the critical length. More generally, for a palette consisting of two arithmetic runs of common step crossing zero, a deletion contained in one side of a single index residue class cannot separate the graph. A boundary-colouring test excludes all but 36 of 1,057,771 candidate pairs in the primitive enumeration through span 16 using paths of length at most eight; the remaining pairs are covered by these structural results. A cycle of independent blocks provides an infinite family showing why no fixed detour radius suffices for that test alone. The order-three conjecture remains open.
+
 ## Finite evidence
 
 The [exact C++17 verifier](../../experiments/P051_higher_connectivity.cpp) checks the predicted residue partition and every deletion of $k-1$ vertices from each component, including nonprimitive palettes. Reproduction:
