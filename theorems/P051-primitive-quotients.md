@@ -10,7 +10,7 @@ Consider the sharp vertex-connectivity conjecture for [finite bipartite offset g
 
 $$
 E=\{(d+r-s)/h:d\in D\},
-\qquad \operatorname{span}(E)=Q/h.
+\qquad \mathrm{span}(E)=Q/h.
 $$
 
 The part sizes satisfy $|u-v|\le1$ and $\min(u,v)\ge\lfloor m/h\rfloor$. If necessary exchange the parts, negating $E$, so that $u\ge v$. If $u=v+1$, the degree bound at the first and last left vertices implies at least $k$ nonnegative and $k$ negative offsets. If $u=v$, the same vertices imply at least $k$ nonnegative and $k$ nonpositive offsets. Since $|E|\ge2k$, at least one of the strictly positive and strictly negative sets has cardinality at least $k$; exchanging parts if necessary gives the required sign counts.
