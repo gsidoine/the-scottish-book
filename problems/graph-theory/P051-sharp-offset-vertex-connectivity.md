@@ -42,6 +42,8 @@ The [full residue-shift criterion](../../theorems/P051-full-residue-shifts.md) p
 
 A [Lean 4 statement](../../formal/P051/README.md) encodes the original finite graph, the exact span bound and componentwise connectivity after fewer than $k$ vertex deletions. It contains an intentional unfinished proof of the conjecture; no Lean proof of P051 is claimed.
 
+The [cyclic-core theorem](../../theorems/P051-cyclic-cores.md) establishes the full vertex-connectivity conclusion for translated palettes, at the possibly shorter length given by their translation period. A core-completion theorem allows arbitrary additional offsets at the conjectured threshold. A maximum-span contraction lemma makes the local distinct-neighbour condition automatic, but quotient connectivity is not automatic for such pairs. Exact finite checks through span 13 cover all minimal palettes for orders three, four and five by translated cores or qualifying two-offset contractions. The general dichotomy is unresolved.
+
 ## Finite evidence
 
 The [exact C++17 verifier](../../experiments/P051_higher_connectivity.cpp) checks the predicted residue partition and every deletion of $k-1$ vertices from each component, including nonprimitive palettes. Reproduction:
