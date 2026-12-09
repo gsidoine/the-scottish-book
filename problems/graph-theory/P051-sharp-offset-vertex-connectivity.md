@@ -44,6 +44,8 @@ A [Lean 4 statement](../../formal/P051/README.md) encodes the original finite gr
 
 The [cyclic-core theorem](../../theorems/P051-cyclic-cores.md) establishes the full vertex-connectivity conclusion for translated palettes, at the possibly shorter length given by their translation period. A core-completion theorem allows arbitrary additional offsets at the conjectured threshold. A maximum-span contraction lemma makes the local distinct-neighbour condition automatic, but quotient connectivity is not automatic for such pairs. Exact finite checks through span 13 cover all minimal palettes for orders three, four and five by translated cores or qualifying two-offset contractions. The general dichotomy is unresolved.
 
+The [primitive reduction and incomplete-shift bridging lemma](../../theorems/P051-primitive-quotients.md) show that it suffices to prove the conjecture for primitive palettes, and replace the gcd condition for complete-shift cores with a sufficient length condition on incomplete shifts. They also establish a uniform sufficient length $m\ge Q+\min(-\min D-2,\max D-1)$, which is not generally sharp. The extended exact search checks the contraction dichotomy on 124,455 primitive palettes through span 17 for orders three through six, with no failures. This is finite evidence only.
+
 ## Finite evidence
 
 The [exact C++17 verifier](../../experiments/P051_higher_connectivity.cpp) checks the predicted residue partition and every deletion of $k-1$ vertices from each component, including nonprimitive palettes. Reproduction:
