@@ -46,6 +46,8 @@ The [cyclic-core theorem](../../theorems/P051-cyclic-cores.md) establishes the f
 
 The [primitive reduction and incomplete-shift bridging lemma](../../theorems/P051-primitive-quotients.md) show that it suffices to prove the conjecture for primitive palettes, and replace the gcd condition for complete-shift cores with a sufficient length condition on incomplete shifts. They also establish a uniform sufficient length $m\ge Q+\min(-\min D-2,\max D-1)$, which is not generally sharp. The extended exact search checks the contraction dichotomy on 124,455 primitive palettes through span 17 for orders three through six, with no failures. This is finite evidence only.
 
+The [sparse quotient criteria](../../theorems/P051-sparse-quotient-cores.md) give a two-gap characterization for augmented odd-order cycle-power cores, an exact block-matching criterion for deletion-resistant components, and a direct proof for palettes containing a central interval of $2k-1$ consecutive offsets. A proposed Hall-type expansion bound is false. The general conjecture remains open.
+
 ## Finite evidence
 
 The [exact C++17 verifier](../../experiments/P051_higher_connectivity.cpp) checks the predicted residue partition and every deletion of $k-1$ vertices from each component, including nonprimitive palettes. Reproduction:
