@@ -48,6 +48,8 @@ The [primitive reduction and incomplete-shift bridging lemma](../../theorems/P05
 
 The [sparse quotient criteria](../../theorems/P051-sparse-quotient-cores.md) give a two-gap characterization for augmented odd-order cycle-power cores, an exact block-matching criterion for deletion-resistant components, and a direct proof for palettes containing a central interval of $2k-1$ consecutive offsets. A proposed Hall-type expansion bound is false. The general conjecture remains open.
 
+The [overlapping Haar-window theorem](../../theorems/P051-overlapping-Haar-windows.md) proves the vertex-connectivity conclusion for a translated core of only $\lceil k/2\rceil+1$ offsets of each sign and prime period $T\ge k$, at $m\ge\max(T,Q-k+1)$. A subgroup condition extends the result to composite periods. Palettes with distinct positive pairwise differences show that translated cores and complete bipartite window constructions cannot cover every case.
+
 ## Finite evidence
 
 The [exact C++17 verifier](../../experiments/P051_higher_connectivity.cpp) checks the predicted residue partition and every deletion of $k-1$ vertices from each component, including nonprimitive palettes. Reproduction:
