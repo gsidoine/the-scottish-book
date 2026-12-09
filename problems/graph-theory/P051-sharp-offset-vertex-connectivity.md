@@ -52,6 +52,8 @@ The [overlapping Haar-window theorem](../../theorems/P051-overlapping-Haar-windo
 
 The [sparse outlier theorem](../../theorems/P051-sparse-outlier-palettes.md) proves the conjecture for every admissibly translated geometric-sum ruler and for a wider class of palettes with a separated final mark. A primitive six-offset Golomb ruler shows that connected complete-shift cores of the required degree cannot always be found, even in the distinct-difference regime. Incomplete-shift bridges resolve this example. A separator-size bound for four-cycle-free bipartite graphs is also established.
 
+The [inductive separator-rigidity theorem](../../theorems/P051-inductive-separator-rigidity.md) establishes periodic completion for any smaller palette obtained by omitting one offset of each sign, including an extreme. Assuming the conjecture at order $k-1$, a separator at order $k$ must consist of exactly $k-1$ vertices, all in one residue component of every such smaller palette. Each deleted vertex must have at least two surviving neighbours on each side of a disconnected partition, and none can be a terminal vertex. At order three these restrictions are unconditional. They do not yet exclude all interior separators.
+
 ## Finite evidence
 
 The [exact C++17 verifier](../../experiments/P051_higher_connectivity.cpp) checks the predicted residue partition and every deletion of $k-1$ vertices from each component, including nonprimitive palettes. Reproduction:
