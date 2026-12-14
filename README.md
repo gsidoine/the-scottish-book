@@ -20,7 +20,7 @@ The collection also retains a historical encouragement to problem formulation:
 
 > “The purpose of life is to prove and to conjecture.” — Paul Erdős ([MacTutor, University of St Andrews](https://mathshistory.st-andrews.ac.uk/Biographies/Erdos/quotations/))
 
-This collection currently contains **51 numbered research entries (P001–P051)**. New proposals do not receive a permanent identifier until reviewed.
+This collection currently contains **52 numbered research entries (P001–P052)**. New proposals do not receive a permanent identifier until reviewed.
 
 ## Catalogue
 
@@ -32,7 +32,7 @@ The catalogue contains all numbered entries in a single sequence. Mathematical f
 
 | Status | Entries | Meaning |
 |---|---:|---|
-| Candidate | 35 | Precisely defined open question with a substantive unresolved mathematical target; novelty is not certified |
+| Candidate | 36 | Precisely defined open question with a substantive unresolved mathematical target; novelty is not certified |
 | Reframe | 8 (P007, P009, P012, P013, P025, P029, P032, P037) | A predecessor or insufficiently independent target requires a stronger mathematical formulation |
 | Needs specification | 2 (P008, P022) | A sharper quantified problem or nontrivial asymptotic target is required |
 | Proved internally | 4 (P005, P010, P033, P034) | P005 and P010 have complete Lean certificates; P033 and the original P034 prime-sum theorem have effective all-order proofs with exact finite computer-assisted certificates; P034 also includes a computation-free sharp edge-connectivity theorem. Historical priority and publication remain separate matters |
@@ -81,7 +81,7 @@ The [P001–P041 literature comparison](audits/literature-comparison-P001-P041.m
 
 ## Problem catalogue
 
-This is the **single numbered catalogue of all 51 entries**. The canonical catalogue is [data/problems.json](data/problems.json); its derived tables and [GitHub Pages browser](https://gsidoine.github.io/the-scottish-book/) are generated. [Searchable browser](https://gsidoine.github.io/the-scottish-book/).
+This is the **single numbered catalogue of all 52 entries**. The canonical catalogue is [data/problems.json](data/problems.json); its derived tables and [GitHub Pages browser](https://gsidoine.github.io/the-scottish-book/) are generated. [Searchable browser](https://gsidoine.github.io/the-scottish-book/).
 
 <!-- CATALOG:START -->
 | ID | Question | Area | Formulation | Novelty | Reward |
@@ -137,4 +137,5 @@ This is the **single numbered catalogue of all 51 entries**. The canonical catal
 | [P049](problems/probability/P049-random-coprimality-matrix-rank.md) | Rank of a randomly thinned coprimality matrix | probability | candidate | unverified; full-matrix rank classical, random principal-submatrix limit needs a targeted specialist comparison | A Research Prize (symbolic) — A proved limit and explicit characterization of the rank density for every fixed retention probability. |
 | [P050](problems/graph-theory/P050-prime-hamming-cube-colorings.md) | Prime-Hamming cube colorings at dyadic dimensions | graph theory | candidate | high overlap risk: hypercube distance colorings; first-order asymptotics already follow from established coding theory | A Coffee (symbolic) — A proof or counterexample to the exact dyadic prime-Hamming cube coloring formula. |
 | [P051](problems/graph-theory/P051-sharp-offset-vertex-connectivity.md) | Sharp vertex connectivity of finite offset graphs | graph theory | candidate | unverified; related to Fine–Wilf periodicity with holes and vertex connectivity of structured graphs | A Research Prize (symbolic) — A proof of the sharp vertex-connectivity conjecture for all k≥3, or an explicit counterexample. |
+| [P052](problems/number-theory/P052-prime-sum-dynamics.md) | The critical exponent of prime-sum dynamics | number theory | candidate | unverified; related to greatest-prime-factor recurrences and prime-based Collatz variants | — |
 <!-- CATALOG:END -->
