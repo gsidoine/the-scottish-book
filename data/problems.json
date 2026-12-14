@@ -1610,8 +1610,8 @@
       "question": "For G_alpha(p) = P+(p + Q(p^alpha)), where Q(x) is the least prime strictly greater than x, determine the infimum of positive alpha admitting an unbounded orbit. In particular, does G_2 admit one?",
       "status": "candidate",
       "novelty": "unverified; related to greatest-prime-factor recurrences and prime-based Collatz variants",
-      "result": "All orbits are eventually periodic for 0<alpha≤1; full-dimensional compact null sets of divergent parameters occur locally above 9, giving 1≤alpha_*≤9. Almost every parameter above 9 has positive upper prime density of starting states for each prescribed finite rapidly expanding run (internal proofs) The map is finite-to-one for almost every alpha>1 and every rational alpha>40/19; infinite fibers at alpha=2 would force prime gaps of size p^(1-o(1)) near p^2",
-      "verification": "Analytical proofs using short-interval prime distribution, sieves, mass distribution and Ridout's theorem; no independent review; square-scale divergence unresolved",
+      "result": "All orbits are eventually periodic for 0<alpha≤1; full-dimensional compact null sets of divergent parameters occur locally above 9, giving 1≤alpha_*≤9. Almost every parameter above 9 has positive upper prime density of starts for each fixed rapidly expanding run. Properness holds for almost every alpha>1 and rational alpha>40/19. For rational alpha>1, bounded images with power-saving gaps are eventually excluded except for explicit polynomial families at alpha=(b+1)/b, odd b≥3 (internal proofs)",
+      "verification": "Analytical proofs using short-interval prime distribution, sieves, mass distribution, Ridout and the p-adic Subspace Theorem; exact finite examples; no independent review; square-scale divergence unresolved",
       "sources": [
         {
           "name": "Perelli, Pintz and Salerno (1984), Bombieri's theorem in short intervals",
@@ -1636,6 +1636,14 @@
         {
           "name": "Ridout (1957), Rational approximations to algebraic numbers",
           "url": "https://doi.org/10.1112/S0025579300001182"
+        },
+        {
+          "name": "Schlickewei (1976), Die p-adische Verallgemeinerung des Satzes von Thue-Siegel-Roth-Schmidt",
+          "url": "https://geodesic.mathdoc.fr/item/JRAM_1976__288_151801/"
+        },
+        {
+          "name": "Corvaja and Zannier (2002), Some new applications of the Subspace Theorem",
+          "url": "https://doi.org/10.1023/A:1015594913393"
         }
       ],
       "rewards": []

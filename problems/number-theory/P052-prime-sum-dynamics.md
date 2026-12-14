@@ -3,8 +3,8 @@
 <!-- DOSSIER-SUMMARY -->
 > **Research question:** For G_alpha(p) = P+(p + Q(p^alpha)), where Q(x) is the least prime strictly greater than x, determine the infimum of positive alpha admitting an unbounded orbit. In particular, does G_2 admit one?  
 > **Formulation:** candidate. **Novelty:** unverified; related to greatest-prime-factor recurrences and prime-based Collatz variants.  
-> **Verified/known progress:** All orbits are eventually periodic for 0<alpha≤1; full-dimensional compact null sets of divergent parameters occur locally above 9, giving 1≤alpha_*≤9. Almost every parameter above 9 has positive upper prime density of starting states for each prescribed finite rapidly expanding run (internal proofs) The map is finite-to-one for almost every alpha>1 and every rational alpha>40/19; infinite fibers at alpha=2 would force prime gaps of size p^(1-o(1)) near p^2.  
-> **Finite evidence:** Analytical proofs using short-interval prime distribution, sieves, mass distribution and Ridout's theorem; no independent review; square-scale divergence unresolved.  
+> **Verified/known progress:** All orbits are eventually periodic for 0<alpha≤1; full-dimensional compact null sets of divergent parameters occur locally above 9, giving 1≤alpha_*≤9. Almost every parameter above 9 has positive upper prime density of starts for each fixed rapidly expanding run. Properness holds for almost every alpha>1 and rational alpha>40/19. For rational alpha>1, bounded images with power-saving gaps are eventually excluded except for explicit polynomial families at alpha=(b+1)/b, odd b≥3 (internal proofs).  
+> **Finite evidence:** Analytical proofs using short-interval prime distribution, sieves, mass distribution, Ridout and the p-adic Subspace Theorem; exact finite examples; no independent review; square-scale divergence unresolved.  
 > **Symbolic prize:** —  
 > **Navigation:** [Full problem catalogue](../../README.md#problem-catalogue) · [Status and scope](../../README.md#status-and-scope) · [Literature and audits](../../README.md#literature-and-audits)
 <!-- /DOSSIER-SUMMARY -->
@@ -443,6 +443,192 @@ Finally [8] gives $g\ll p^{21\alpha/40}$. If $\alpha>40/19$, then $21\alpha/40<\
 Properness implies that every fixed finite iterate is proper as well: a finite set has finitely many preimages under each fixed iterate. Hence for every prescribed number of steps and finite set of prime states, all sufficiently large starting primes avoid that set for that many steps. This does not establish an infinite divergent forward trajectory. In particular, the conclusions at rational exponents greater than $40/19$ are unconditional, but properness at the particular square exponent is not proved here.
 
 
+### Sparse fibers at every fixed exponent
+
+For fixed $\alpha>1$ and $Y\ge2$, the number of primes $p\le X$ with $G_\alpha(p)\le Y$ is $O_{\alpha,Y}((\log X)^{\pi(Y)})$. More generally, for every $0<C<\alpha/(\alpha-1)$, there is $\eta>0$ such that
+
+$$
+\#\{p\le X:p\in\mathbb P,\ G_\alpha(p)\le(\log X)^C\}
+\ll_{\alpha,C} X^{1-\eta}.
+$$
+
+Indeed $p+Q(p^\alpha)$ is strictly increasing in $p$ and at most $3X^\alpha$ for $p\le X$, by Bertrand's postulate. Thus the count is bounded by $\Psi(3X^\alpha,Y)$, where $\Psi(Z,Y)$ counts positive integers at most $Z$ whose prime factors do not exceed $Y$. For fixed $Y$, count exponent vectors. For $Y=(\log X)^C$, take a real $s$ with $\max(0,1-1/C)<s<1/\alpha$. Rankin's bound gives
+
+$$
+\Psi(Z,Y)\le Z^s\prod_{r\le Y,\ r\in\mathbb P}(1-r^{-s})^{-1}.
+$$
+
+The logarithm of the product is $O_s(1+Y^{1-s})=o(\log X)$. This proves the estimate. In particular $G_2(p)>(\log p)^{2-\varepsilon}$ for a set of primes of relative density one, for every $0<\varepsilon<2$. The fixed-$Y$ estimate also gives convergence of $\sum_{G_\alpha(p)\le Y}1/p$. These statements do not establish properness.
+
+### Rational resonances at small prime gaps
+
+Let $\alpha=a/b>1$ with positive coprime integers $a,b$. Write $g(p)=Q(p^\alpha)-p^\alpha$ and fix $Y\ge2$ and $\varepsilon>0$. Consider primes $p$ satisfying
+
+$$
+G_\alpha(p)\le Y,\qquad g(p)\le p^{\alpha-1-\varepsilon}.
+$$
+
+**Theorem.** Apart from finitely many primes, these conditions are possible only if $a=b+1$ and $b\ge3$ is odd. In that case every sufficiently large such prime is of the form $p=R_b(u)$, where $u$ is a positive integer with prime factors at most $Y$, and
+
+$$
+R_b(u)=\sum_{j=0}^{b}c_j u^{b-j},
+\qquad
+c_j=\frac{(-1)^j}{j+1}\binom{\frac{b}{b+1}(j+1)}{j}.
+$$
+
+The next prime is then $u^{b+1}-R_b(u)$ and
+
+$$
+g(p)\longrightarrow
+\frac{1}{r(b+2)}
+\binom{b+1-1/(b+1)}{b+1},
+\qquad r=\frac{b}{b+1}.
+$$
+
+Conversely, for odd $b\ge3$, every sufficiently large $Y$-smooth integer $u$ for which both $R_b(u)$ and $u^{b+1}-R_b(u)$ are positive integers and prime yields exactly this transition, with $G_{(b+1)/b}(R_b(u))=P^+(u)$. Such inputs satisfy the preceding gap inequality whenever $0<\varepsilon\le1/b$.
+
+**Proof.** Write $n=p+Q(p^\alpha)=d u^a$ with $d$ free of $a$th powers and $u$ $Y$-smooth. There are finitely many possible $d$. Let $w=w(n)$ be the unique positive solution of $w^\alpha+w=n$. Since $n=p^\alpha+p+g(p)$, the mean-value theorem gives
+
+$$
+0<w-p\le \frac{g(p)}{\alpha p^{\alpha-1}}\ll p^{-\varepsilon}.
+$$
+
+Put $r=b/a$, $h=a-b$, and $z=n^{r-1}$. Writing $w=n^r v(z)$ leads to $v(z)=(1-zv(z))^r$. The implicit function theorem gives an analytic power series with $v(0)=1$. Lagrange inversion applied to $zv(z)=z(1-zv(z))^r$ gives
+
+$$
+v(z)=\sum_{j\ge0} c_j z^j,\qquad
+c_j=\frac{(-1)^j}{j+1}\binom{r(j+1)}j.
+$$
+
+Since $n=d u^a$, truncation at the nonnegative powers of $u$ gives
+
+$$
+p=T_d(u)+O(u^{-\eta}),\qquad
+T_d(u)=\sum_{0\le j\le b/h}
+c_j d^{r+j(r-1)}u^{b-jh}
+$$
+
+for some $\eta>0$. Here $p\asymp u^b$ and the omitted powers are negative integers.
+
+We claim that all sufficiently large solutions for each fixed $d$ satisfy $p=T_d(u)$ and that $T_d$ has rational coefficients if infinitely many solutions exist. This is an application of the $p$-adic Subspace Theorem [10], in the same general approximation framework as [11]. Let $E$ be the set of distinct positive exponents of $u$ appearing in the displayed truncation, including exponents with zero coefficient if any, and use the primitive integer vector with coordinates $p$, the powers $u^e$ for $e\in E$, and $1$. At the real place, take the first linear form to be $p-T_d(u)$, expressed in these coordinates, and take the remaining forms to be the coordinate projections other than $p$. At each prime at most $Y$, take all coordinate forms. They are linearly independent at every place. The product of their absolute values over these places is bounded by $|p-T_d(u)|$, since each $u^e$ has product one and the remaining finite-place factors from $p$ are at most one. The sup norm is comparable to $u^b$, so the Subspace Theorem puts the solutions in finitely many proper rational linear subspaces.
+
+If one such subspace contains infinitely many solutions, any nonzero rational linear relation on it must have a nonzero coefficient at $p$: a relation among distinct powers of $u$ and $1$ alone would be a nonzero polynomial vanishing at infinitely many integers. Solving the relation expresses $p$ as a rational polynomial in $u$. Its difference from $T_d(u)$ tends to zero, so these polynomials coincide. Subspaces with only finitely many solutions contribute finitely many exceptions. This proves the claim.
+
+The leading coefficient of $T_d$ is $d^{b/a}$. Since $d$ is free of $a$th powers and $(a,b)=1$, rationality forces $d=1$. If $h$ does not divide $b$, every term of $T_1$ is divisible by a positive power of $u$. On clearing a fixed denominator $D$, the equation $p=T_1(u)$ implies $u\mid Dp$. For $p>Y$ we have $(p,u)=1$, hence $u\mid D$, impossible for unbounded $u$. Thus $h\mid b$. Coprimality gives $h=1$, so $a=b+1$.
+
+Now $T_1=R_b$ and the first omitted coefficient is
+
+$$
+c_{b+1}=\frac{(-1)^{b+1}}{b+2}
+\binom{b+1-1/(b+1)}{b+1}.
+$$
+
+Consequently $w=R_b(u)+c_{b+1}/u+O(u^{-2})$. If $b$ is even, the leading error is negative, contrary to $w>p$. If $b=1$, $R_1(u)=u-1/2$ is never an integer. The only remaining possibility is odd $b\ge3$. In that case, using $w^\alpha+w=u^{b+1}$ and the mean-value theorem again yields
+
+$$
+u^{b+1}-R_b(u)^\alpha-R_b(u)
+=\frac{c_{b+1}}r+O(1/u).
+$$
+
+The constant lies strictly between zero and one: the binomial coefficient is positive and less than one, while $r(b+2)>1$. Thus for sufficiently large $u$ with $p=R_b(u)$ and $q=u^{b+1}-p$ integral, one has $q-1<p^\alpha<q$. If $p,q$ are prime, this forces $Q(p^\alpha)=q$ and $G_\alpha(p)=P^+(u^{b+1})=P^+(u)$. This also proves the converse and the stated gap limit. $\square$
+
+**Example.** For $b=3$,
+
+$$
+R_3(u)=\frac{32u^3-24u^2+15u-8}{32}.
+$$
+
+At $u=41304=2^3\cdot3\cdot1721$ the two values are the primes
+
+$$
+p=70464187766513,\qquad q=2910435195621046543.
+$$
+
+Exact integer comparisons give $(q-1)^3<p^4<q^3$, and $p+q=41304^4$. Hence $G_{4/3}(p)=1721$. The [verifier](../../experiments/P052_rational_resonance.py) checks all these assertions with integer arithmetic and deterministic primality testing in the unsigned 64-bit range.
+
+**Corollary.** For a nonresonant rational $\alpha>1$ (that is, not $(b+1)/b$ with odd $b\ge3$), a uniform bound $Q(p^\alpha)-p^\alpha=O(p^{\alpha-1-\delta})$ for some $\delta>0$ implies properness. In particular the conjectural bound $Q(x)-x=O((\log x)^2)$ implies properness at every nonresonant rational exponent greater than one. At a resonant exponent, under such a uniform gap bound, nonproperness is equivalent to the existence, for some fixed $Y$, of infinitely many $Y$-smooth integers $u$ with the two polynomial values in the theorem simultaneously integral and prime.
+
+The classification is unconditional for inputs satisfying its stated inequalities. The uniform prime-gap hypothesis in the corollary is not established at the square scale. Infinitely many prime pairs on a resonant smooth family are not established; the finite example does not imply nonproperness.
+
+
+### Local integrality of the resonant polynomials
+
+**Proposition.** Let $b\ge3$ be odd and $a=b+1$. For every prime $\ell\mid a$, put $e_\ell=v_\ell(a)$ and
+
+$$
+M_\ell=(a-3)e_\ell+v_\ell((a-2)!).
+$$
+
+If $R_b(u)$ is integral for a positive integer $u$, then $v_\ell(u)=M_\ell$ for every $\ell\mid a$. More precisely, the integral inputs form one residue class modulo
+
+$$
+D_a=\prod_{\ell\mid a}\ell^{M_\ell+e_\ell},
+$$
+
+and the inputs for which $R_b(u)$ is an odd integer form one residue class modulo $2D_a$.
+
+**Proof.** In the coefficient formula for $R_b$, the constant term is $-1/a$. For $\ell\mid a$, write $e=e_\ell$ and $v=v_\ell(u)\ge0$. The linear coefficient $c_{a-2}$ has valuation
+
+$$
+v_\ell(c_{a-2})=-(a-2)e-v_\ell((a-2)!),
+$$
+
+because the numerator factors $(a-1)^2-ai$ in the binomial expression are all units at $\ell$, as is $a-1$. For $0\le j\le a-3$, the coefficient bound
+
+$$
+v_\ell(c_j)\ge-je-v_\ell((j+1)!)
+$$
+
+follows by clearing the denominator in the defining binomial coefficient. Every term of degree at least two therefore has valuation at least $e+v$ larger than the linear term. If $v\ne M_\ell$, exactly one of the constant and linear terms has strictly smallest valuation, and that valuation is negative. Integrality consequently forces $v=M_\ell$. At this valuation the higher-degree terms are integral at $\ell$. Write $u=\ell^{M_\ell}w$ and $C_\ell=a c_{a-2}\ell^{M_\ell}$, a unit in $\mathbb Z_\ell$. The remaining condition is
+
+$$
+C_\ell w\equiv1\pmod{\ell^{e_\ell}}.
+$$
+
+This specifies one unit residue class for $w$, or one residue class for $u$ modulo $\ell^{M_\ell+e_\ell}$.
+
+For primes not dividing $a$, all the coefficients are integral at the prime: $r=b/a$ belongs to $\mathbb Z_\ell$, the binomial series for $(1-zv)^r$ has integral coefficients there, and the formal relation $v=(1-zv)^r$ determines the coefficients of $v$ recursively in $\mathbb Z_\ell$. The Chinese remainder theorem proves the asserted single class modulo $D_a$. For $\ell=2$ the higher-degree terms are even, since $M_2>0$; oddness requires the numerator $C_2 w-1$ to have exact valuation $e_2$. This fixes the remaining binary digit of $w$, proving the assertion modulo $2D_a$. $\square$
+
+For a fixed finite prime set $S$, the number of integral inputs $u\le U$ supported on $S$ is consequently $O_{b,S}((\log U)^{|S\setminus\{\ell:\ell\mid a\}|})$; there are none if $S$ omits a prime dividing $a$. At $b=3$, the condition that both $R_3(u)$ and $u^4-R_3(u)$ be odd integers is exactly $u\equiv24\pmod{64}$. If both are primes greater than five, reduction modulo three and five further gives $3\mid u$ and $u\equiv0$ or $4\pmod5$.
+
+### Conditional iterated resonance contractions at exponent four-thirds
+
+**Theorem (conditional on Schinzel's hypothesis H).** For every $L\ge1$ there are positive integers $c_1,\ldots,c_L$ and infinitely many prime orbit segments $p_L,p_{L-1},\ldots,p_0$ of $G_{4/3}$ satisfying
+
+$$
+p_j=R_3(c_jp_{j-1}),\qquad
+G_{4/3}(p_j)=p_{j-1}\quad(1\le j\le L).
+$$
+
+At each transition the second summand is the very first integer strictly greater than $p_j^{4/3}$. In particular, as the smallest state tends to infinity, the ratio of the logarithms of successive states tends to $1/3$ at every transition.
+
+**Proof.** Put $R=R_3$ and $V(u)=u^4-R(u)$. Both are irreducible over $\mathbb Q$: for $F=32R$ modulo 19 the remainder of $u^{19}-u$ upon division by $F$ is $-9u^2+7u+9$, relatively prime to $F$; for $J=32V$ modulo 13 the corresponding remainder of $u^{169}-u$ is $-6u^3+3u^2-4u+1$, relatively prime to $J$. The cubic has no linear factor and the quartic has no factor of degree one or two, proving irreducibility.
+
+Construct polynomials in the reverse orbit direction:
+
+$$
+P_0(t)=1+Mt,\qquad
+P_j(t)=R(c_jP_{j-1}(t)),\qquad
+V_j(t)=V(c_jP_{j-1}(t)).
+$$
+
+The total degree of the target list $P_0,P_1,V_1,\ldots,P_L,V_L$ is $D=1+7(3^L-1)/2$. Take $M=2^{5L+6}$ times the product of odd primes at most $D$. At stage $j$, prescribe $c_j$ to be divisible by every odd prime at most $D$ and every odd prime dividing the leading coefficients of the earlier targets. Also prescribe
+
+$$
+c_jP_{j-1}(0)\equiv24\pmod{64}.
+$$
+
+The previous constant is odd, so the Chinese remainder theorem gives an arithmetic progression for $c_j$. Inductively $P_{j-1}(t)-P_{j-1}(0)$ has coefficients divisible by $2^{5L+6-5(j-1)}$. Substitution into $R$ or $V$ loses at most five powers of two. Thus the new targets have integer coefficients, are odd-valued, and preserve the required divisibility of the nonconstant coefficients.
+
+For any nonconstant polynomial $P\in\mathbb Q[t]$, both $R(zP(t))$ and $V(zP(t))$ are irreducible over $\mathbb Q(z)[t]$: regarded as polynomials in $z$ over $\mathbb Q(t)$ they are obtained from irreducible polynomials by an invertible scaling of the variable. Their nonzero constant terms give primitivity over $\mathbb Q[t]$, and Gauss's lemma gives irreducibility in $\mathbb Q[z,t]$, hence over $\mathbb Q(z)[t]$. The simultaneous integer form of Hilbert irreducibility [6], applied after an affine substitution of the parameter $z$ into the prescribed progression, supplies a positive $c_j$ making both specialized targets irreducible. All leading coefficients are positive.
+
+The entire target list is admissible. At the prime two all target values are odd. At any odd prime at most $D$, $P_0$ is identically one and all subsequent targets are the nonzero constants $-1/4$ or $1/4$ modulo the prime. At an odd prime greater than $D$, each target is a nonzero polynomial modulo that prime: either its leading coefficient is nonzero, or the prime divides $c_j$ or an earlier leading coefficient, in which case the prescription on $c_j$ makes the target a nonzero constant. The product is a nonzero polynomial of degree at most $D$, smaller than the prime, so cannot vanish on all residues. The hypothesis H [7] now gives infinitely many positive integers $t$ for which the entire list consists of primes.
+
+Set $p_j=P_j(t)$ and $u_j=c_jp_{j-1}$. For sufficiently large $t$, $P^+(u_j)=p_{j-1}$, and the converse part of the resonance classification applies to the prime pair $R(u_j),V(u_j)$ (its algebraic conclusion about the next prime does not require a fixed smoothness bound). Thus $Q(p_j^{4/3})=V_j(t)$ and $G_{4/3}(p_j)=p_{j-1}$. The asymptotic $p_j\sim c_j^3p_{j-1}^3$ gives the contraction ratio. $\square$
+
+The theorem does not provide an infinite bounded fiber: the prime support of the integers $u_j$ varies with the orbit. It does not settle properness or forward divergence at any prescribed exponent.
+
+
 ## Prior work and scope
 
 Greatest-prime-factor recurrences and related Collatz-type maps have established predecessors [2,3]. The study of large prime factors of shifted primes is also classical [4]. The specific power-separated prime-sum map and its parameter question have not been identified in this targeted comparison; historical priority is unverified. The internal proof above is not an independently reviewed result. The bound 9 is a sufficient value, not a sharp threshold. The divergence theorem does not establish divergence for any prescribed rational parameter or determine the Lebesgue measure of the entire divergent set.
@@ -458,3 +644,5 @@ Greatest-prime-factor recurrences and related Collatz-type maps have established
 7. A. Schinzel and W. Sierpiński, [Sur certaines hypothèses concernant les nombres premiers](https://pldml.icm.edu.pl/pldml/element/bwmeta1.element.bwnjournal-article-aav4i3p185bwm), *Acta Arith.* **4** (1958), 185–208.
 8. R. C. Baker, G. Harman and J. Pintz, [The difference between consecutive primes, II](https://doi.org/10.1112/plms/83.3.532), *Proc. London Math. Soc.* (3) **83** (2001), 532–562.
 9. D. Ridout, [Rational approximations to algebraic numbers](https://doi.org/10.1112/S0025579300001182), *Mathematika* **4** (1957), 125–131.
+10. H. P. Schlickewei, [Die p-adische Verallgemeinerung des Satzes von Thue-Siegel-Roth-Schmidt](https://geodesic.mathdoc.fr/item/JRAM_1976__288_151801/), *J. Reine Angew. Math.* **288** (1976), 86–105; see also J.-H. Evertse, [The p-adic Subspace Theorem](https://pub.math.leidenuniv.nl/~evertsejh/dio2011-padicsubspace.pdf), 2011, Theorem 1.1.
+11. P. Corvaja and U. Zannier, [Some new applications of the Subspace Theorem](https://doi.org/10.1023/A:1015594913393), *Compos. Math.* **131** (2002), 319–340.
