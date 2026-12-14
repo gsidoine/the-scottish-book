@@ -1601,6 +1601,36 @@
           "status": "symbolic"
         }
       ]
+    },
+    {
+      "id": "P052",
+      "title": "The critical exponent of prime-sum dynamics",
+      "area": "number theory",
+      "file": "problems/number-theory/P052-prime-sum-dynamics.md",
+      "question": "For G_alpha(p) = P+(p + Q(p^alpha)), where Q(x) is the least prime strictly greater than x, determine the infimum of positive alpha admitting an unbounded orbit. In particular, does G_2 admit one?",
+      "status": "candidate",
+      "novelty": "unverified; related to greatest-prime-factor recurrences and prime-based Collatz variants",
+      "result": "All orbits are eventually periodic for 0<alpha≤1; a dense uncountable set of parameters in every open subinterval of (9,infinity) admits divergent orbits, giving 1≤alpha_*≤9 (internal proof)",
+      "verification": "Analytical proof using short-interval Bombieri–Vinogradov and Brun–Titchmarsh; no independent review; square-scale divergence unresolved",
+      "sources": [
+        {
+          "name": "Perelli, Pintz and Salerno (1984), Bombieri's theorem in short intervals",
+          "url": "https://www.numdam.org/item/ASNSP_1984_4_11_4_529_0/"
+        },
+        {
+          "name": "Back and Caragiu (2010), The greatest prime factor and recurrent sequences",
+          "url": "https://doi.org/10.1080/00150517.2010.12428090"
+        },
+        {
+          "name": "OEIS A266551, 3p+1 map",
+          "url": "https://oeis.org/A266551"
+        },
+        {
+          "name": "Wu (2019), On values taken by the largest prime factor of shifted primes",
+          "url": "https://doi.org/10.1017/S144678871800023X"
+        }
+      ],
+      "rewards": []
     }
   ],
   "catalogue_policy": "Open to community contributions; proposed additions and status changes require source review"
