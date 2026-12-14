@@ -1512,10 +1512,10 @@
       "area": "probability",
       "file": "problems/probability/P049-random-coprimality-matrix-rank.md",
       "question": "When each integer of [n] is retained independently with probability p, does the F_2 rank of the induced coprimality matrix divided by n converge, for every fixed 0<p<1?",
-      "status": "candidate",
-      "novelty": "unverified; full-matrix rank classical, random principal-submatrix limit needs a targeted specialist comparison",
-      "result": "Known exact full rank equals the squarefree count; bounded-differences concentration and an expected-rank radical-occupancy upper bound are proved",
-      "verification": "Exact binary Gaussian elimination for finite Bernoulli subsets with fixed seeds; simulations do not prove convergence",
+      "status": "proved internally",
+      "novelty": "historical priority unverified; classical divisibility factorization and primewise multiplicative matrix decomposition are related",
+      "result": "Almost-sure rank-density limit for every retention probability, with an explicit finite polynomial approximation of error at most 6/(pi^2 K); extends to every multiplicative gcd kernel over any field. The characteristic-zero coprimality rank density strictly exceeds each positive-characteristic density for 0<p<1 (internal proof)",
+      "verification": "Complete analytical proof via a low-rank divisor truncation and smooth-part blocks; exact finite checks and rational block integral verifier; independent review pending",
       "sources": [
         {
           "name": "OEIS A013928, full coprimality-matrix rank",
@@ -1528,6 +1528,14 @@
         {
           "name": "Coja-Oghlan et al. (2023), The rank of sparse random matrices",
           "url": "https://doi.org/10.1002/rsa.21085"
+        },
+        {
+          "name": "Hilberdink (2017), Matrices with multiplicative entries are tensor products",
+          "url": "https://doi.org/10.1016/j.laa.2017.06.037"
+        },
+        {
+          "name": "van der Hofstad, Müller and Zhu, The rank of sparse symmetric matrices over arbitrary fields",
+          "url": "https://doi.org/10.1002/rsa.21258"
         }
       ],
       "rewards": [
