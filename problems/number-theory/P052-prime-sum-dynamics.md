@@ -551,6 +551,84 @@ Exact integer comparisons give $(q-1)^3<p^4<q^3$, and $p+q=41304^4$. Hence $G_{4
 The classification is unconditional for inputs satisfying its stated inequalities. The uniform prime-gap hypothesis in the corollary is not established at the square scale. Infinitely many prime pairs on a resonant smooth family are not established; the finite example does not imply nonproperness.
 
 
+### Local integrality of the resonant polynomials
+
+**Proposition.** Let $b\ge3$ be odd and $a=b+1$. For every prime $\ell\mid a$, put $e_\ell=v_\ell(a)$ and
+
+$$
+M_\ell=(a-3)e_\ell+v_\ell((a-2)!).
+$$
+
+If $R_b(u)$ is integral for a positive integer $u$, then $v_\ell(u)=M_\ell$ for every $\ell\mid a$. More precisely, the integral inputs form one residue class modulo
+
+$$
+D_a=\prod_{\ell\mid a}\ell^{M_\ell+e_\ell},
+$$
+
+and the inputs for which $R_b(u)$ is an odd integer form one residue class modulo $2D_a$.
+
+**Proof.** In the coefficient formula for $R_b$, the constant term is $-1/a$. For $\ell\mid a$, write $e=e_\ell$ and $v=v_\ell(u)\ge0$. The linear coefficient $c_{a-2}$ has valuation
+
+$$
+v_\ell(c_{a-2})=-(a-2)e-v_\ell((a-2)!),
+$$
+
+because the numerator factors $(a-1)^2-ai$ in the binomial expression are all units at $\ell$, as is $a-1$. For $0\le j\le a-3$, the coefficient bound
+
+$$
+v_\ell(c_j)\ge-je-v_\ell((j+1)!)
+$$
+
+follows by clearing the denominator in the defining binomial coefficient. Every term of degree at least two therefore has valuation at least $e+v$ larger than the linear term. If $v\ne M_\ell$, exactly one of the constant and linear terms has strictly smallest valuation, and that valuation is negative. Integrality consequently forces $v=M_\ell$. At this valuation the higher-degree terms are integral at $\ell$. Write $u=\ell^{M_\ell}w$ and $C_\ell=a c_{a-2}\ell^{M_\ell}$, a unit in $\mathbb Z_\ell$. The remaining condition is
+
+$$
+C_\ell w\equiv1\pmod{\ell^{e_\ell}}.
+$$
+
+This specifies one unit residue class for $w$, or one residue class for $u$ modulo $\ell^{M_\ell+e_\ell}$.
+
+For primes not dividing $a$, all the coefficients are integral at the prime: $r=b/a$ belongs to $\mathbb Z_\ell$, the binomial series for $(1-zv)^r$ has integral coefficients there, and the formal relation $v=(1-zv)^r$ determines the coefficients of $v$ recursively in $\mathbb Z_\ell$. The Chinese remainder theorem proves the asserted single class modulo $D_a$. For $\ell=2$ the higher-degree terms are even, since $M_2>0$; oddness requires the numerator $C_2 w-1$ to have exact valuation $e_2$. This fixes the remaining binary digit of $w$, proving the assertion modulo $2D_a$. $\square$
+
+For a fixed finite prime set $S$, the number of integral inputs $u\le U$ supported on $S$ is consequently $O_{b,S}((\log U)^{|S\setminus\{\ell:\ell\mid a\}|})$; there are none if $S$ omits a prime dividing $a$. At $b=3$, the condition that both $R_3(u)$ and $u^4-R_3(u)$ be odd integers is exactly $u\equiv24\pmod{64}$. If both are primes greater than five, reduction modulo three and five further gives $3\mid u$ and $u\equiv0$ or $4\pmod5$.
+
+### Conditional iterated resonance contractions at exponent four-thirds
+
+**Theorem (conditional on Schinzel's hypothesis H).** For every $L\ge1$ there are positive integers $c_1,\ldots,c_L$ and infinitely many prime orbit segments $p_L,p_{L-1},\ldots,p_0$ of $G_{4/3}$ satisfying
+
+$$
+p_j=R_3(c_jp_{j-1}),\qquad
+G_{4/3}(p_j)=p_{j-1}\quad(1\le j\le L).
+$$
+
+At each transition the second summand is the very first integer strictly greater than $p_j^{4/3}$. In particular, as the smallest state tends to infinity, the ratio of the logarithms of successive states tends to $1/3$ at every transition.
+
+**Proof.** Put $R=R_3$ and $V(u)=u^4-R(u)$. Both are irreducible over $\mathbb Q$: for $F=32R$ modulo 19 the remainder of $u^{19}-u$ upon division by $F$ is $-9u^2+7u+9$, relatively prime to $F$; for $J=32V$ modulo 13 the corresponding remainder of $u^{169}-u$ is $-6u^3+3u^2-4u+1$, relatively prime to $J$. The cubic has no linear factor and the quartic has no factor of degree one or two, proving irreducibility.
+
+Construct polynomials in the reverse orbit direction:
+
+$$
+P_0(t)=1+Mt,\qquad
+P_j(t)=R(c_jP_{j-1}(t)),\qquad
+V_j(t)=V(c_jP_{j-1}(t)).
+$$
+
+The total degree of the target list $P_0,P_1,V_1,\ldots,P_L,V_L$ is $D=1+7(3^L-1)/2$. Take $M=2^{5L+6}$ times the product of odd primes at most $D$. At stage $j$, prescribe $c_j$ to be divisible by every odd prime at most $D$ and every odd prime dividing the leading coefficients of the earlier targets. Also prescribe
+
+$$
+c_jP_{j-1}(0)\equiv24\pmod{64}.
+$$
+
+The previous constant is odd, so the Chinese remainder theorem gives an arithmetic progression for $c_j$. Inductively $P_{j-1}(t)-P_{j-1}(0)$ has coefficients divisible by $2^{5L+6-5(j-1)}$. Substitution into $R$ or $V$ loses at most five powers of two. Thus the new targets have integer coefficients, are odd-valued, and preserve the required divisibility of the nonconstant coefficients.
+
+For any nonconstant polynomial $P\in\mathbb Q[t]$, both $R(zP(t))$ and $V(zP(t))$ are irreducible over $\mathbb Q(z)[t]$: regarded as polynomials in $z$ over $\mathbb Q(t)$ they are obtained from irreducible polynomials by an invertible scaling of the variable. Their nonzero constant terms give primitivity over $\mathbb Q[t]$, and Gauss's lemma gives irreducibility in $\mathbb Q[z,t]$, hence over $\mathbb Q(z)[t]$. The simultaneous integer form of Hilbert irreducibility [6], applied after an affine substitution of the parameter $z$ into the prescribed progression, supplies a positive $c_j$ making both specialized targets irreducible. All leading coefficients are positive.
+
+The entire target list is admissible. At the prime two all target values are odd. At any odd prime at most $D$, $P_0$ is identically one and all subsequent targets are the nonzero constants $-1/4$ or $1/4$ modulo the prime. At an odd prime greater than $D$, each target is a nonzero polynomial modulo that prime: either its leading coefficient is nonzero, or the prime divides $c_j$ or an earlier leading coefficient, in which case the prescription on $c_j$ makes the target a nonzero constant. The product is a nonzero polynomial of degree at most $D$, smaller than the prime, so cannot vanish on all residues. The hypothesis H [7] now gives infinitely many positive integers $t$ for which the entire list consists of primes.
+
+Set $p_j=P_j(t)$ and $u_j=c_jp_{j-1}$. For sufficiently large $t$, $P^+(u_j)=p_{j-1}$, and the converse part of the resonance classification applies to the prime pair $R(u_j),V(u_j)$ (its algebraic conclusion about the next prime does not require a fixed smoothness bound). Thus $Q(p_j^{4/3})=V_j(t)$ and $G_{4/3}(p_j)=p_{j-1}$. The asymptotic $p_j\sim c_j^3p_{j-1}^3$ gives the contraction ratio. $\square$
+
+The theorem does not provide an infinite bounded fiber: the prime support of the integers $u_j$ varies with the orbit. It does not settle properness or forward divergence at any prescribed exponent.
+
+
 ## Prior work and scope
 
 Greatest-prime-factor recurrences and related Collatz-type maps have established predecessors [2,3]. The study of large prime factors of shifted primes is also classical [4]. The specific power-separated prime-sum map and its parameter question have not been identified in this targeted comparison; historical priority is unverified. The internal proof above is not an independently reviewed result. The bound 9 is a sufficient value, not a sharp threshold. The divergence theorem does not establish divergence for any prescribed rational parameter or determine the Lebesgue measure of the entire divergent set.
