@@ -66,6 +66,8 @@ The [even-period step-two theorem](../../theorems/P051-even-step-two-cores.md) e
 
 The [odd-period step-two certificate](../../theorems/P051-odd-step-two-certificate.md) establishes the remaining step-two case at every admissible odd period, without a bound on the connectivity order. A standard-library Python checker independently verifies 722 arithmetic disjunctions by positive integer linear combinations and proves the two propositional abstractions unsatisfiable. Together with the preceding theorems, this gives a computer-assisted proof of the conjectured bound for $k\ge4$, $m>2(k-1)$ and at least $\lfloor k/2\rfloor+1$ paired residues. The unrestricted conjecture remains open.
 
+The [short-core propagation theorem](../../theorems/P051-short-core-propagation.md) gives an unconditional sufficient condition at arbitrary order using a balanced four-offset core, sufficiently many central offsets, and a window-packing bound. A long-shift gcd condition also permits nonprimitive cores. At order three a primitive balanced four-offset subpalette of span at most half the full span suffices. The criterion does not require paired residues and applies to infinite families with distinct positive pairwise differences at every order. The unrestricted conjecture remains open.
+
 ## Finite evidence
 
 The [exact C++17 verifier](../../experiments/P051_higher_connectivity.cpp) checks the predicted residue partition and every deletion of $k-1$ vertices from each component, including nonprimitive palettes. Reproduction:
