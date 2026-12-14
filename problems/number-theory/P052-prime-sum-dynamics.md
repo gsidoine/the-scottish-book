@@ -3,8 +3,8 @@
 <!-- DOSSIER-SUMMARY -->
 > **Research question:** For G_alpha(p) = P+(p + Q(p^alpha)), where Q(x) is the least prime strictly greater than x, determine the infimum of positive alpha admitting an unbounded orbit. In particular, does G_2 admit one?  
 > **Formulation:** candidate. **Novelty:** unverified; related to greatest-prime-factor recurrences and prime-based Collatz variants.  
-> **Verified/known progress:** All orbits are eventually periodic for 0<alpha≤1; full-dimensional compact null sets of divergent parameters occur locally above 9, giving 1≤alpha_*≤9. Almost every parameter above 9 has positive upper prime density of starting states for each prescribed finite rapidly expanding run (internal proofs).  
-> **Finite evidence:** Analytical proofs using short-interval Bombieri–Vinogradov, Brun–Titchmarsh, upper-bound sieves and mass distribution; no independent review; square-scale divergence unresolved.  
+> **Verified/known progress:** All orbits are eventually periodic for 0<alpha≤1; full-dimensional compact null sets of divergent parameters occur locally above 9, giving 1≤alpha_*≤9. Almost every parameter above 9 has positive upper prime density of starting states for each prescribed finite rapidly expanding run (internal proofs) The map is finite-to-one for almost every alpha>1 and every rational alpha>40/19; infinite fibers at alpha=2 would force prime gaps of size p^(1-o(1)) near p^2.  
+> **Finite evidence:** Analytical proofs using short-interval prime distribution, sieves, mass distribution and Ridout's theorem; no independent review; square-scale divergence unresolved.  
 > **Symbolic prize:** —  
 > **Navigation:** [Full problem catalogue](../../README.md#problem-catalogue) · [Status and scope](../../README.md#status-and-scope) · [Literature and audits](../../README.md#literature-and-audits)
 <!-- /DOSSIER-SUMMARY -->
@@ -349,9 +349,103 @@ The [finite verifier](../../experiments/P052_square_scan.cpp) enumerates every p
 Run with a GNU C++17 compiler: compile the verifier using optimization and execute it with the cutoff 10000000. The computation does not exclude cycles containing larger primes or prove that any orbit diverges.
 
 
+## Finite preimages and Diophantine approximation
+
+Call the map $G_\alpha$ proper on the primes if $G_\alpha(p)\to\infty$ as $p\to\infty$ through the primes. Equivalently, every prime has finitely many preimages.
+
+### Metric properness
+
+**Theorem.** For $1<A<B$, the set of $\alpha\in[A,B]$ for which $G_\alpha$ is not proper has Hausdorff dimension at most $1/A$. In particular $G_\alpha$ is proper for Lebesgue-almost every $\alpha>1$.
+
+**Proof.** Fix $Y\ge2$ and let $\mathcal S_Y$ be the positive integers all of whose prime factors are at most $Y$. For every $c>0$,
+
+$$
+\sum_{n\in\mathcal S_Y}n^{-c}
+=\prod_{r\le Y,\ r\in\mathbb P}(1-r^{-c})^{-1}<\infty.
+$$
+
+If $G_\alpha(p)\le Y$, then $n=p+Q(p^\alpha)$ belongs to $\mathcal S_Y$. For $\alpha\in[A,B]$, we have $p\le n^{1/A}$ and, by Bertrand's postulate, $n\le3p^B$ for sufficiently large $p$. Put $q=n-p$. Any sufficiently large $n$ therefore has $q\asymp n$ and $\log p\asymp\log n$, with constants depending on $A,B$.
+
+For fixed $n$ and $p$ with $q=n-p$ prime, denote its preceding prime by $q^-$. The parameter interval supporting this transition, intersected with $[A,B]$, is
+
+$$
+I_{n,p}=[A,B]\cap
+\left[\frac{\log q^-}{\log p},\frac{\log q}{\log p}\right).
+$$
+
+By the prime-gap bound of Baker, Harman and Pintz [8], $q-q^-\ll n^{21/40}$, so
+
+$$
+|I_{n,p}|\ll\frac{q-q^-}{n\log n}.
+$$
+
+All possible $q$ lie in $[n-n^{1/A},n]$. The prime-gap intervals $(q^-,q]$ have disjoint interiors as $q$ varies. At most one such interval crosses the left endpoint of this range; its length is $O(n^{21/40})$. For all others, the sum of their lengths is at most $n^{1/A}$, and their number is $O(n^{1/A})$. Thus, for $1/A<s<1$, concavity of $t^s$ gives
+
+$$
+\sum_{p:\ I_{n,p}\ne\varnothing}|I_{n,p}|^s
+\ll_s (\log n)^{-s}
+\left(n^{1/A-s}+n^{-19s/40}\right).
+$$
+
+In the sum only prime $p$ and prime $q=n-p$ are included. Both exponents of $n$ on the right are negative. Summing over $n\in\mathcal S_Y$ therefore gives a convergent series. A parameter for which $G_\alpha(p)\le Y$ for infinitely many distinct $p$ belongs to infinitely many of these intervals with $n\to\infty$. Their diameters tend uniformly to zero by the gap bound. The Hausdorff covering criterion gives zero $s$-dimensional Hausdorff measure for this exceptional set. Taking a countable union over integer $Y$ and then $s$ decreasing to $1/A$ proves the dimension bound. A countable compact cover of $(1,\infty)$ proves the measure assertion. $\square$
+
+### Rational parameters and the square-root gap obstruction
+
+**Theorem.** Fix a rational $\alpha\ge2$, a real $Y\ge2$ and $\varepsilon>0$. For every sufficiently large prime $p$ satisfying $G_\alpha(p)\le Y$,
+
+$$
+Q(p^\alpha)-p^\alpha>p^{\alpha-1-\varepsilon}.
+$$
+
+Consequently $G_\alpha$ is proper for every rational $\alpha>40/19$, in particular for every integer exponent $k\ge3$. If $G_2$ is not proper, then for each $\varepsilon>0$ there exist infinitely many primes $p$ with a prime-free interval immediately above $p^2$ of length at least $p^{1-\varepsilon}$. In particular the conjectural bound $Q(x)-x=O((\log x)^2)$ implies properness of $G_2$.
+
+**Proof.** Write $g=Q(p^\alpha)-p^\alpha>0$ and $n=p^\alpha+p+g$. If $G_\alpha(p)\le Y$, then $n\in\mathcal S_Y$. We use the following consequence of Ridout's theorem [9]: for any irrational real algebraic $\xi$, any fixed finite set $S$ of primes and any $\eta>0$, there are only finitely many reduced fractions $h/v$, with $v>0$ supported on $S$, such that
+
+$$
+|\xi-h/v|<v^{-1-\eta}.
+$$
+
+The conclusion also excludes infinitely many not necessarily reduced fractions with unbounded $v$ satisfying this inequality: reduction can only decrease the denominator, and a finite set of rational values distinct from $\xi$ cannot approximate it with errors tending to zero.
+
+First suppose $\alpha=a/b>2$, where $a,b$ are relatively prime positive integers. If the asserted inequality fails infinitely often, choose $\eta_0>0$ smaller than both $\varepsilon$ and $\alpha-2$. Then along the exceptional sequence
+
+$$
+n=p^\alpha(1+O(p^{-1-\eta_0})).
+$$
+
+Write $n=d u^a$ with $d$ free of $a$th powers and $d,u\in\mathcal S_Y$. There are only finitely many possible $d$, so pass to an infinite subsequence with $d$ fixed. Taking the $b/a$ power gives $u^b\asymp p$ and
+
+$$
+0<d^{b/a}-\frac{p}{u^b}
+=O((u^b)^{-1-\eta_0}).
+$$
+
+If $d>1$, then $d^{b/a}$ is irrational by unique factorization and coprimality of $a,b$. Apply Ridout's theorem with denominator $u^b$ supported on the primes at most $Y$ and a smaller positive exponent. If $d=1$, the positive difference from $1$ is at least $1/u^b$, also a contradiction.
+
+For $\alpha=2$ the additive summand $p$ is at the limiting approximation scale and must be removed by completing the square. Write $n=d u^2$ with $d$ squarefree and pass to a subsequence with $d$ fixed. Since
+
+$$
+(2u\sqrt d)^2-(2p+1)^2=4g-1>0,
+$$
+
+the assumption $g\le p^{1-\varepsilon}$ gives
+
+$$
+0<\sqrt d-\frac{2p+1}{2u}
+=\frac{4g-1}{2u(2u\sqrt d+2p+1)}
+\ll u^{-1-\varepsilon}.
+$$
+
+Here $u\asymp p$, and the denominator $2u$ is again supported on a fixed finite prime set. Ridout's theorem (or the elementary rational bound if $d=1$) gives a contradiction.
+
+Finally [8] gives $g\ll p^{21\alpha/40}$. If $\alpha>40/19$, then $21\alpha/40<\alpha-1$; choose $\varepsilon$ sufficiently small to contradict the necessary lower bound for all large $p$ with bounded image. This proves properness. At $\alpha=2$ the necessary bound translates directly into the claimed prime-free intervals. $\square$
+
+Properness implies that every fixed finite iterate is proper as well: a finite set has finitely many preimages under each fixed iterate. Hence for every prescribed number of steps and finite set of prime states, all sufficiently large starting primes avoid that set for that many steps. This does not establish an infinite divergent forward trajectory. In particular, the conclusions at rational exponents greater than $40/19$ are unconditional, but properness at the particular square exponent is not proved here.
+
+
 ## Prior work and scope
 
-Greatest-prime-factor recurrences and related Collatz-type maps have established predecessors [2,3]. The study of large prime factors of shifted primes is also classical [4]. The specific power-separated prime-sum map and its parameter question have not been identified in this targeted comparison; historical priority is unverified. The internal proof above is not an independently reviewed result. The bound 9 is a sufficient value, not a sharp threshold. In particular it gives no conclusion for any prescribed rational parameter and does not determine the Lebesgue measure of the entire divergent set.
+Greatest-prime-factor recurrences and related Collatz-type maps have established predecessors [2,3]. The study of large prime factors of shifted primes is also classical [4]. The specific power-separated prime-sum map and its parameter question have not been identified in this targeted comparison; historical priority is unverified. The internal proof above is not an independently reviewed result. The bound 9 is a sufficient value, not a sharp threshold. The divergence theorem does not establish divergence for any prescribed rational parameter or determine the Lebesgue measure of the entire divergent set.
 
 ## References
 
@@ -362,3 +456,5 @@ Greatest-prime-factor recurrences and related Collatz-type maps have established
 5. H. Halberstam and H.-E. Richert, *Sieve Methods*, Academic Press, 1974, Chapter 3 (Selberg upper-bound sieve).
 6. J.-P. Serre, [Topics in Galois Theory](https://www.routledge.com/Topics-in-Galois-Theory-2nd-Edition/Serre/p/book/9781568814124), 2nd ed., Chapter 3 (Hilbert irreducibility and thin sets).
 7. A. Schinzel and W. Sierpiński, [Sur certaines hypothèses concernant les nombres premiers](https://pldml.icm.edu.pl/pldml/element/bwmeta1.element.bwnjournal-article-aav4i3p185bwm), *Acta Arith.* **4** (1958), 185–208.
+8. R. C. Baker, G. Harman and J. Pintz, [The difference between consecutive primes, II](https://doi.org/10.1112/plms/83.3.532), *Proc. London Math. Soc.* (3) **83** (2001), 532–562.
+9. D. Ridout, [Rational approximations to algebraic numbers](https://doi.org/10.1112/S0025579300001182), *Mathematika* **4** (1957), 125–131.
