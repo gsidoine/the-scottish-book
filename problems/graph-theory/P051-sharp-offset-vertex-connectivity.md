@@ -56,6 +56,8 @@ The [inductive separator-rigidity theorem](../../theorems/P051-inductive-separat
 
 The [twin-separator theorem](../../theorems/P051-twin-separators.md) proves that no pair of vertices with identical neighbourhoods separates a primitive six-offset graph at the critical length. More generally, for a palette consisting of two arithmetic runs of common step crossing zero, a deletion contained in one side of a single index residue class cannot separate the graph. A boundary-colouring test excludes all but 36 of 1,057,771 candidate pairs in the primitive enumeration through span 16 using paths of length at most eight; the remaining pairs are covered by these structural results. A cycle of independent blocks provides an infinite family showing why no fixed detour radius suffices for that test alone. The order-three conjecture remains open.
 
+The [critical paired-core theorem](../../theorems/P051-critical-paired-cores.md) reduces the required paired-core size to $(k+1)/2$ at odd orders $k\ge5$ when the period is prime and the core is not an arithmetic progression. For a progression of invertible step, every putative separator consists of two cyclic colour intervals with explicitly determined holes; incomplete boundary shifts yield further sufficient conditions. These results do not resolve the unrestricted conjecture.
+
 ## Finite evidence
 
 The [exact C++17 verifier](../../experiments/P051_higher_connectivity.cpp) checks the predicted residue partition and every deletion of $k-1$ vertices from each component, including nonprimitive palettes. Reproduction:
