@@ -115,26 +115,26 @@ The first inequality follows from the mean-value theorem and $q<p^B$ upon choosi
 
 **Theorem.** Let $U$ be any nonempty open subinterval of $(9,\infty)$. There exist a prime $p_0$ and a compact set $K\subset U$ of Lebesgue measure zero and Hausdorff dimension one such that, for every $\alpha\in K$, the orbit from $p_0$ satisfies
 
-$
+$$
 p_{j+1}>p_j^{8/3}\qquad(j\ge0).
-$
+$$
 
 In particular the divergent parameter set has Hausdorff dimension one in every such interval.
 
 **Proof.** Use the constants $\theta,\delta,\gamma,A,B,c$ from the preceding construction, with $[A,B]\subset U$. Choose a sufficiently large prime $p_0$ and an initial closed interval $I_0\subset[A,B]$ of length $1/\log p_0$. In addition to the lower width condition of the preceding construction, impose
 
-$
+$$
 \frac{c}{p^{B/\gamma}\log p}\le |I|\le\frac1{\log p}
-$
+$$
 
 on each interval $I=[a,b]$ labelled by its current prime $p$. The initial interval satisfies both conditions.
 
 Put $x=p^a$, $h=(x\log p)^{-1}$ and $L=p^b-p^a$. Uniformly over admissible intervals,
 
-$
+$$
 L\asymp x|I|\log p=|I|/h,\qquad
 L/x^\theta\longrightarrow\infty
-$
+$$
 
 as $p\to\infty$. The first assertion follows from $(b-a)\log p\le1$; the second follows from the lower width condition and $1-B/(\gamma A)>\theta$.
 
@@ -142,58 +142,58 @@ In the middle half of $(p^a,p^b)$, place disjoint successive intervals $(t,t+t^\
 
 Retain the intervals $J_q$ of the preceding construction for all these primes. Each is contained in $I$, has length comparable to $h$, and is separated from every other retained interval by a gap of at least $c_2 h$, by the mean-value theorem and the separation of distinct integers. The number $N(I)$ of children therefore satisfies
 
-$
+$$
 N(I)\gg \frac{|I|}{h\log p}.
-$
+$$
 
 All constants may depend on $A,B$ but are independent of the vertex. Each child is labelled by $p'=P^+(p+q)$, where
 
-$
+$$
 p^\gamma<p'\le p^{B+1}.
-$
+$$
 
 The lower width condition is inherited as before. The upper condition follows from $|J_q|\ll p^{-A}/\log p$ and $\log p'\le(B+1)\log p$. Thus the construction continues at every vertex. The limit set $K$ is compact, and each of its parameters has the stated orbit from the common prime $p_0$.
 
 Give each child an equal fraction of its parent's mass, starting with mass one on $I_0$. This defines a Borel probability measure $\mu$ supported on $K$. For every child $J$ of $I$,
 
-$
+$$
 \frac{\mu(J)}{|J|}\le C\log p\,\frac{\mu(I)}{|I|}.
-$
+$$
 
 Along a branch write $p_i$ for the successive prime labels and $I_i$ for the successive intervals. The inequalities on $p'$ give
 
-$
+$$
 \gamma^i\log p_0\le \log p_i\le(B+1)^i\log p_0.
-$
+$$
 
 Iteration of the density inequality consequently yields
 
-$
+$$
 \mu(I_n)\le |I_n|\exp(O((n+1)^2)).
-$
+$$
 
 The interval length satisfies $|I_n|\ll p_{n-1}^{-A}/\log p_{n-1}$ for $n\ge1$, and hence $\log(1/|I_n|)\gg\gamma^{n-1}$, uniformly over branches. For each $0<t<1$ it follows that
 
-$
+$$
 \mu(I)\le C_t|I|^t
-$
+$$
 
 for every construction interval, including $I_0$ after adjusting the constant. Also $\log p\ll1+\log(1/|I|)$ for every noninitial interval labelled by $p$, using the upper growth inequality and the same upper bound on the interval length.
 
 Fix $0<s<t<1$. Let $V$ be an arbitrary interval of positive length $r$. If $V\cap K$ contains at most one point, it has zero mass because the preceding bound implies that $\mu$ has no atoms. Otherwise follow the unique construction interval containing all of $V\cap K$ until the first interval $I$ for which at least two children meet $V\cap K$. Such an interval exists since diameters tend uniformly to zero. The separation of its children gives $r\gg h$, and at most $O(r/h)$ children can meet $V$. Their masses are all equal. Consequently
 
-$
+$$
 \mu(V)\le \mu(I)\min\left(1,\frac{C r\log p}{|I|}\right)
 \le C^s r^s\frac{\mu(I)(\log p)^s}{|I|^s}.
-$
+$$
 
 The last factor is bounded uniformly: for noninitial intervals use $\mu(I)\le C_t|I|^t$ and $\log p\ll1+\log(1/|I|)$, and for the initial interval it is a fixed constant. Thus $\mu(V)\ll_s r^s$. The mass distribution principle implies $\dim_{\mathrm H}K\ge s$. Letting $s$ tend to one establishes $\dim_{\mathrm H}K=1$.
 
 Finally, each child $J_q$ lies in
 
-$
+$$
 \left[\frac{\log(q-1)}{\log p},\frac{\log q}{\log p}\right]\subset I.
-$
+$$
 
 These larger intervals have disjoint interiors. The ratio of the length of $J_q$ to the length of its larger interval is at most $q/(2(q-1))\le3/4$ by the mean-value theorem. The total length retained at each stage is therefore at most three quarters of the previous total length. Hence $K$ has Lebesgue measure zero. $\square$
 
