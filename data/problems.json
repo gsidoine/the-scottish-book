@@ -1610,8 +1610,8 @@
       "question": "For G_alpha(p) = P+(p + Q(p^alpha)), where Q(x) is the least prime strictly greater than x, determine the infimum of positive alpha admitting an unbounded orbit. In particular, does G_2 admit one?",
       "status": "candidate",
       "novelty": "unverified; related to greatest-prime-factor recurrences and prime-based Collatz variants",
-      "result": "All orbits are eventually periodic for 0<alpha≤1; every open subinterval of (9,infinity) contains a compact null set of Hausdorff dimension one of divergent parameters with a common starting prime, giving 1≤alpha_*≤9 (internal proof)",
-      "verification": "Analytical proofs using short-interval Bombieri–Vinogradov, Brun–Titchmarsh and a mass distribution argument; no independent review; square-scale divergence unresolved",
+      "result": "All orbits are eventually periodic for 0<alpha≤1; full-dimensional compact null sets of divergent parameters occur locally above 9, giving 1≤alpha_*≤9. Almost every parameter above 9 has positive upper prime density of starting states for each prescribed finite rapidly expanding run (internal proofs)",
+      "verification": "Analytical proofs using short-interval Bombieri–Vinogradov, Brun–Titchmarsh, upper-bound sieves and mass distribution; no independent review; square-scale divergence unresolved",
       "sources": [
         {
           "name": "Perelli, Pintz and Salerno (1984), Bombieri's theorem in short intervals",
