@@ -107,47 +107,47 @@ has critical length $m$, exactly $r+1$ paired residues at that period, and verte
 
 **Theorem 6.** Under the original sign and length hypotheses, suppose that for some $0\le p\le m-r-1$,
 
-$
+$$
 [p,p+r]_{\mathbb Z}\cup[p-m,p+r-m]_{\mathbb Z}\subseteq D.
-$
+$$
 
 Then $H_m(D)$ is $k$-vertex-connected. There is no primality or additional length hypothesis.
 
 **Proof.** Apply Theorem 3 with $t=1$. In a putative separation, the left endpoints survive with the same colour, which we call red. The blue left vertices form an integer interval $[l,u]\subseteq[1,m-1]$. The red left vertices form the intervals $[0,l-\alpha-1]$ and $[u+\beta+1,m]$, where $0\le\alpha,\beta\le r$ are the adjacent gaps. The blue right interval in the original coordinates is
 
-$
+$$
 [l+p+r-\alpha,u+p+\beta]\pmod m.
-$
+$$
 
 Put $a=-\min D$ and $b=\max D$, so $a+b\le m+2r$.
 
 If the blue right interval is $[v,w]$ with $v=l+p+r-\alpha$ and $w=u+p+\beta<m$, its differences with the two red left intervals exclude from $D$ every integer in
 
-$
+$$
 [v-m,p-1]\cup[p+r+1,w].
-$
+$$
 
 Here $v-m<0$ and $p+r<w$. The negative sign count forces $a+v-m\ge k$; the nonnegative sign count forces $b-w\ge r$, because only $r+1$ nonnegative offsets can lie in the middle interval $[p,p+r]$. Thus $a+b\ge m+w-v+3r+1>m+2r$, a contradiction.
 
 If the blue right interval is $[v,w]$ with $v=l+p+r-\alpha-m\ge0$ and $w=u+p+\beta-m$, the corresponding forbidden intervals are
 
-$
+$$
 [v-m,p-1-m]\cup[p+r+1-m,w].
-$
+$$
 
 Only $r+1$ negative offsets can lie in the middle interval $[p-m,p+r-m]$. The negative and nonnegative sign counts now force $a+v-m\ge r$ and $b-w\ge k$, respectively. This gives the same contradiction.
 
 Otherwise the blue right interval wraps around zero, and the red right vertices form the ordinary integer interval
 
-$
+$$
 [u+p+r+1-m,l+p-1].
-$
+$$
 
 Its differences with the blue left interval exclude all integers in $[p+r+1-m,p-1]$. These $m-r-1$ integers are contained in the span of $D$, since the paired core contains $p-m$ and $p+r$. Hence
 
-$
+$$
 |D|\le (m+2r+1)-(m-r-1)=3r+2<2k,
-$
+$$
 
 contradicting the sign counts. All cases are impossible. The minimum-degree theorem gives the required graph order. $\square$
 
