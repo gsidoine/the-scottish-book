@@ -3,8 +3,8 @@
 <!-- DOSSIER-SUMMARY -->
 > **Research question:** For G_alpha(p) = P+(p + Q(p^alpha)), where Q(x) is the least prime strictly greater than x, determine the infimum of positive alpha admitting an unbounded orbit. In particular, does G_2 admit one?  
 > **Formulation:** candidate. **Novelty:** unverified; related to greatest-prime-factor recurrences and prime-based Collatz variants.  
-> **Verified/known progress:** All orbits are eventually periodic for 0<alpha≤1; a dense uncountable set of parameters in every open subinterval of (9,infinity) admits divergent orbits, giving 1≤alpha_*≤9 (internal proof).  
-> **Finite evidence:** Analytical proof using short-interval Bombieri–Vinogradov and Brun–Titchmarsh; no independent review; square-scale divergence unresolved.  
+> **Verified/known progress:** All orbits are eventually periodic for 0<alpha≤1; every open subinterval of (9,infinity) contains a compact null set of Hausdorff dimension one of divergent parameters with a common starting prime, giving 1≤alpha_*≤9 (internal proof).  
+> **Finite evidence:** Analytical proofs using short-interval Bombieri–Vinogradov, Brun–Titchmarsh and a mass distribution argument; no independent review; square-scale divergence unresolved.  
 > **Symbolic prize:** —  
 > **Navigation:** [Full problem catalogue](../../README.md#problem-catalogue) · [Status and scope](../../README.md#status-and-scope) · [Literature and audits](../../README.md#literature-and-audits)
 <!-- /DOSSIER-SUMMARY -->
@@ -111,6 +111,94 @@ $$
 
 The first inequality follows from the mean-value theorem and $q<p^B$ upon choosing $c\le1/2$. The second follows from $p'>p^\gamma$. The lemma can therefore be repeated with $(p',J_q)$, using the same constants. Start with $[A,B]$ and sufficiently large $p_0$. Retain two disjoint intervals $J_q$ at every stage, which is possible by the lemma. Each infinite binary choice determines a point of the nested closed intervals (their widths tend to zero), and distinct choices determine distinct points. At each such parameter the same fixed map has the prescribed orbit with $p_{j+1}>p_j^\gamma$. This proves the theorem. $\square$
 
+## Hausdorff dimension of divergent parameters
+
+**Theorem.** Let $U$ be any nonempty open subinterval of $(9,\infty)$. There exist a prime $p_0$ and a compact set $K\subset U$ of Lebesgue measure zero and Hausdorff dimension one such that, for every $\alpha\in K$, the orbit from $p_0$ satisfies
+
+$$
+p_{j+1}>p_j^{8/3}\qquad(j\ge0).
+$$
+
+In particular the divergent parameter set has Hausdorff dimension one in every such interval.
+
+**Proof.** Use the constants $\theta,\delta,\gamma,A,B,c$ from the preceding construction, with $[A,B]\subset U$. Choose a sufficiently large prime $p_0$ and an initial closed interval $I_0\subset[A,B]$ of length $1/\log p_0$. In addition to the lower width condition of the preceding construction, impose
+
+$$
+\frac{c}{p^{B/\gamma}\log p}\le |I|\le\frac1{\log p}
+$$
+
+on each interval $I=[a,b]$ labelled by its current prime $p$. The initial interval satisfies both conditions.
+
+Put $x=p^a$, $h=(x\log p)^{-1}$ and $L=p^b-p^a$. Uniformly over admissible intervals,
+
+$$
+L\asymp x|I|\log p=|I|/h,\qquad
+L/x^\theta\longrightarrow\infty
+$$
+
+as $p\to\infty$. The first assertion follows from $(b-a)\log p\le1$; the second follows from the lower width condition and $1-B/(\gamma A)>\theta$.
+
+In the middle half of $(p^a,p^b)$, place disjoint successive intervals $(t,t+t^\theta]$, leaving a terminal remainder of length $O(x^\theta)$. Here $t\asymp x$. Their number is $\gg L/x^\theta$. The uniform large-factor lemma, with shift $p$, supplies at least $c_1 L/\log x$ distinct primes $q$ in these intervals with $P^+(p+q)>x^\delta$.
+
+Retain the intervals $J_q$ of the preceding construction for all these primes. Each is contained in $I$, has length comparable to $h$, and is separated from every other retained interval by a gap of at least $c_2 h$, by the mean-value theorem and the separation of distinct integers. The number $N(I)$ of children therefore satisfies
+
+$$
+N(I)\gg \frac{|I|}{h\log p}.
+$$
+
+All constants may depend on $A,B$ but are independent of the vertex. Each child is labelled by $p'=P^+(p+q)$, where
+
+$$
+p^\gamma<p'\le p^{B+1}.
+$$
+
+The lower width condition is inherited as before. The upper condition follows from $|J_q|\ll p^{-A}/\log p$ and $\log p'\le(B+1)\log p$. Thus the construction continues at every vertex. The limit set $K$ is compact, and each of its parameters has the stated orbit from the common prime $p_0$.
+
+Give each child an equal fraction of its parent's mass, starting with mass one on $I_0$. This defines a Borel probability measure $\mu$ supported on $K$. For every child $J$ of $I$,
+
+$$
+\frac{\mu(J)}{|J|}\le C\log p\,\frac{\mu(I)}{|I|}.
+$$
+
+Along a branch write $p_i$ for the successive prime labels and $I_i$ for the successive intervals. The inequalities on $p'$ give
+
+$$
+\gamma^i\log p_0\le \log p_i\le(B+1)^i\log p_0.
+$$
+
+Iteration of the density inequality consequently yields
+
+$$
+\mu(I_n)\le |I_n|\exp(O((n+1)^2)).
+$$
+
+The interval length satisfies $|I_n|\ll p_{n-1}^{-A}/\log p_{n-1}$ for $n\ge1$, and hence $\log(1/|I_n|)\gg\gamma^{n-1}$, uniformly over branches. For each $0<t<1$ it follows that
+
+$$
+\mu(I)\le C_t|I|^t
+$$
+
+for every construction interval, including $I_0$ after adjusting the constant. Also $\log p\ll1+\log(1/|I|)$ for every noninitial interval labelled by $p$, using the upper growth inequality and the same upper bound on the interval length.
+
+Fix $0<s<t<1$. Let $V$ be an arbitrary interval of positive length $r$. If $V\cap K$ contains at most one point, it has zero mass because the preceding bound implies that $\mu$ has no atoms. Otherwise follow the unique construction interval containing all of $V\cap K$ until the first interval $I$ for which at least two children meet $V\cap K$. Such an interval exists since diameters tend uniformly to zero. The separation of its children gives $r\gg h$, and at most $O(r/h)$ children can meet $V$. Their masses are all equal. Consequently
+
+$$
+\mu(V)\le \mu(I)\min\left(1,\frac{C r\log p}{|I|}\right)
+\le C^s r^s\frac{\mu(I)(\log p)^s}{|I|^s}.
+$$
+
+The last factor is bounded uniformly: for noninitial intervals use $\mu(I)\le C_t|I|^t$ and $\log p\ll1+\log(1/|I|)$, and for the initial interval it is a fixed constant. Thus $\mu(V)\ll_s r^s$. The mass distribution principle implies $\dim_{\mathrm H}K\ge s$. Letting $s$ tend to one establishes $\dim_{\mathrm H}K=1$.
+
+Finally, each child $J_q$ lies in
+
+$$
+\left[\frac{\log(q-1)}{\log p},\frac{\log q}{\log p}\right]\subset I.
+$$
+
+These larger intervals have disjoint interiors. The ratio of the length of $J_q$ to the length of its larger interval is at most $q/(2(q-1))\le3/4$ by the mean-value theorem. The total length retained at each stage is therefore at most three quarters of the previous total length. Hence $K$ has Lebesgue measure zero. $\square$
+
+The theorem concerns a compact subset of the divergent parameter set; it does not establish that the entire divergent parameter set is null or that it has positive Lebesgue measure. No prescribed rational exponent is resolved.
+
 ## Square-scale case
 
 The question at $\alpha=2$ is unresolved. There are no fixed points for $\alpha\ge1$, since $Q(p^\alpha)>p$ and $p$ cannot divide its sum with a distinct prime. The first prime states of the square-scale orbit from $2$ are
@@ -125,7 +213,7 @@ These transitions were checked by integer factorization and next-prime computati
 
 ## Prior work and scope
 
-Greatest-prime-factor recurrences and related Collatz-type maps have established predecessors [2,3]. The study of large prime factors of shifted primes is also classical [4]. The specific power-separated prime-sum map and its parameter question have not been identified in this targeted comparison; historical priority is unverified. The internal proof above is not an independently reviewed result. The bound 9 is a sufficient value, not a sharp threshold. In particular it gives no conclusion for any prescribed rational parameter and no measure estimate for the divergent set.
+Greatest-prime-factor recurrences and related Collatz-type maps have established predecessors [2,3]. The study of large prime factors of shifted primes is also classical [4]. The specific power-separated prime-sum map and its parameter question have not been identified in this targeted comparison; historical priority is unverified. The internal proof above is not an independently reviewed result. The bound 9 is a sufficient value, not a sharp threshold. In particular it gives no conclusion for any prescribed rational parameter and does not determine the Lebesgue measure of the entire divergent set.
 
 ## References
 
