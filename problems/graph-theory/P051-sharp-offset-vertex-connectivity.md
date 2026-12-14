@@ -58,6 +58,9 @@ The [twin-separator theorem](../../theorems/P051-twin-separators.md) proves that
 
 The [critical paired-core theorem](../../theorems/P051-critical-paired-cores.md) reduces the required paired-core size to $(k+1)/2$ at odd orders $k\ge5$ when the period is prime and the core is not an arithmetic progression. For a progression of invertible step, every putative separator consists of two cyclic colour intervals with explicitly determined holes; incomplete boundary shifts yield further sufficient conditions. These results do not resolve the unrestricted conjecture.
 
+
+The [composite-period rigidity theorem](../../theorems/P051-composite-period-rigidity.md) shows that, for odd $k=2r+1\ge5$ and $m>4r$, a palette with at least $r+1$ paired residues satisfies the conjectured connectivity bound unless those residues form exactly an arithmetic progression of $r+1$ terms with step one or two. For even $k=2r\ge4$ and $m>2(k-1)$, $r+1$ paired residues suffice. The proof uses Kneser's and Kemperman's theorems and excludes the exceptional periodic configuration at $(k,m)=(7,15)$ by a five-residue argument. The general conjecture remains open.
+
 ## Finite evidence
 
 The [exact C++17 verifier](../../experiments/P051_higher_connectivity.cpp) checks the predicted residue partition and every deletion of $k-1$ vertices from each component, including nonprimitive palettes. Reproduction:
