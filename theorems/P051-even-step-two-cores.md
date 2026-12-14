@@ -134,4 +134,4 @@ $$
 
 In the normalized left coordinates let the blue interval be $[l,u]$ and the red interval its complement except for the two gaps of lengths $\alpha,\beta$. Form the exclusive right sumsets as in Section 1, then map the left coordinates by $x\mapsto2x\bmod m$ and the right by $y\mapsto(2y+p)\bmod m$, with both left endpoints red. There are $34$ holes. Within the permissible offset span $[p-m,p+2r]$, the compatible offsets are the paired core together with precisely $-13$ and $261$. The verifier checks this identity by direct integer differences. The resulting set has only $19$ offsets of each sign, so is not a counterexample to P051.
 
-The odd-period step-two case remains unresolved. Historical priority of the even-period theorem has not been established.
+The [odd-period step-two theorem](P051-odd-step-two-certificate.md) resolves the remaining case by an exact arithmetic certificate. Historical priority of the even-period theorem has not been established.
