@@ -3,8 +3,8 @@
 <!-- DOSSIER-SUMMARY -->
 > **Research question:** For G_alpha(p) = P+(p + Q(p^alpha)), where Q(x) is the least prime strictly greater than x, determine the infimum of positive alpha admitting an unbounded orbit. In particular, does G_2 admit one?  
 > **Formulation:** candidate. **Novelty:** unverified; related to greatest-prime-factor recurrences and prime-based Collatz variants.  
-> **Verified/known progress:** All orbits are eventually periodic for 0<alpha≤1; every open subinterval of (9,infinity) contains a compact null set of Hausdorff dimension one of divergent parameters with a common starting prime, giving 1≤alpha_*≤9 (internal proof).  
-> **Finite evidence:** Analytical proofs using short-interval Bombieri–Vinogradov, Brun–Titchmarsh and a mass distribution argument; no independent review; square-scale divergence unresolved.  
+> **Verified/known progress:** All orbits are eventually periodic for 0<alpha≤1; full-dimensional compact null sets of divergent parameters occur locally above 9, giving 1≤alpha_*≤9. Almost every parameter above 9 has positive upper prime density of starting states for each prescribed finite rapidly expanding run (internal proofs).  
+> **Finite evidence:** Analytical proofs using short-interval Bombieri–Vinogradov, Brun–Titchmarsh, upper-bound sieves and mass distribution; no independent review; square-scale divergence unresolved.  
 > **Symbolic prize:** —  
 > **Navigation:** [Full problem catalogue](../../README.md#problem-catalogue) · [Status and scope](../../README.md#status-and-scope) · [Literature and audits](../../README.md#literature-and-audits)
 <!-- /DOSSIER-SUMMARY -->
@@ -199,6 +199,95 @@ These larger intervals have disjoint interiors. The ratio of the length of $J_q$
 
 The theorem concerns a compact subset of the divergent parameter set; it does not establish that the entire divergent parameter set is null or that it has positive Lebesgue measure. No prescribed rational exponent is resolved.
 
+## Metric abundance of finite expanding runs
+
+For a set of primes, upper relative density means the limsup of its counting function divided by the prime counting function.
+
+**Theorem.** For almost every $\alpha>9$ and each integer $L\ge1$, the set of primes $p$ for which
+
+$$
+G_\alpha^{j+1}(p)>(G_\alpha^j(p))^{8/3}\qquad(0\le j<L)
+$$
+
+has positive upper relative density.
+
+**Proof.** Fix a compact parameter interval $[A,B]\subset(9,\infty)$ sufficiently short to satisfy the strict inequalities in the fixed-parameter construction, and use its constants $\gamma=8/3,\theta,\delta$. The following refinement of the large-factor lemma is needed. For any fixed $\theta\in(3/5,1)$ and any uniform family of $\gg x^\theta/\log x$ primes in $(x,x+x^\theta]$, a positive proportion in this order of magnitude have preceding prime gap at least $\eta\log x$, where $\eta>0$ depends only on the implicit lower bound and $\theta$.
+
+Indeed the dimension-two Selberg upper-bound sieve (see [5]) gives, uniformly for positive integers $d\le \eta\log x$, the bound
+
+$$
+\#\{q\in(x,x+H]:q,q-d\in\mathbb P\}
+\ll_\theta \frac{H}{(\log x)^2}
+\prod_{\substack{r\mid d\\r>2,\ r\in\mathbb P}}\frac{r-1}{r-2},
+\qquad H=x^\theta.
+$$
+
+Odd shifts contribute zero for sufficiently large $x$. The short-interval form follows by applying the sieve to the interval of $H$ integers, with each squarefree modulus having an error at most the number of forbidden residue classes, and taking a fixed sufficiently small power of $H$ as sieve level. The displayed product has bounded mean over $1\le d\le D$: expand it as a sum over squarefree divisors with coefficients $\prod_{r\mid k}1/(r-2)$ and use the convergent Euler product $\prod_{r>2}(1+1/(r(r-2)))$. Hence at most $O_\theta(\eta H/\log x)$ primes in the interval have a preceding gap less than $\eta\log x$. Choosing $\eta$ small proves the refinement.
+
+Use the admissible intervals $I=[a,b]$ labelled by a prime $p$ from the dimension proof, with $c/(p^{B/\gamma}\log p)\le |I|\le1/\log p$. Write $x=p^a$, $M=p^b-p^a$. In the middle half of this range, tile by disjoint short intervals of length comparable to $x^\theta$ as before. The large-factor lemma and its refinement give $\gg M/\log x$ distinct primes $q$ with $P^+(p+q)>p^\gamma$ and preceding gap at least $\eta_0\log x$ for a fixed $\eta_0>0$ (decrease $\eta_0$ if necessary). Retain, for each, the closed interval
+
+$$
+J_q=\left[\frac{\log(q-\eta_0\log x)}{\log p},
+\frac{\log(q-\tfrac12\eta_0\log x)}{\log p}\right].
+$$
+
+These intervals lie in $I$, have disjoint interiors, and force the same prime transition throughout. Their lengths are comparable to $1/x$. Since $M\asymp x|I|\log p$ and $\log x\asymp\log p$, their total length is at least $\kappa|I|$ for a constant $\kappa>0$ depending on $[A,B]$ but independent of the vertex. The lower width condition for the next prime follows from $|J_q|\gg1/x$ and $p'>p^\gamma$, as in the preceding construction. The upper width condition follows from $p'\le p^{B+1}$ and $|J_q|\ll p^{-A}$. Thus at least a fraction $\kappa^L$ of the initial interval survives $L$ stages.
+
+For any fixed nondegenerate subinterval $J\subset[A,B]$ and sufficiently large $p$, partition $J$ into intervals of lengths between $1/(2\log p)$ and $1/\log p$. Each satisfies the initial width conditions. If $E_{p,L}$ denotes the set of parameters supporting the specified $L$ transitions from $p$, it follows that
+
+$$
+\lambda(E_{p,L}\cap J)\ge\kappa^L|J|.
+$$
+
+The sets are measurable: the first transition is piecewise constant with finitely many values on a compact parameter interval, and the same holds for any finite number of iterates. Define
+
+$$
+F_{X,L}(\alpha)=\frac1{\pi(X)}
+\sum_{p\le X,\ p\in\mathbb P}\mathbf{1}_{E_{p,L}}(\alpha).
+$$
+
+Integrating over $J$, then applying the reverse Fatou inequality to the bounded functions $F_{X,L}$ along integer $X$, gives
+
+$$
+\int_J\limsup_{X\to\infty}F_{X,L}(\alpha)\,d\alpha
+\ge\kappa^L|J|.
+$$
+
+The Lebesgue differentiation theorem implies $\limsup_X F_{X,L}(\alpha)\ge\kappa^L$ almost everywhere on $[A,B]$. A countable cover by such compact intervals and the countable intersection over $L$ prove the theorem. $\square$
+
+This result does not assert that a fixed starting prime supports arbitrarily long expanding runs, or that the divergent parameter set has positive measure.
+
+### One-step expansion and contraction near the square scale
+
+**Proposition.** Put $\delta_0=1-\tfrac12 e^{-1/4}$. For almost every $\alpha>\delta_0^{-1}$, the set of primes $p$ with $G_\alpha(p)>p$ has positive upper relative density. For almost every $1<\alpha<2$, the set with $G_\alpha(p)<p$ has positive upper relative density. Both conclusions hold simultaneously for almost every $\delta_0^{-1}<\alpha<2$.
+
+**Proof.** The logarithmic mass argument in the uniform large-factor lemma applies with any fixed $3/5<\theta<1$, $0<\sigma<\theta-1/2$, $\sigma<\delta<\theta$ such that
+
+$$
+\sigma+2\log\frac{\theta-\sigma}{\theta-\delta}<1.
+$$
+
+It therefore applies for $\delta$ arbitrarily close to $\delta_0$ from below, by taking $\theta$ close to one and $\sigma$ close to one half from below. Fix a compact $[A,B]$ with $A>\delta_0^{-1}$ and choose these constants with $A\delta>1$. The proof of the metric theorem for one step works unchanged: partition any fixed parameter interval into pieces of lengths comparable to $1/\log p$, tile their corresponding ranges by short intervals, and apply the preceding-gap refinement. The initial range length is comparable to $x$, so no inherited width constraint is needed. Each good transition exceeds $p^{A\delta}>p$. The same averaging and differentiation argument proves the first assertion.
+
+For contraction, fix $1<A<B<2$ and choose $\theta<1$, $\sigma<\theta-1/2$, and exponents $u,v$ with
+
+$$
+1-1/B<u<v<\min(\sigma,1/B).
+$$
+
+This is possible since $B<2$. For $x=p^a$, $a\in[A,B]$, and $q\in(x,x+x^\theta]$, consider the condition that $q+p$ has a prime divisor $r\in(x^u,x^v]$. The prime $r$ is less than $p$, so the residue class $-p$ is reduced. The short-interval progression theorem gives
+
+$$
+\sum_{x^u<r\le x^v,\ r\in\mathbb P}
+\#\{x<q\le x+x^\theta:q\in\mathbb P,\ q\equiv-p\bmod r\}
+=(\log(v/u)+o(1))\frac{x^\theta}{\log x}.
+$$
+
+Each $q$ is counted at most $O(1/u)$ times. Thus there are $\gg x^\theta/\log x$ suitable primes $q$, uniformly in $p$. Since $r<p$ and $(q+p)/r\le3x^{1-u}<p$ for large $p$, every prime factor of $q+p$ is less than $p$. Apply the same preceding-gap refinement, interval partition, averaging and differentiation. Countable covers of the open parameter ranges complete the proof. $\square$
+
+The constant $\delta_0^{-1}\approx1.6377$ is a sufficient one-step expansion bound, not a critical exponent for divergence. Neither metric assertion resolves the prescribed exponent $2$.
+
+
 ## Square-scale case
 
 The question at $\alpha=2$ is unresolved. There are no fixed points for $\alpha\ge1$, since $Q(p^\alpha)>p$ and $p$ cannot divide its sum with a distinct prime. The first prime states of the square-scale orbit from $2$ are
@@ -221,3 +310,4 @@ Greatest-prime-factor recurrences and related Collatz-type maps have established
 2. G. Back and M. Caragiu, [The greatest prime factor and recurrent sequences](https://doi.org/10.1080/00150517.2010.12428090), *Fibonacci Quart.* **48** (2010).
 3. [OEIS A266551](https://oeis.org/A266551), image under the 3p+1 map.
 4. J. Wu, [On values taken by the largest prime factor of shifted primes](https://doi.org/10.1017/S144678871800023X), *J. Aust. Math. Soc.* **107** (2019), 133–144.
+5. H. Halberstam and H.-E. Richert, *Sieve Methods*, Academic Press, 1974, Chapter 3 (Selberg upper-bound sieve).
