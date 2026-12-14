@@ -157,6 +157,8 @@ This strengthens Corollary 5: neither a further offset nor any particular locati
 
 The [verifier](../experiments/P051_critical_core_check.py) tests 120 generated minimal palettes at their critical length, using exact NetworkX vertex-connectivity computations. At each of orders five, seven, nine and eleven it tests 15 prime-period nonprogression cores and 15 instances of Corollary 5. All have connectivity equal to the required order. These computations are not premises of the proofs.
 
+The [progression-pattern checker](../experiments/P051_progression_separator_check.py) uses exact integer bit masks to count compatible offsets for the separator patterns of Theorem 3. For step one, at orders five, seven and nine, it checks 109,569 patterns and 949,010 admissible offset ranges over the specified finite periods. All fail at least one sign-count condition. For step two at odd periods it checks 96,620 patterns, at orders five, seven and nine and periods $4r+1,4r+3,4r+5,4r+7$. None permits both required sign counts. The step-two assertion for unbounded periods is not established by this enumeration.
+
 ## Reference and scope
 
 The Cauchy–Davenport and Vosper theorems are classical; see the [formal statements and proofs in the Archive of Formal Proofs](https://isa-afp.org/entries/Cauchy_Davenport_Vosper.html). The present results are sufficient conditions and a separator classification for critical paired cores. Historical priority has not been established. Palettes without such cores, and the unrestricted P051 conjecture, remain open.
