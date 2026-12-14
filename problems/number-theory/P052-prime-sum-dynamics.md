@@ -300,6 +300,55 @@ $$
 
 These transitions were checked by integer factorization and next-prime computation; they show both very large excursions and contractions. They do not prove divergence.
 
+### Conditional maximal growth at fixed integer exponents
+
+**Theorem (conditional on Schinzel's hypothesis H).** For every integer $k\ge2$ and every $L\ge1$, there exist positive even integers $c_0,\ldots,c_{L-1}$ and infinitely many starting primes $p_0$ for which the orbit of $G_k$ satisfies
+
+$$
+Q(p_j^k)=p_j^k+c_j,\qquad
+p_{j+1}=\frac{p_j^k+p_j+c_j}{2}
+\qquad(0\le j<L).
+$$
+
+In particular $p_{j+1}>p_j^k/2$. The offsets depend on $k,L$ but not on the starting prime. The prime number theorem and parity imply $G_k(p)\le(1/2+o(1))p^k$ for odd $p$, so the displayed growth attains the maximal leading coefficient asymptotically.
+
+**Proof.** Set $D=1+2\sum_{i=1}^{L}k^i$ and let $M$ be $2^{L+2}$ times the product of all odd primes at most $D$. Define polynomials with integer coefficients by
+
+$$
+P_0(t)=1+2^{L+1}t,\qquad
+R_j(t)=P_j(t)^k+c_j,\qquad
+P_{j+1}(t)=\frac{R_j(t)+P_j(t)}2.
+$$
+
+Choose $c_j$ successively among positive multiples of $M$. Given $P_j$, both $P_j(t)^k+Mz$ and $P_j(t)^k+P_j(t)+Mz$ are irreducible in $\mathbb Q(z)[t]$: they are linear in $z$ with a nonzero constant coefficient of $z$, hence irreducible in $\mathbb Q[t,z]$, and Gauss's lemma applies. The simultaneous integer form of Hilbert irreducibility permits a positive integer specialization of $z$ at which both remain irreducible [6]. Thus all $P_j,R_j$ are irreducible over $\mathbb Q$. Inductively $P_j\equiv1\pmod{2^{L+1-j}}$ coefficientwise, so all the polynomials have integer coefficients and odd values. Their leading coefficients are powers of two, and $P_j(0)$ and $R_j(0)$ are congruent to one modulo every odd prime at most $D$. The total degree of the target list $P_0,\ldots,P_L,R_0,\ldots,R_{L-1}$ is $D$. For odd primes larger than $D$, the product is a nonzero polynomial modulo the prime with degree smaller than the prime. These observations prove that the target list has no fixed prime divisor.
+
+It remains to force each $R_j$ to be the least prime strictly greater than $P_j^k$. For every even integer $h$ with $0<h<c_j$, consider $F(t)=P_j(t)^k+h$. If $F$ is reducible over $\mathbb Q$ into positive-degree factors, Gauss's lemma implies that its positive values at sufficiently large integers are composite. Otherwise $F$ is irreducible over $\mathbb Q$. It is not proportional to any target polynomial: the degrees exclude all targets except $R_j$ and $P_{j+1}$; the different constant offset excludes $R_j$, and the additional nonconstant term $P_j$ excludes $P_{j+1}$. Thus its resultants with the target polynomials are nonzero.
+
+By Schur's theorem, infinitely many primes divide some value of $F$. Select a different such prime for each irreducible forbidden polynomial, avoiding primes at most $D$ and prime divisors of its resultants with the targets. Prescribe a root of that forbidden polynomial modulo its selected prime. No target vanishes at the prescribed residue, by the resultant condition. The Chinese remainder theorem combines the prescribed residues in an arithmetic progression $t=t_0+Nu$ (take $N=1$ if there are none). All forbidden polynomials have composite values for sufficiently large positive $u$: those covered by a prescribed prime are divisible by a fixed prime smaller than their value, and those already reducible are composite as above. Odd offsets yield even integers greater than two.
+
+The target polynomials after the substitution remain irreducible over $\mathbb Q$, with positive leading coefficients and integer coefficients. They still have no fixed prime divisor: for primes dividing $N$ this follows from the prescribed nonvanishing, and for other primes from the original admissibility and the bijective substitution modulo that prime. Schinzel's hypothesis H [7] gives infinitely many positive $u$ with all targets prime. For these sufficiently large values, $Q(P_j^k)=R_j$ and $P_j+R_j=2P_{j+1}$, so the prime dynamics are exactly the asserted transitions. The starting primes are distinct because $P_0(t_0+Nu)$ is strictly increasing. $\square$
+
+The theorem establishes arbitrary finite expanding segments at a specified exponent, conditional on H. It does not establish an infinite expanding orbit from a single starting prime, even under H.
+
+### An obstruction to a constant minimal offset
+
+**Proposition.** A square-scale orbit starting at a prime $p_0>29$ cannot have nine consecutive transitions with both $Q(p_j^2)=p_j^2+4$ and $p_{j+1}=(p_j^2+p_j+4)/2$.
+
+**Proof.** For primes $p>3$, $p^2+2$ is divisible by three, and odd offsets yield even integers. Thus four is the smallest possible offset. Reduce the proposed transition modulo 29, defining $f(x)=15(x^2+x+4)$ in $\mathbb Z/29\mathbb Z$. Let $S_0$ consist of the nonzero residues and recursively set
+
+$$
+S_{i+1}=\{x\ne0:x^2+4\ne0,\ f(x)\in S_i\}.
+$$
+
+Direct finite enumeration gives $|S_i|=28,26,24,23,21,17,14,9,3,0$ for $i=0,\ldots,9$, with $S_8=\{4,7,21\}$. All prime states and second summands in the proposed expanding segment exceed 29, so their residues are nonzero. Nine transitions would require $p_0\bmod29\in S_9$, a contradiction. $\square$
+
+### Finite cycle search at exponent two
+
+The [finite verifier](../../experiments/P052_square_scan.cpp) enumerates every prime state $p\le10^7$ and computes its exact image under $G_2$. It uses deterministic Miller–Rabin testing on the 64-bit range with the seven Sinclair bases, recursive integer factorization, and traversal of the resulting finite functional graph, stopping whenever a trajectory exits the cutoff. The computation found 664,579 prime states, 459,779 expanding transitions, 411,475 images above the cutoff, a largest image of 49,994,195,168,513, and no cycle wholly within the cutoff. It also verifies the residue enumeration above.
+
+Run with a GNU C++17 compiler: compile the verifier using optimization and execute it with the cutoff 10000000. The computation does not exclude cycles containing larger primes or prove that any orbit diverges.
+
+
 ## Prior work and scope
 
 Greatest-prime-factor recurrences and related Collatz-type maps have established predecessors [2,3]. The study of large prime factors of shifted primes is also classical [4]. The specific power-separated prime-sum map and its parameter question have not been identified in this targeted comparison; historical priority is unverified. The internal proof above is not an independently reviewed result. The bound 9 is a sufficient value, not a sharp threshold. In particular it gives no conclusion for any prescribed rational parameter and does not determine the Lebesgue measure of the entire divergent set.
@@ -311,3 +360,5 @@ Greatest-prime-factor recurrences and related Collatz-type maps have established
 3. [OEIS A266551](https://oeis.org/A266551), image under the 3p+1 map.
 4. J. Wu, [On values taken by the largest prime factor of shifted primes](https://doi.org/10.1017/S144678871800023X), *J. Aust. Math. Soc.* **107** (2019), 133–144.
 5. H. Halberstam and H.-E. Richert, *Sieve Methods*, Academic Press, 1974, Chapter 3 (Selberg upper-bound sieve).
+6. J.-P. Serre, [Topics in Galois Theory](https://www.routledge.com/Topics-in-Galois-Theory-2nd-Edition/Serre/p/book/9781568814124), 2nd ed., Chapter 3 (Hilbert irreducibility and thin sets).
+7. A. Schinzel and W. Sierpiński, [Sur certaines hypothèses concernant les nombres premiers](https://pldml.icm.edu.pl/pldml/element/bwmeta1.element.bwnjournal-article-aav4i3p185bwm), *Acta Arith.* **4** (1958), 185–208.
