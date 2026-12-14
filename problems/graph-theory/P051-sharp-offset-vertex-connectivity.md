@@ -68,6 +68,8 @@ The [odd-period step-two certificate](../../theorems/P051-odd-step-two-certifica
 
 The [short-core propagation theorem](../../theorems/P051-short-core-propagation.md) gives an unconditional sufficient condition at arbitrary order using a balanced four-offset core, sufficiently many central offsets, and a window-packing bound. A long-shift gcd condition also permits nonprimitive cores. At order three a primitive balanced four-offset subpalette of span at most half the full span suffices. The criterion does not require paired residues and applies to infinite families with distinct positive pairwise differences at every order. The unrestricted conjecture remains open.
 
+The [asymmetric shifted-core theorem](../../theorems/P051-asymmetric-shifted-cores.md) replaces the two equal propagation thresholds by a combined count of at least $k+1$ offsets, and permits separate left and right window origins. The resulting four-offset criterion includes cores not balanced around zero and applies to primitive distinct-difference examples outside the aligned four-offset criterion. The general conjecture remains open.
+
 ## Finite evidence
 
 The [exact C++17 verifier](../../experiments/P051_higher_connectivity.cpp) checks the predicted residue partition and every deletion of $k-1$ vertices from each component, including nonprimitive palettes. Reproduction:
