@@ -1610,8 +1610,8 @@
       "question": "For G_alpha(p) = P+(p + Q(p^alpha)), where Q(x) is the least prime strictly greater than x, determine the infimum of positive alpha admitting an unbounded orbit. In particular, does G_2 admit one?",
       "status": "candidate",
       "novelty": "unverified; related to greatest-prime-factor recurrences and prime-based Collatz variants",
-      "result": "All orbits are eventually periodic for 0<alpha≤1; full-dimensional compact null sets of divergent parameters occur locally above 9, giving 1≤alpha_*≤9. Almost every parameter above 9 has positive upper prime density of starting states for each prescribed finite rapidly expanding run (internal proofs)",
-      "verification": "Analytical proofs using short-interval Bombieri–Vinogradov, Brun–Titchmarsh, upper-bound sieves and mass distribution; no independent review; square-scale divergence unresolved",
+      "result": "All orbits are eventually periodic for 0<alpha≤1; full-dimensional compact null sets of divergent parameters occur locally above 9, giving 1≤alpha_*≤9. Almost every parameter above 9 has positive upper prime density of starting states for each prescribed finite rapidly expanding run (internal proofs) The map is finite-to-one for almost every alpha>1 and every rational alpha>40/19; infinite fibers at alpha=2 would force prime gaps of size p^(1-o(1)) near p^2",
+      "verification": "Analytical proofs using short-interval prime distribution, sieves, mass distribution and Ridout's theorem; no independent review; square-scale divergence unresolved",
       "sources": [
         {
           "name": "Perelli, Pintz and Salerno (1984), Bombieri's theorem in short intervals",
@@ -1628,6 +1628,14 @@
         {
           "name": "Wu (2019), On values taken by the largest prime factor of shifted primes",
           "url": "https://doi.org/10.1017/S144678871800023X"
+        },
+        {
+          "name": "Baker, Harman and Pintz (2001), The difference between consecutive primes, II",
+          "url": "https://doi.org/10.1112/plms/83.3.532"
+        },
+        {
+          "name": "Ridout (1957), Rational approximations to algebraic numbers",
+          "url": "https://doi.org/10.1112/S0025579300001182"
         }
       ],
       "rewards": []
