@@ -62,6 +62,8 @@ The [critical paired-core theorem](../../theorems/P051-critical-paired-cores.md)
 
 The [composite-period rigidity theorem](../../theorems/P051-composite-period-rigidity.md) shows that, for odd $k=2r+1\ge5$ and $m>4r$, a palette with at least $r+1$ paired residues satisfies the conjectured connectivity bound unless those residues form exactly an arithmetic progression of $r+1$ terms with step one or two. For even $k=2r\ge4$ and $m>2(k-1)$, $r+1$ paired residues suffice. The proof uses Kneser's and Kemperman's theorems and excludes the exceptional periodic configuration at $(k,m)=(7,15)$ by a five-residue argument. The general conjecture remains open.
 
+The [even-period step-two theorem](../../theorems/P051-even-step-two-cores.md) establishes the conjectured componentwise vertex-connectivity bound at odd order $k=2r+1\ge5$ when $m>4r$ is even and the paired residues contain an arithmetic progression of $r+1$ terms with step two. The proof uses parity-block matchings and cyclic interval rigidity, including the nonprimitive case. An explicit odd-period colouring shows that compatible noncore offsets can have both signs; it does not satisfy the required sign counts. The general odd-period step-two case remains open.
+
 ## Finite evidence
 
 The [exact C++17 verifier](../../experiments/P051_higher_connectivity.cpp) checks the predicted residue partition and every deletion of $k-1$ vertices from each component, including nonprimitive palettes. Reproduction:
