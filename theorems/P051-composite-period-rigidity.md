@@ -1,12 +1,15 @@
 # Composite-period rigidity for short paired cores
 
 Use the notation of [P051](../problems/graph-theory/P051-sharp-offset-vertex-connectivity.md). Suppose $D$ contains at least $k$ negative and $k$ nonnegative offsets, $Q=\max D-\min D$, and $m\ge Q-k+1$. Put
+
 $$
 P=\{p\in[0,m-1]:p,p-m\in D\},\qquad G=\mathbb Z/m\mathbb Z.
 $$
+
 Every residue in $P$ gives a complete cyclic shift. In particular,
+
 $$
-\operatorname{span}(P)\le Q-m\le k-1.
+\mathrm{span}(P)\le Q-m\le k-1.
 $$
 
 **Theorem.** Let $k=2r+1\ge5$ and $m>4r$. If $|P|\ge r+1$, then $H_m(D)$ is $k$-vertex-connected unless $P$ is an ordinary integer arithmetic progression of exactly $r+1$ elements and common difference $1$ or $2$.
@@ -20,19 +23,25 @@ Let $S\subseteq G$ be represented by $r+1$ integers in an interval of length $2r
 For a nontrivial proper subgroup $H$ of order $h$, let $t=|S+H|/h$. Then $t\ge2$. A coset of $H$ meets the given interval in at most $\lceil h/2\rceil$ points, since its successive representatives have spacing $m/h$.
 
 If $h$ is even, or if $h$ is odd and $t\ge3$, then
+
 $$
 r+1=|S|\le t\lceil h/2\rceil\le (t-1)h=|S+H|-|H|.
 $$
+
 In the remaining case $h$ is odd and $t=2$. If $(t-1)h\le r$, then $r+1\le h+1\le r+1$. Thus $h=r$ is odd, each of the two cosets contains $(r+1)/2$ elements of $S$, and $g=m/r\ge5$. The integer span of $S$ is at least $(r-1)g/2+1$. Comparison with $2r$ forces $r=3$, $g=5$, and
+
 $$
 m=15,\qquad S=p+\{0,1,5,6\}.
 $$
+
 Consequently $|S+H|-|H|\ge r+1$ for all nontrivial proper $H$, except possibly in this configuration; even there the bound is at least $r$.
 
 By Kneser's theorem, for every nonempty $U\subseteq G$,
+
 $$
 |U+S|\ge\min(m,|U|+r).
 $$
+
 If $U+S\ne G$, equality $|U+S|=|U|+r$ with nontrivial stabilizer is possible only in the exceptional configuration, with stabilizer of order $3$. In that case Kneser's inequality also forces $U=U+H$.
 
 ## 2. Exclusion of aperiodic critical pairs
@@ -50,10 +59,12 @@ Hence an aperiodic critical pair of the specified size is impossible.
 Suppose $S\subseteq P$ has $r+1$ elements and is not an ordinary integer arithmetic progression. If a set of at most $2r$ vertices disconnects $H_m(D)$, colour the surviving vertices with two colours, both present, with no bichromatic surviving edge. The [minimum-degree theorem](P034-sharp-edge-connectivity.md) implies both colours occur in both parts.
 
 Let $X,Y$ be the two left residue sets, and $s_A,s_B$ the numbers of deleted vertices in each part. Applying the preceding expansion estimate to the two proper sumsets gives
+
 $$
 m+s_B\ge |X+S|+|Y+S|
 \ge |X|+|Y|+2r\ge m-s_A+2r.
 $$
+
 Thus equality holds throughout. As in the [critical paired-core theorem](P051-critical-paired-cores.md), the left endpoints survive with the same colour, $X,Y$ are disjoint, each has at least $r+1$ elements, and the two right colour classes are the exclusive parts of $X+S$ and $Y+S$. At least one of these sumsets has complement of size at least two, since $m>4r$ and at most $2r$ right vertices are deleted. Both satisfy the critical equality.
 
 Sections 1–2 imply that the sumset with complement of size at least two is periodic, and that necessarily $r=3$, $m=15$, $S=p+\{0,1,5,6\}$. It remains to exclude this case.
