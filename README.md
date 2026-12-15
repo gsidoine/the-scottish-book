@@ -21,7 +21,7 @@ The collection also retains a historical encouragement to problem formulation:
 > “The purpose of life is to prove and to conjecture.” — Paul Erdős ([MacTutor, University of St Andrews](https://mathshistory.st-andrews.ac.uk/Biographies/Erdos/quotations/))
 
 <!-- SUMMARY:ENTRY-COUNT:START -->
-This collection currently contains **53 numbered research entries (P001–P053)**. New proposals do not receive a permanent identifier until reviewed.
+This collection currently contains **54 numbered research entries (P001–P054)**. New proposals do not receive a permanent identifier until reviewed.
 <!-- SUMMARY:ENTRY-COUNT:END -->
 
 ## Catalogue
@@ -35,7 +35,7 @@ The catalogue contains all numbered entries in a single sequence. Mathematical f
 <!-- SUMMARY:STATUS-TABLE:START -->
 | Status | Entries | Meaning |
 |---|---:|---|
-| Candidate | 35 | Precisely defined open question with a substantive unresolved mathematical target; novelty is not certified |
+| Candidate | 36 | Precisely defined open question with a substantive unresolved mathematical target; novelty is not certified |
 | Reframe | 8 (P007, P009, P012, P013, P025, P029, P032, P037) | A predecessor or insufficiently independent target requires a stronger mathematical formulation |
 | Needs specification | 2 (P008, P022) | A sharper quantified problem or nontrivial asymptotic target is required |
 | Proved internally | 6 (P005, P010, P033, P034, P049, P053) | An internal proof is recorded; independent review, historical priority and publication are separate matters |
@@ -94,7 +94,7 @@ The [P001–P041 literature comparison](audits/literature-comparison-P001-P041.m
 ## Problem catalogue
 
 <!-- SUMMARY:CATALOGUE-COUNT:START -->
-This is the **single numbered catalogue of all 53 entries**. The canonical catalogue is [data/problems.json](data/problems.json); its derived tables and [GitHub Pages browser](https://gsidoine.github.io/the-scottish-book/) are generated. [Searchable browser](https://gsidoine.github.io/the-scottish-book/).
+This is the **single numbered catalogue of all 54 entries**. The canonical catalogue is [data/problems.json](data/problems.json); its derived tables and [GitHub Pages browser](https://gsidoine.github.io/the-scottish-book/) are generated. [Searchable browser](https://gsidoine.github.io/the-scottish-book/).
 <!-- SUMMARY:CATALOGUE-COUNT:END -->
 
 <!-- CATALOG:START -->
@@ -153,4 +153,5 @@ This is the **single numbered catalogue of all 53 entries**. The canonical catal
 | [P051](problems/graph-theory/P051-sharp-offset-vertex-connectivity.md) | Sharp vertex connectivity of finite offset graphs | graph theory | candidate | unverified; related to Fine–Wilf periodicity with holes and vertex connectivity of structured graphs | A Research Prize (symbolic) — A proof of the sharp vertex-connectivity conjecture for all k≥3, or an explicit counterexample. |
 | [P052](problems/number-theory/P052-prime-sum-dynamics.md) | The critical exponent of prime-sum dynamics | number theory | candidate | unverified; related to greatest-prime-factor recurrences and prime-based Collatz variants | — |
 | [P053](problems/number-theory/P053-thin-primitive-additive-bases.md) | Thin primitive additive bases | number theory | proved internally | historical priority unverified; classical thin additive bases and divisibility properties of additive bases are related | — |
+| [P054](problems/probability/P054-random-freiman-rigidity.md) | Sharp threshold for random Freiman rigidity | probability | candidate | sharp refinement of the established Fiz Pontiveros and Conlon–Gowers problem; priority of the precise window and local obstruction law unverified | — |
 <!-- CATALOG:END -->
