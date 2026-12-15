@@ -59,7 +59,15 @@ $$
 +O\left(q^2(1+\log(1/q))^2\right),
 $$
 
-where $c_t$ is the density of squarefree integers having no prime divisor at most $t$. The coefficients imply strict first-order characteristic dependence and, with an [exact integer certificate](../../experiments/P049_endpoint_bounds.py), nonmonotonicity in the prime characteristic: $\rho_{\mathbb F_{19}}(p)>\rho_{\mathbb F_{23}}(p)>\rho_{\mathbb F_{17}}(p)$ for $p<1$ sufficiently close to one.
+where $c_t$ is the density of squarefree integers having no prime divisor at most $t$. The coefficients give strict first-order characteristic dependence. The [integer certificate](../../experiments/P049_endpoint_bounds.py) proves $\rho_{\mathbb F_{23}}(p)>\rho_{\mathbb F_{19}}(p)>\rho_{\mathbb F_{17}}(p)$ near full retention.
+
+At the opposite endpoint,
+
+$$
+\lim_{p\downarrow0}\frac{\rho_{\mathbb F}(p)}p=0
+$$
+
+uniformly over fields. More precisely the theorem note gives an upper bound of order $p(\log(1/p))^{-\delta/2}(\log\log(1/p))^{-3/4}$, where $\delta$ is the Erdos–Tenenbaum–Ford divisor-interval constant, and a lower bound asymptotically at least $(e^{-\gamma}+o(1))p/\log(1/p)$. The sharp order is open.
 
 The convergence and characterization question is thus resolved internally. The proofs have not undergone independent review, and historical priority is not certified. The original symbolic reward is retained as a historical assignment.
 

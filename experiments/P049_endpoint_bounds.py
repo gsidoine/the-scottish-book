@@ -1,6 +1,6 @@
 """Directed integer bounds for the normalized endpoint derivative in P049."""
 
-def bounds(N=100_000, scale=10**20, chars=(0, 2, 3, 5, 7, 17, 19, 23)):
+def bounds(N=1_000_000, scale=10**20, chars=(0, 2, 3, 5, 7, 17, 19, 23)):
     mu = [1]*(N+1)
     mu[0] = 0
     prime = bytearray([1])*(N+1)
@@ -31,10 +31,10 @@ def bounds(N=100_000, scale=10**20, chars=(0, 2, 3, 5, 7, 17, 19, 23)):
 
 def verify():
     result = bounds()
-    assert result[17] == (85639587613285295966, 85639748002223696154)
-    assert result[19] == (85618684461304532376, 85618844850242932564)
-    assert result[23] == (85627749547507972519, 85627909936446372707)
-    assert result[19][1] < result[23][0] < result[23][1] < result[17][0]
+    assert result[17] == (85662207413153770872, 85662220782575760746)
+    assert result[19] == (85662183172625560696, 85662196542047550570)
+    assert result[23] == (85662107525244501201, 85662120894666491075)
+    assert result[23][1] < result[19][0] < result[19][1] < result[17][0]
     return result
 
 if __name__ == "__main__":

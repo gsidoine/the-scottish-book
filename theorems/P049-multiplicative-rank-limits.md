@@ -227,28 +227,122 @@ $$
 
 The sum is positive because $|M(t)|$ is unbounded and successive values differ by at most one. To recall the unboundedness argument, boundedness would make $s\int_1^\infty M(x)x^{-s-1}\,dx$ holomorphic for $\Re s>0$. For $\Re s>1$ this is $1/\zeta(s)$ by partial summation, contradicting the existence of zeta zeros in the critical strip [4]. Thus $M(t)$ assumes either $\ell$ or $-\ell$. The difference also tends to zero as $\ell\to\infty$, since $|M(t)|\le t$ gives the upper bound $c_\ell/\ell$.
 
-**Corollary 2.** The coprimality rank limit is not monotone in the prime characteristic. In particular, for all $p<1$ sufficiently close to one,
+**Corollary 2.** For all $p<1$ sufficiently close to one,
 
 $$
-\rho_{\mathbb F_{19}}(p)>\rho_{\mathbb F_{23}}(p)>
+\rho_{\mathbb F_{23}}(p)>\rho_{\mathbb F_{19}}(p)>
 \rho_{\mathbb F_{17}}(p).
 $$
 
-**Proof.** The exact integer certificate [P049 endpoint bounds](../experiments/P049_endpoint_bounds.py) bounds $A_{\mathbb F}/(6/\pi^2)$ by summing the first $10^5$ terms with directed integer rounding at scale $10^{20}$. The remaining tail is at most $2(c_{10^5}/(6/\pi^2))/(10^5+1)$. The certified intervals, with endpoints divided by $10^{20}$, are
+**Proof.** The [integer certificate](../experiments/P049_endpoint_bounds.py) bounds $A_{\mathbb F}/(6/\pi^2)$ by summing the first $10^6$ terms with directed integer rounding at scale $10^{20}$. The remaining tail is at most $2(c_{10^6}/(6/\pi^2))/(10^6+1)$. The certified intervals, with endpoints divided by $10^{20}$, are
 
 | Characteristic | Lower numerator | Upper numerator |
 |---:|---:|---:|
-| 17 | 85639587613285295966 | 85639748002223696154 |
-| 19 | 85618684461304532376 | 85618844850242932564 |
-| 23 | 85627749547507972519 | 85627909936446372707 |
+| 17 | 85662207413153770872 | 85662220782575760746 |
+| 19 | 85662183172625560696 | 85662196542047550570 |
+| 23 | 85662107525244501201 | 85662120894666491075 |
 
-Consequently $A_{\mathbb F_{19}}<A_{\mathbb F_{23}}<A_{\mathbb F_{17}}$. The first-order expansion gives the asserted strict inequalities in a left neighborhood of one. $\square$
+Hence $A_{\mathbb F_{23}}<A_{\mathbb F_{19}}<A_{\mathbb F_{17}}$. The first-order expansion proves the assertion. No general ordering or nonmonotonicity among positive characteristics is asserted. $\square$
 
-## 5. Prior work and scope
+## 5. The dilute endpoint
+
+Put
+
+$$
+\delta=1-\frac{1+\log\log2}{\log2}.
+$$
+
+**Theorem 4.** Uniformly over fields $\mathbb F$, as $p\downarrow0$,
+
+$$
+\rho_{\mathbb F}(p)\ll
+\frac{p}{(\log(1/p))^{\delta/2}(\log\log(1/p))^{3/4}}.
+$$
+
+Furthermore, with $\gamma$ denoting Euler's constant,
+
+$$
+\liminf_{p\downarrow0}\ \inf_{\mathbb F}
+\frac{\rho_{\mathbb F}(p)\log(1/p)}p\ge e^{-\gamma}.
+$$
+
+In particular $\rho_{\mathbb F}'(0+)=0$ for every field.
+
+**Proof of the upper bound.** Let $C_K$ denote the divisor truncation of the coprimality matrix from Theorem 1, with divisor terms $d\le n/K$ omitted. Its rank differs from that of the original matrix by at most $n/K$, also after restriction to any subset.
+
+Take real parameters $T,L,y>1$ and integer $K\ge2$ such that $K/(TL)>y$. Exclude from $[n]$ all integers $i\le n/T$, all integers having no prime factor at most $L$, and all integers having a divisor in $(y,K]$. Write $E$ for this deterministic set of excluded integers. We show that the principal submatrix of $C_K$ on the remaining indices has zero diagonal and at most $2ny$ potentially nonzero ordered off-diagonal entries.
+
+For a remaining $i$, choose a prime $\ell\le L$ dividing $i$. Pair its squarefree divisors $d$ not divisible by $\ell$ with $\ell d$. Their Mobius values are opposite. The pair cancels in the diagonal sum unless $d\le n/K<\ell d$. In that case $j=i/(\ell d)$ is an integer divisor of $i$ satisfying
+
+$$
+y<K/(TL)<Ki/(n\ell)\le j<Ki/n\le K,
+$$
+
+a contradiction. Thus the diagonal is zero in every characteristic.
+
+If an off-diagonal entry at remaining indices $i,i'$ is nonzero, at least one common divisor $d>n/K$ has a nonzero Mobius term. Write $i=da$ and $i'=db$. Since $a,b<K$ and neither index has a divisor in $(y,K]$, both $a,b\le y$. Counting all such ordered pairs, even with multiplicity, gives the upper bound
+
+$$
+\sum_{1\le a,b\le y}\left\lfloor\frac{n}{\max(a,b)}\right\rfloor
+\le 2ny.
+$$
+
+After Bernoulli sampling the expected number of these off-diagonal entries is at most $2p^2ny$. Rank is at most the number of nonzero entries. Adding the excluded sampled indices back changes rank by at most two per index. The expected normalized full rank is therefore at most
+
+$$
+\frac1K+2p\,\frac{|E|}{n}+2p^2y.
+$$
+
+Let $s=\log(1/p)$ and, for sufficiently small $p$, choose
+
+$$
+T=s^{\delta/2}(\log s)^{3/4},\quad
+L=\lceil e^T\rceil,\quad K=\lceil T/p\rceil,\quad y=\frac1{2pL}.
+$$
+
+These choices satisfy all the required inequalities and $y\to\infty$. The normalized count of integers having no prime factor at most $L$ tends, for fixed $p$, to $\prod_{\ell\le L}(1-1/\ell)$ with the product over primes. Mertens' product theorem bounds this by $O(1/T)$.
+
+For the divisor condition use Ford's short multiplicative interval estimate [5]: for $3\le z\le\sqrt n$,
+
+$$
+\#\{i\le n:\exists j\mid i,\ z<j\le2z\}
+\ll \frac{n}{(\log z)^\delta(\log\log z)^{3/2}}.
+$$
+
+Cover $(y,K]$ by $O(1+\log(K/y))=O(T)$ dyadic intervals. For fixed $p$, all their lower endpoints lie below $\sqrt n$ for sufficiently large $n$. As $p\downarrow0$, their logarithms are comparable to $s$, since $\log L=O(T)=o(s)$. Hence
+
+$$
+\limsup_{n\to\infty}\frac{|E|}{n}
+\ll \frac1T+\frac{T}{s^\delta(\log s)^{3/2}}
+\ll\frac1T.
+$$
+
+Also $1/K\le p/T$ and $p^2y=p/(2L)\ll p/T$. Taking the limit in $n$ gives the upper bound, with an absolute constant independent of the field.
+
+**Proof of the lower bound.** Restrict the truncated matrix to the squarefree integers $r>n/K$ with no prime factor at most $K$. If $r\ne r'$ are two such integers, they cannot share a divisor $d>n/K$: the quotients $r/d,r'/d<K$ must both be one. Each such $r$ has exactly one divisor exceeding $n/K$, namely $r$ itself. Thus this principal submatrix is diagonal, with diagonal entries $\mu(r)$, all nonzero in every field. The expected rank of its sampled submatrix is $p$ times the number of such integers. The stronger squarefree truncation error from Section 2 gives, after taking the limit in $n$,
+
+$$
+\rho_{\mathbb F}(p)\ge
+p(1-1/K)c_K-\frac6{\pi^2K}.
+$$
+
+By Mertens' product theorem,
+
+$$
+c_K=\prod_{\ell\le K}(1-\ell^{-1})
+\prod_{\ell>K}(1-\ell^{-2})
+\sim\frac{e^{-\gamma}}{\log K},
+$$
+
+where both products range over primes. Take $K=\lceil p^{-1}(\log(1/p))^2\rceil$. Then $\log K\sim\log(1/p)$ and the truncation error is $o(p/\log(1/p))$. This gives the stated uniform lower bound. $\square$
+
+Since the expected number of retained indices is $pn$, the theorem shows that in the iterated limit (first $n\to\infty$, then $p\downarrow0$), the normalized rank per retained index tends to zero. The estimates do not determine its exact decay rate or the order of the differences between fields in this regime. The rank function is not concave on $[0,1]$: concavity and its endpoint values would imply $\rho_{\mathbb F}(p)\ge6p/\pi^2$, contrary to Theorem 4.
+
+## 6. Prior work and scope
 
 The divisibility factorization is classical; see Smith's determinant work and the arithmetic-matrix literature. Hilberdink's primewise tensor product theory gives a related decomposition of infinite multiplicative matrices [1]. The truncation here controls normalized rank on Bernoulli principal subsets, not the spectrum of an infinite tensor product. The characteristic dependence contrasts with the field-independent limit in the sparse symmetric Erdős–Rényi model studied by van der Hofstad, Müller and Zhu [2]. These comparisons do not certify historical priority for the present results.
 
-Theorems 1–3 are internal analytical proofs, without independent peer review or formal certification. The effective approximation answers P049's convergence and characterization question; a simpler closed formula for the full rank function and interior regularity are not asserted. The endpoint expansion uses the classical complementary-nullity identity and identifies its arithmetic first-order coefficient.
+Theorems 1–4 are internal analytical proofs, without independent peer review or formal certification. The effective approximation answers P049's convergence and characterization question; a simpler closed formula for the full rank function and interior regularity are not asserted. The endpoint expansion uses the classical complementary-nullity identity and identifies its arithmetic first-order coefficient. The dilute bound combines the same rank truncation with the established divisor-interval estimate of Ford; the constant in that estimate is not a proved sharp exponent for the rank function.
 
 ## References
 
@@ -256,3 +350,4 @@ Theorems 1–3 are internal analytical proofs, without independent peer review o
 2. R. van der Hofstad, N. Müller and H. Zhu, [The rank of sparse symmetric matrices over arbitrary fields](https://doi.org/10.1002/rsa.21258), *Random Structures Algorithms*, [arXiv:2301.12978](https://arxiv.org/abs/2301.12978).
 3. G. Strang and T. Nguyen, [The interplay of ranks of submatrices](https://doi.org/10.1137/S0036144503434381), *SIAM Review* **46** (2004), 637–646.
 4. NIST Digital Library of Mathematical Functions, [§25.10, Zeros of the Riemann zeta function](https://dlmf.nist.gov/25.10).
+5. K. Ford, [The distribution of integers with a divisor in a given interval](https://annals.math.princeton.edu/2008/168-2/p01), *Ann. of Math.* (2) **168** (2008), 367–433.
