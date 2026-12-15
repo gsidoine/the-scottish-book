@@ -70,6 +70,8 @@ The [short-core propagation theorem](../../theorems/P051-short-core-propagation.
 
 The [asymmetric shifted-core theorem](../../theorems/P051-asymmetric-shifted-cores.md) replaces the two equal propagation thresholds by a combined count of at least $k+1$ offsets, and permits separate left and right window origins. The resulting four-offset criterion includes cores not balanced around zero and applies to primitive distinct-difference examples outside the aligned four-offset criterion. The general conjecture remains open.
 
+The [collision-tolerant lifting theorem](../../theorems/P051-collision-tolerant-path-lifting.md) permits cross-sign residue collisions in the central-pair quotient by charging holes to damaged path fragments. For palettes injective modulo the central gap $L$ within each sign separately, it also proves the conjecture unconditionally when $L=k+1$ or $6(L-k)\le k$, including cases with insufficient quotient connectivity. The general conjecture remains open.
+
 ## Finite evidence
 
 The [exact C++17 verifier](../../experiments/P051_higher_connectivity.cpp) checks the predicted residue partition and every deletion of $k-1$ vertices from each component, including nonprimitive palettes. Reproduction:
