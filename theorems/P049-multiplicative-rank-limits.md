@@ -148,13 +148,111 @@ by summing $\log(1+1/j)\le1/j$ over odd integers. Choosing $K$ sufficiently larg
 
 Ranks of the integer coprimality matrices over an arbitrary field coincide with ranks over its prime subfield. Thus the strict comparison also holds between characteristic zero and every positive characteristic. It is not an assertion of pairwise strict inequalities between distinct positive characteristics.
 
-## 4. Prior work and scope
+## 4. The derivative at full retention
+
+Let $M(t)=\sum_{j\le t}\mu(j)$ and set
+
+$$
+c_t=\frac6{\pi^2}\prod_{\ell\le t,\ \ell\ {\rm prime}}\frac{\ell}{\ell+1}.
+$$
+
+**Theorem 3.** Uniformly over fields $\mathbb F$, as $q\downarrow0$,
+
+$$
+\rho_{\mathbb F}(1-q)=\frac6{\pi^2}-qA_{\mathbb F}
++O\left(q^2(1+\log(1/q))^2\right),
+$$
+
+where
+
+$$
+A_{\mathbb F}=\sum_{t\ge1}\frac{c_t}{t(t+1)}
+\left(1+\mathbf1_{\{M(t)=0\ {\rm in}\ \mathbb F\}}\right).
+$$
+
+In particular, the left derivative at one exists. In characteristic zero the indicator is the ordinary zero condition; in characteristic $\ell$ it is the divisibility condition $\ell\mid M(t)$.
+
+**Proof.** Let $D_n$ be the squarefree integers at most $n$ and $N=|D_n|$. Every row and column of the coprimality matrix depends only on the radical of its index. Collapsing identical rows and columns therefore gives the principal submatrix of the full coprimality matrix $C$ indexed by the represented radicals. Write $T\subset D_n$ for the absent radicals and $R=D_n\setminus T$. If $m_n(d)$ is the number of integers at most $n$ with radical $d$, then the events $d\in T$ are independent and have probabilities $q^{m_n(d)}$.
+
+The squarefree matrix $C$ is invertible over every field by the divisibility factorization. Its inverse $B$ satisfies
+
+$$
+B_{d,e}=\mu(d)\mu(e)
+\sum_{\substack{k\le n\\k\ {\rm squarefree}\\d\mid k,\ e\mid k}}\mu(k).
+$$
+
+Indeed, the inverse of the divisor-incidence matrix on the divisor-closed set $D_n$ has entries $\mu(i/j)$ when $j\mid i$, and zero otherwise. Inserting it into the inverse Möbius factorization gives this formula.
+
+Complementary nullity [3] gives
+
+$$
+N-\operatorname{rank}C[R]=2|T|-\operatorname{rank}B[T].
+$$
+
+For completeness, the map $x\mapsto Cx$ sends the kernel of $C[R]$, extended by zeros on $T$, bijectively to the kernel of $B[T]$, extended by zeros on $R$. The equality of their dimensions gives the displayed identity.
+
+We compare $B[T]$ with its diagonal. Fix an integer $K\ge2$. Removing the indices $d<n/K$ from $T$ changes the difference between the rank and the diagonal rank by at most three times their number. Its expected absolute contribution is at most $3qn/K$. For the remaining indices, the number of pairs of distinct indices with a potentially nonzero off-diagonal entry is $O(n(1+\log K)^2)$. In fact, $B_{d,e}\ne0$ requires $[d,e]\le n$, where $[d,e]$ denotes the least common multiple. Write $d=ga,e=gb$ with $(a,b)=1$. Then $a,b\le K$ and $g\le n/(ab)$. Summing over $a,b\le K$ proves the bound. Each such pair belongs to $T$ with probability at most $q^2$, and its two symmetric off-diagonal entries contribute rank at most two. Thus
+
+$$
+\left|\mathbb E\operatorname{rank} B[T]
+-\sum_{d\in D_n}q^{m_n(d)}\mathbf1_{\{B_{d,d}\ne0\}}\right|
+\ll n\left(q/K+q^2(1+\log K)^2\right).
+$$
+
+Choosing $K=\lceil1/q\rceil$ and using the complementary rank identity shows that the normalized expected rank loss is
+
+$$
+\frac qn\sum_{\substack{d\in D_n\\m_n(d)=1}}
+(1+\mathbf1_{\{B_{d,d}=0\}})
++O\left(q^2(1+\log(1/q))^2\right).
+$$
+
+Here the terms with $m_n(d)\ge2$ have total contribution $O(nq^2)$ before normalization. All error constants are independent of the field and $n$.
+
+Put $t=\lfloor n/d\rfloor$. A squarefree radical $d$ has multiplicity one exactly when no prime at most $t$ divides $d$: a further representative exists precisely when $d$ can be multiplied by one of its prime factors without exceeding $n$. This criterion includes $d=1$. Under this condition the inverse diagonal simplifies to
+
+$$
+B_{d,d}=\mu(d)M(t).
+$$
+
+Indeed, each integer $j\le t$ is coprime to $d$, so the squarefree multiples of $d$ in the inverse formula contribute $\mu(d)\mu(j)$. The density of squarefree integers with no prime factor at most $t$ is $c_t$. For fixed $t$, the normalized count of eligible $d$ in $(n/(t+1),n/t]$ therefore tends to $c_t/(t(t+1))$. Terms with $t>L$ involve only $d\le n/(L+1)$ and contribute at most $2/(L+1)$ to the normalized sum. Passing first to the limit in $n$, then in $L$, gives the stated formula by Theorem 1. $\square$
+
+**Corollary 1.** For every prime $\ell$,
+
+$$
+A_{\mathbb F_\ell}-A_{\mathbb Q}
+=\sum_{\substack{t\ge1\\M(t)\ne0,\ \ell\mid M(t)}}
+\frac{c_t}{t(t+1)}>0.
+$$
+
+The sum is positive because $|M(t)|$ is unbounded and successive values differ by at most one. To recall the unboundedness argument, boundedness would make $s\int_1^\infty M(x)x^{-s-1}\,dx$ holomorphic for $\Re s>0$. For $\Re s>1$ this is $1/\zeta(s)$ by partial summation, contradicting the existence of zeta zeros in the critical strip [4]. Thus $M(t)$ assumes either $\ell$ or $-\ell$. The difference also tends to zero as $\ell\to\infty$, since $|M(t)|\le t$ gives the upper bound $c_\ell/\ell$.
+
+**Corollary 2.** The coprimality rank limit is not monotone in the prime characteristic. In particular, for all $p<1$ sufficiently close to one,
+
+$
+\rho_{\mathbb F_{19}}(p)>\rho_{\mathbb F_{23}}(p)>
+\rho_{\mathbb F_{17}}(p).
+$
+
+**Proof.** The exact integer certificate [P049 endpoint bounds](../experiments/P049_endpoint_bounds.py) bounds $A_{\mathbb F}/(6/\pi^2)$ by summing the first $10^5$ terms with directed integer rounding at scale $10^{20}$. The remaining tail is at most $2(c_{10^5}/(6/\pi^2))/(10^5+1)$. The certified intervals, with endpoints divided by $10^{20}$, are
+
+| Characteristic | Lower numerator | Upper numerator |
+|---:|---:|---:|
+| 17 | 85639587613285295966 | 85639748002223696154 |
+| 19 | 85618684461304532376 | 85618844850242932564 |
+| 23 | 85627749547507972519 | 85627909936446372707 |
+
+Consequently $A_{\mathbb F_{19}}<A_{\mathbb F_{23}}<A_{\mathbb F_{17}}$. The first-order expansion gives the asserted strict inequalities in a left neighborhood of one. $\square$
+
+## 5. Prior work and scope
 
 The divisibility factorization is classical; see Smith's determinant work and the arithmetic-matrix literature. Hilberdink's primewise tensor product theory gives a related decomposition of infinite multiplicative matrices [1]. The truncation here controls normalized rank on Bernoulli principal subsets, not the spectrum of an infinite tensor product. The characteristic dependence contrasts with the field-independent limit in the sparse symmetric Erdős–Rényi model studied by van der Hofstad, Müller and Zhu [2]. These comparisons do not certify historical priority for the present results.
 
-Theorems 1–2 are internal analytical proofs, without independent peer review or formal certification. The effective approximation answers P049's convergence and characterization question; a simpler closed formula for the rank function and its finer regularity are not asserted.
+Theorems 1–3 are internal analytical proofs, without independent peer review or formal certification. The effective approximation answers P049's convergence and characterization question; a simpler closed formula for the full rank function and interior regularity are not asserted. The endpoint expansion uses the classical complementary-nullity identity and identifies its arithmetic first-order coefficient.
 
 ## References
 
 1. T. Hilberdink, [Matrices with multiplicative entries are tensor products](https://doi.org/10.1016/j.laa.2017.06.037), *Linear Algebra Appl.* **532** (2017), 179–197.
 2. R. van der Hofstad, N. Müller and H. Zhu, [The rank of sparse symmetric matrices over arbitrary fields](https://doi.org/10.1002/rsa.21258), *Random Structures Algorithms*, [arXiv:2301.12978](https://arxiv.org/abs/2301.12978).
+3. G. Strang and T. Nguyen, [The interplay of ranks of submatrices](https://doi.org/10.1137/S0036144503434381), *SIAM Review* **46** (2004), 637–646.
+4. NIST Digital Library of Mathematical Functions, [§25.10, Zeros of the Riemann zeta function](https://dlmf.nist.gov/25.10).
