@@ -1681,6 +1681,62 @@
         }
       ],
       "rewards": []
+    },
+    {
+      "id": "P054",
+      "title": "Linear gap for collinear triples in finite-field permutations",
+      "area": "discrete geometry",
+      "file": "problems/geometry/P054-collinear-triple-stability.md",
+      "question": "Is there an absolute c>0 such that every nonextremal permutation of F_q, for all sufficiently large odd prime powers q, has at least (q-1)/2+cq collinear triples?",
+      "status": "candidate",
+      "novelty": "stability refinement of the Cooper–Hyatt extremal classification; historical priority unverified; related odd-secant and finite-plane Kakeya stability results require comparison",
+      "result": "Minimum (q-1)/2 and extremizers known; elementary secant bound yields a linear gap for permutations at sublinear Hamming distance from an extremizer; a transposition gives second minimum at most q+O(1)",
+      "verification": "Deductive local conic estimate and transposition construction; global gap unresolved; no computational evidence claimed",
+      "sources": [
+        {
+          "name": "Cooper and Hyatt (2025), Permutations minimizing the number of collinear triples",
+          "url": "https://doi.org/10.1007/s10623-025-01632-w"
+        },
+        {
+          "name": "Li (2008), Collinear triples in permutations",
+          "url": "https://arxiv.org/abs/0805.0410"
+        },
+        {
+          "name": "Blokhuis and Mazzocca, The finite field Kakeya problem",
+          "url": "https://arxiv.org/abs/0911.4370"
+        },
+        {
+          "name": "Ball and Csajbók (2020), On sets of points with few odd secants",
+          "url": "https://arxiv.org/abs/1711.10876"
+        }
+      ],
+      "rewards": []
+    },
+    {
+      "id": "P055",
+      "title": "Rigidity hitting times in dense host graphs",
+      "area": "graph theory",
+      "file": "problems/graph-theory/P055-dense-host-rigidity-hitting-time.md",
+      "question": "For fixed d>=2 and epsilon>0, does the uniform random edge process on every n-vertex host of minimum degree at least (1/2+epsilon)n become generically d-rigid at the hitting time of minimum degree d, with probability tending to one?",
+      "status": "candidate",
+      "novelty": "specified dense-host extension of the Lew–Nevo–Peled–Raz hitting-time theorem; related rigidity partitions and workshop problem on dense-host extensions; priority unverified",
+      "result": "Complete-host hitting-time theorem known; necessary minimum-degree condition and rigid-core absorption reduction; disjoint cliques obstruct a uniform theorem below the half-density scale",
+      "verification": "Precise uniform asymptotic formulation and deterministic reduction; no general host hitting-time proof or computational evidence claimed",
+      "sources": [
+        {
+          "name": "Lew, Nevo, Peled and Raz (2023), Sharp threshold for rigidity of random graphs",
+          "url": "https://doi.org/10.1112/blms.12740"
+        },
+        {
+          "name": "Krivelevich, Lew and Michaeli (2025), Rigid partitions: From high connectivity to random graphs",
+          "url": "https://doi.org/10.1016/j.jctb.2025.07.001"
+        },
+        {
+          "name": "Dense-host rigidity hitting-time problem, independent workshop notes (2026)",
+          "url": "https://bnaskrecki.faculty.wmi.amu.edu.pl/rigidity/kb/problem-dense-host-rigidity-hitting-time.html"
+        }
+      ],
+      "rewards": []
     }
   ],
   "catalogue_policy": "Open to community contributions; proposed additions and status changes require source review"
