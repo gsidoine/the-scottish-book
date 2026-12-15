@@ -1681,6 +1681,32 @@
         }
       ],
       "rewards": []
+    },
+    {
+      "id": "P054",
+      "title": "Sharp threshold for random Freiman rigidity",
+      "area": "probability",
+      "file": "problems/probability/P054-random-freiman-rigidity.md",
+      "question": "For a Bernoulli random subset A of F_q, with q prime, determine the exact transition constant and critical-window law for all Freiman homomorphisms A to F_q to be affine.",
+      "status": "candidate",
+      "novelty": "sharp refinement of the established Fiz Pontiveros and Conlon–Gowers problem; priority of the precise window and local obstruction law unverified",
+      "result": "Threshold scale q^(-2/3)(log q)^(1/3) known. Internal factorial-moment argument gives the exact Poisson window for isolated elements; this need not be the rigidity window",
+      "verification": "Analytical local-obstruction calculation using Janson's inequality and factorial moments; global rigidity unresolved; published lower-bound scope requires full-text verification",
+      "sources": [
+        {
+          "name": "Fiz Pontiveros (2013), Freiman Homomorphisms of Random Subsets of Z_N",
+          "url": "https://doi.org/10.1017/S096354831300014X"
+        },
+        {
+          "name": "Conlon and Gowers (2017), Freiman homomorphisms on sparse random sets",
+          "url": "https://doi.org/10.1093/qmath/haw058"
+        },
+        {
+          "name": "Fiz Pontiveros (2010), preprint arXiv:1004.3709",
+          "url": "https://arxiv.org/abs/1004.3709"
+        }
+      ],
+      "rewards": []
     }
   ],
   "catalogue_policy": "Open to community contributions; proposed additions and status changes require source review"
