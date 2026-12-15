@@ -549,4 +549,4 @@ Theorems 1–6 are internal analytical proofs, without independent peer review o
 4. NIST Digital Library of Mathematical Functions, [§25.10, Zeros of the Riemann zeta function](https://dlmf.nist.gov/25.10).
 5. K. Ford, [The distribution of integers with a divisor in a given interval](https://annals.math.princeton.edu/2008/168-2/p01), *Ann. of Math.* (2) **168** (2008), 367–433.
 6. K. Ford, [Rough integers with a divisor in a given interval](https://doi.org/10.1017/S1446788719000442), *J. Aust. Math. Soc.* **111** (2021), 17–36.
-7. S. Fan, [Numerically explicit estimates for the distribution of rough numbers](https://doi.org/10.1016/j.jnt.2024.01.008), *J. Number Theory* **260** (2024), 120–150; [arXiv:2306.03347](https://arxiv.org/abs/2306.03347).
+7. K. Fan (Steve), [Numerically explicit estimates for the distribution of rough numbers](https://doi.org/10.1016/j.jnt.2024.01.008), *J. Number Theory* **260** (2024), 120–150; [arXiv:2306.03347](https://arxiv.org/abs/2306.03347).
