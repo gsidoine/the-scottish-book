@@ -18,7 +18,7 @@ Given $H\in\mathcal H_n(\varepsilon)$, order its edges uniformly at random. Let 
 For a graph $G$ on $n\ge d+1$ vertices, let $R_d(G)$ be its generic rigidity matrix in dimension $d$. For an edge $uv$, its row has blocks $p_u-p_v$ and $p_v-p_u$ at $u$ and $v$ and zeros elsewhere, with the coordinates of all $p_v\in\mathbb R^d$ algebraically independent over $\mathbb Q$. Call $G$ generically $d$-rigid if
 
 $$
-\operatorname{rank} R_d(G)=dn-\binom{d+1}{2}.
+\mathrm{rank}\,R_d(G)=dn-\binom{d+1}{2}.
 $$
 
 Define the hitting times
