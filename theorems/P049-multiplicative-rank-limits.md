@@ -441,11 +441,105 @@ $$
 
 The exponent in the upper bound is obtained using divisor-support estimates and does not establish the sharp order of the rank density.
 
+### A multiscale lower bound
+
+**Lemma.** Let $A$ be a positive integer, and retain each member of $[A]$ independently with probability $p$. Put $m=pA$. There are absolute constants $m_0,c>0$ such that, whenever $m_0\le m\le A^{1/5}$,
+
+$$
+\mathbb E[\mathrm{rank}_{\mathbb F} C(S_A)]\ge c\frac{m}{\log m}
+$$
+
+over every field.
+
+**Proof.** Set $y=m^2$ and $D=\lfloor a m/\log m\rfloor$, where $a>0$ is a sufficiently small absolute constant. For each squarefree integer $d\le D$, consider the family
+
+$$
+U_d=\{db\le A:b\text{ has no prime factor at most }y\}.
+$$
+
+For large enough $m_0$, all prime factors of $d$ are at most $y$. The families $U_d$ are pairwise disjoint, since the part of any member supported on primes at most $y$ is exactly $d$.
+
+The classical uniform estimate for rough integers, $\Phi(X,y)\gg X/\log y$ for $2\le y\le\sqrt X$, follows from Buchstab's formula (see [7, equation (1.3)]). Here $A\ge m^5$ and $d\le D\le m$, so $A/d\ge m^4=y^2$. Consequently
+
+$$
+p|U_d|\gg\frac{pA}{d\log y}\gg\frac1a.
+$$
+
+Choose $a$ sufficiently small that the probability that $U_d$ contains no retained member is at most $1/4$, uniformly for all $d\le D$. Choose one retained representative from every occupied family. Let $J$ be the set of occupied squarefree labels, and let $N_D$ be the number of squarefree integers at most $D$.
+
+The coprimality matrix on all squarefree labels at most $D$ has rank $N_D$ over every field, by the divisibility factorization. Removing the absent labels costs at most two ranks per label, so
+
+$$
+\mathbb E[\mathrm{rank}_{\mathbb F} C(J)]
+\ge N_D-2\mathbb E[N_D-|J|]\ge N_D/2.
+$$
+
+For distinct representatives $db,ec$, their coprimality indicator agrees with that of $d,e$ unless the representatives share a prime greater than $y$. Indeed no prime of $b,c$ divides $d$ or $e$. The expected number of unordered pairs of distinct retained integers in $[A]$ sharing a prime greater than $y$ is at most
+
+$$
+p^2\sum_{\substack{r>y\\r\ {\rm prime}}}
+\binom{\lfloor A/r\rfloor}{2}
+\le\frac{m^2}{2}\sum_{j>y}\frac1{j^2}
+=O(1).
+$$
+
+Changing one symmetric pair of matrix entries costs at most two ranks. On the diagonal, only the representative of label $1$ can differ from its label, so this costs at most one further rank. The principal submatrix on the chosen representatives therefore has expected rank at least $N_D/2-O(1)$. Since $N_D\sim 6D/\pi^2$, increasing $m_0$ if necessary proves the lemma. $\square$
+
+**Theorem 6.** Uniformly over all fields $\mathbb F$, as $p\downarrow0$,
+
+$$
+\rho_{\mathbb F}(p)\gg
+\frac{p\log\log(1/p)}{\log(1/p)}.
+$$
+
+In particular the estimate $\rho_{\mathbb F}(p)=O(p/\log(1/p))$ is false over every field.
+
+**Proof.** Let $s=\log(1/p)$ and $K=\lceil p^{-5/4}\rceil$. By the block formula of Section 2, the rank density is at least
+
+$$
+c_K\int_{1/K}^1 h_{K,\mu}(x;p)\,dx
+-\frac6{\pi^2 K}.
+$$
+
+When $x>1/K$, all integers at most $A=\lfloor1/x\rfloor$ are $K$-smooth and $Kx>1$. Thus the block $B_{K,\mu}(x)$ is exactly the ordinary coprimality matrix on $[A]$, and the integrand is its expected rank after Bernoulli sampling.
+
+Restrict the integral to
+
+$$
+p^{5/4}<x<\frac{p}{2m_0}.
+$$
+
+For sufficiently small $p$ this interval is nonempty and lies above $1/K$. On it $A\le p^{-5/4}$, so $m=pA\le A^{1/5}$, and $m\ge p/(2x)\ge m_0$. Also $\log m\le\log(p/x)$. The lemma yields
+
+$$
+h_{K,\mu}(x;p)\gg
+\frac{p}{x\log(p/x)}.
+$$
+
+The integral of the last expression over this range is
+
+$$
+p\left(\log(s/4)-\log\log(2m_0)\right)
+\sim p\log s.
+$$
+
+By Mertens' product theorem, $c_K\sim 4e^{-\gamma}/(5s)$, and $1/K=O(p^{5/4})=o(p\log s/s)$. Substitution proves the claim. $\square$
+
+The combined dilute estimates are now
+
+$$
+\frac{p\log s}{s}\ll\rho_{\mathbb F}(p)
+\ll\frac{p}{s^\delta(\log s)^{3/2-\delta}},
+\qquad s=\log(1/p).
+$$
+
+Both implicit constants can be chosen independently of the field. The estimates do not determine the sharp asymptotic order or whether the leading order depends on characteristic. In particular the lower bound arises from rank inside full-coprimality blocks across a growing range of sizes, not merely the isolated diagonal entries used in Theorem 4.
+
 ## 6. Prior work and scope
 
 The divisibility factorization is classical; see Smith's determinant work and the arithmetic-matrix literature. Hilberdink's primewise tensor product theory gives a related decomposition of infinite multiplicative matrices [1]. The truncation here controls normalized rank on Bernoulli principal subsets, not the spectrum of an infinite tensor product. The characteristic dependence contrasts with the field-independent limit in the sparse symmetric Erdős–Rényi model studied by van der Hofstad, Müller and Zhu [2]. These comparisons do not certify historical priority for the present results.
 
-Theorems 1–5 are internal analytical proofs, without independent peer review or formal certification. The effective approximation answers P049's convergence and characterization question; a simpler closed formula for the full rank function and interior regularity are not asserted. The endpoint expansion uses the classical complementary-nullity identity and identifies its arithmetic first-order coefficient. The dilute bound combines the same rank truncation with the established divisor-interval estimate of Ford; the constant in that estimate is not a proved sharp exponent for the rank function.
+Theorems 1–6 are internal analytical proofs, without independent peer review or formal certification. The effective approximation answers P049's convergence and characterization question; a simpler closed formula for the full rank function and interior regularity are not asserted. The endpoint expansion uses the classical complementary-nullity identity and identifies its arithmetic first-order coefficient. The dilute bound combines the same rank truncation with the established divisor-interval estimate of Ford; the constant in that estimate is not a proved sharp exponent for the rank function.
 
 ## References
 
@@ -455,3 +549,4 @@ Theorems 1–5 are internal analytical proofs, without independent peer review o
 4. NIST Digital Library of Mathematical Functions, [§25.10, Zeros of the Riemann zeta function](https://dlmf.nist.gov/25.10).
 5. K. Ford, [The distribution of integers with a divisor in a given interval](https://annals.math.princeton.edu/2008/168-2/p01), *Ann. of Math.* (2) **168** (2008), 367–433.
 6. K. Ford, [Rough integers with a divisor in a given interval](https://doi.org/10.1017/S1446788719000442), *J. Aust. Math. Soc.* **111** (2021), 17–36.
+7. S. Fan, [Numerically explicit estimates for the distribution of rough numbers](https://doi.org/10.1016/j.jnt.2024.01.008), *J. Number Theory* **260** (2024), 120–150; [arXiv:2306.03347](https://arxiv.org/abs/2306.03347).
