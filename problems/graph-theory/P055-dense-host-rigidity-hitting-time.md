@@ -5,7 +5,7 @@
 > **Formulation:** candidate. **Novelty:** specified dense-host extension of the Lew–Nevo–Peled–Raz hitting-time theorem; related rigidity partitions and workshop problem on dense-host extensions; priority unverified.  
 > **Verified/known progress:** Complete-host hitting-time theorem known; necessary minimum-degree condition and rigid-core absorption reduction; disjoint cliques obstruct a uniform theorem below the half-density scale.  
 > **Finite evidence:** Precise uniform asymptotic formulation and deterministic reduction; no general host hitting-time proof or computational evidence claimed.  
-> **Symbolic prize:** —  
+> **Symbolic prize:** A Research Prize (symbolic) — A proof of the uniform rigidity hitting-time conjecture in every fixed dimension d≥2, or a host-graph sequence disproving it for some fixed d and positive degree margin.  
 > **Navigation:** [Full problem catalogue](../../README.md#problem-catalogue) · [Status and scope](../../README.md#status-and-scope) · [Literature and audits](../../README.md#literature-and-audits)
 <!-- /DOSSIER-SUMMARY -->
 
