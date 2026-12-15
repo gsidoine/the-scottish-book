@@ -21,7 +21,7 @@ The collection also retains a historical encouragement to problem formulation:
 > “The purpose of life is to prove and to conjecture.” — Paul Erdős ([MacTutor, University of St Andrews](https://mathshistory.st-andrews.ac.uk/Biographies/Erdos/quotations/))
 
 <!-- SUMMARY:ENTRY-COUNT:START -->
-This collection currently contains **53 numbered research entries (P001–P053)**. New proposals do not receive a permanent identifier until reviewed.
+This collection currently contains **55 numbered research entries (P001–P055)**. New proposals do not receive a permanent identifier until reviewed.
 <!-- SUMMARY:ENTRY-COUNT:END -->
 
 ## Catalogue
@@ -35,7 +35,7 @@ The catalogue contains all numbered entries in a single sequence. Mathematical f
 <!-- SUMMARY:STATUS-TABLE:START -->
 | Status | Entries | Meaning |
 |---|---:|---|
-| Candidate | 35 | Precisely defined open question with a substantive unresolved mathematical target; novelty is not certified |
+| Candidate | 37 | Precisely defined open question with a substantive unresolved mathematical target; novelty is not certified |
 | Reframe | 8 (P007, P009, P012, P013, P025, P029, P032, P037) | A predecessor or insufficiently independent target requires a stronger mathematical formulation |
 | Needs specification | 2 (P008, P022) | A sharper quantified problem or nontrivial asymptotic target is required |
 | Proved internally | 6 (P005, P010, P033, P034, P049, P053) | An internal proof is recorded; independent review, historical priority and publication are separate matters |
@@ -94,7 +94,7 @@ The [P001–P041 literature comparison](audits/literature-comparison-P001-P041.m
 ## Problem catalogue
 
 <!-- SUMMARY:CATALOGUE-COUNT:START -->
-This is the **single numbered catalogue of all 53 entries**. The canonical catalogue is [data/problems.json](data/problems.json); its derived tables and [GitHub Pages browser](https://gsidoine.github.io/the-scottish-book/) are generated. [Searchable browser](https://gsidoine.github.io/the-scottish-book/).
+This is the **single numbered catalogue of all 55 entries**. The canonical catalogue is [data/problems.json](data/problems.json); its derived tables and [GitHub Pages browser](https://gsidoine.github.io/the-scottish-book/) are generated. [Searchable browser](https://gsidoine.github.io/the-scottish-book/).
 <!-- SUMMARY:CATALOGUE-COUNT:END -->
 
 <!-- CATALOG:START -->
@@ -153,4 +153,6 @@ This is the **single numbered catalogue of all 53 entries**. The canonical catal
 | [P051](problems/graph-theory/P051-sharp-offset-vertex-connectivity.md) | Sharp vertex connectivity of finite offset graphs | graph theory | candidate | unverified; related to Fine–Wilf periodicity with holes and vertex connectivity of structured graphs | A Research Prize (symbolic) — A proof of the sharp vertex-connectivity conjecture for all k≥3, or an explicit counterexample. |
 | [P052](problems/number-theory/P052-prime-sum-dynamics.md) | The critical exponent of prime-sum dynamics | number theory | candidate | unverified; related to greatest-prime-factor recurrences and prime-based Collatz variants | — |
 | [P053](problems/number-theory/P053-thin-primitive-additive-bases.md) | Thin primitive additive bases | number theory | proved internally | historical priority unverified; classical thin additive bases and divisibility properties of additive bases are related | — |
+| [P054](problems/geometry/P054-collinear-triple-stability.md) | Linear gap for collinear triples in finite-field permutations | discrete geometry | candidate | stability refinement of the Cooper–Hyatt extremal classification; historical priority unverified; related odd-secant and finite-plane Kakeya stability results require comparison | — |
+| [P055](problems/graph-theory/P055-dense-host-rigidity-hitting-time.md) | Rigidity hitting times in dense host graphs | graph theory | candidate | specified dense-host extension of the Lew–Nevo–Peled–Raz hitting-time theorem; related rigidity partitions and workshop problem on dense-host extensions; priority unverified | — |
 <!-- CATALOG:END -->
