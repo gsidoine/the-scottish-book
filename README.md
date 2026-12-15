@@ -20,7 +20,7 @@ The collection also retains a historical encouragement to problem formulation:
 
 > “The purpose of life is to prove and to conjecture.” — Paul Erdős ([MacTutor, University of St Andrews](https://mathshistory.st-andrews.ac.uk/Biographies/Erdos/quotations/))
 
-This collection currently contains **52 numbered research entries (P001–P052)**. New proposals do not receive a permanent identifier until reviewed.
+This collection currently contains **53 numbered research entries (P001–P053)**. New proposals do not receive a permanent identifier until reviewed.
 
 ## Catalogue
 
@@ -35,7 +35,7 @@ The catalogue contains all numbered entries in a single sequence. Mathematical f
 | Candidate | 35 | Precisely defined open question with a substantive unresolved mathematical target; novelty is not certified |
 | Reframe | 8 (P007, P009, P012, P013, P025, P029, P032, P037) | A predecessor or insufficiently independent target requires a stronger mathematical formulation |
 | Needs specification | 2 (P008, P022) | A sharper quantified problem or nontrivial asymptotic target is required |
-| Proved internally | 5 (P005, P010, P033, P034, P049) | P005 and P010 have complete Lean certificates; P033 and the original P034 prime-sum theorem have effective all-order proofs with exact finite computer-assisted certificates; P034 also includes a computation-free sharp edge-connectivity theorem; P049 has an analytical rank-limit theorem. Historical priority and publication remain separate matters |
+| Proved internally | 6 (P005, P010, P033, P034, P049, P053) | P005 and P010 have complete Lean certificates; P033 and the original P034 prime-sum theorem have effective all-order proofs with exact finite computer-assisted certificates; P034 also includes a computation-free sharp edge-connectivity theorem; P049 has an analytical rank-limit theorem; P053 establishes the optimal growth exponent for primitive asymptotic additive bases of order two. Historical priority and publication remain separate matters |
 | Known result | 1 (P048) | The statement is resolved by established mathematics; retained to preserve its permanent identifier |
 | Disproved | 1 (P030) | Congruence matching bound and explicit Hall counterexample; historical priority unverified |
 
@@ -50,6 +50,8 @@ The original Scottish Book included prizes associated with particular questions,
 The collection records the [P005 coprime-permutation switch theorem](theorems/P005-universal-hub-switch-connectivity.md), the [P010 minimum coprime-adjacency formula](theorems/P010-exact-coprime-adjacencies.md), and the [P033 three-prime-sum connectivity theorem](theorems/P033-universal-three-prime-sum-connectivity.md). P005 and P010 have complete Lean certificates; P033 has an effective mathematical proof with an exact finite certificate, but not a full Lean formalization. The [P030 matching conjecture](problems/number-theory/P030-double-prime-perfect-matchings.md) is disproved. The [P034 four-prime-sum 2-connectivity theorem](theorems/P034-universal-four-prime-sum-biconnectivity.md) establishes the optimal four-label bound for every odd order at least seven using a six-cycle argument, effective prime estimates and an exact finite certificate; the [sharp finite-offset theorem](theorems/P034-finite-offset-biconnectivity.md) classifies the components and establishes their 2-vertex-connectivity by an elementary parity argument. The [sharp edge-connectivity theorem](theorems/P034-sharp-edge-connectivity.md) extends this to arbitrary k-edge-connectivity at the threshold span(D)−k+1; the [corresponding higher vertex-connectivity conjecture](problems/graph-theory/P051-sharp-offset-vertex-connectivity.md) remains open as P051. Mathematical validity, formalization, historical priority and publication are recorded separately.
 
 The [P049 rank-limit theorem](theorems/P049-multiplicative-rank-limits.md) proves convergence and an effective characterization for randomly thinned coprimality matrices, extends to multiplicative gcd kernels, and establishes strict characteristic dependence for coprimality rank densities.
+
+The [P053 thin primitive basis theorem](theorems/P053-thin-primitive-additive-bases.md) constructs primitive asymptotic bases of order two with optimal square-root counting growth, extending any finite primitive set avoiding 1 and 2. The proof is deductive; historical priority remains unverified.
 
 ## Manuscript record
 
@@ -83,7 +85,7 @@ The [P001–P041 literature comparison](audits/literature-comparison-P001-P041.m
 
 ## Problem catalogue
 
-This is the **single numbered catalogue of all 52 entries**. The canonical catalogue is [data/problems.json](data/problems.json); its derived tables and [GitHub Pages browser](https://gsidoine.github.io/the-scottish-book/) are generated. [Searchable browser](https://gsidoine.github.io/the-scottish-book/).
+This is the **single numbered catalogue of all 53 entries**. The canonical catalogue is [data/problems.json](data/problems.json); its derived tables and [GitHub Pages browser](https://gsidoine.github.io/the-scottish-book/) are generated. [Searchable browser](https://gsidoine.github.io/the-scottish-book/).
 
 <!-- CATALOG:START -->
 | ID | Question | Area | Formulation | Novelty | Reward |
@@ -140,4 +142,5 @@ This is the **single numbered catalogue of all 52 entries**. The canonical catal
 | [P050](problems/graph-theory/P050-prime-hamming-cube-colorings.md) | Prime-Hamming cube colorings at dyadic dimensions | graph theory | candidate | high overlap risk: hypercube distance colorings; first-order asymptotics already follow from established coding theory | A Coffee (symbolic) — A proof or counterexample to the exact dyadic prime-Hamming cube coloring formula. |
 | [P051](problems/graph-theory/P051-sharp-offset-vertex-connectivity.md) | Sharp vertex connectivity of finite offset graphs | graph theory | candidate | unverified; related to Fine–Wilf periodicity with holes and vertex connectivity of structured graphs | A Research Prize (symbolic) — A proof of the sharp vertex-connectivity conjecture for all k≥3, or an explicit counterexample. |
 | [P052](problems/number-theory/P052-prime-sum-dynamics.md) | The critical exponent of prime-sum dynamics | number theory | candidate | unverified; related to greatest-prime-factor recurrences and prime-based Collatz variants | — |
+| [P053](problems/number-theory/P053-thin-primitive-additive-bases.md) | Thin primitive additive bases | number theory | proved internally | historical priority unverified; classical thin additive bases and divisibility properties of additive bases are related | — |
 <!-- CATALOG:END -->
