@@ -2,9 +2,9 @@
 
 <!-- DOSSIER-SUMMARY -->
 > **Research question:** When each integer of [n] is retained independently with probability p, does the F_2 rank of the induced coprimality matrix divided by n converge, for every fixed 0<p<1?  
-> **Formulation:** candidate. **Novelty:** unverified; full-matrix rank classical, random principal-submatrix limit needs a targeted specialist comparison.  
-> **Verified/known progress:** Known exact full rank equals the squarefree count; bounded-differences concentration and an expected-rank radical-occupancy upper bound are proved.  
-> **Finite evidence:** Exact binary Gaussian elimination for finite Bernoulli subsets with fixed seeds; simulations do not prove convergence.  
+> **Formulation:** proved internally. **Novelty:** historical priority unverified; classical divisibility factorization and primewise multiplicative matrix decomposition are related.  
+> **Verified/known progress:** Almost-sure rank-density limit for every retention probability, with an explicit finite polynomial approximation of error at most 6/(pi^2 K); extends to every multiplicative gcd kernel over any field. The characteristic-zero coprimality rank density strictly exceeds each positive-characteristic density for 0<p<1 (internal proof).  
+> **Finite evidence:** Complete analytical proof via a low-rank divisor truncation and smooth-part blocks; exact finite checks and rational block integral verifier; independent review pending.  
 > **Symbolic prize:** A Research Prize (symbolic) — A proved limit and explicit characterization of the rank density for every fixed retention probability.  
 > **Navigation:** [Full problem catalogue](../../README.md#problem-catalogue) · [Status and scope](../../README.md#status-and-scope) · [Literature and audits](../../README.md#literature-and-audits)
 <!-- /DOSSIER-SUMMARY -->
@@ -28,6 +28,28 @@ $$
 converge in probability to a deterministic function $\rho(p)$? If so, determine $\rho(p)$.
 
 The assertion of convergence is the question. No particular formula for $\rho(p)$ is assumed.
+
+## Resolution
+
+The [rank-limit theorem for multiplicative arithmetic matrices](../../theorems/P049-multiplicative-rank-limits.md) establishes convergence almost surely and in expectation for all $p\in[0,1]$ over every field, and more generally for matrices with entries $f(\gcd(a,b))$ for arbitrary field-valued multiplicative functions $f$.
+
+For the coprimality matrix, the limiting function $\rho_{\mathbb F}(p)$ satisfies
+
+$$
+|\rho_{\mathbb F}(p)-\rho_{K,\mathbb F}(p)|\le\frac6{\pi^2 K},
+$$
+
+where $\rho_{K,\mathbb F}$ is an explicitly specified finite polynomial in $p$, with rational coefficients multiplied by the density of squarefree $K$-rough integers. This gives an effective characterization to arbitrary accuracy; a simpler closed form is not claimed. The function is nondecreasing and $2$-Lipschitz, with endpoint values $0$ and $6/\pi^2$.
+
+In addition, for every prime $\ell$ and every $0<p<1$,
+
+$$
+\rho_{\mathbb Q}(p)>\rho_{\mathbb F_\ell}(p).
+$$
+
+The strict difference follows by counting blocks containing a retained complete coprimality submatrix of order $\ell+1$, whose determinant is $(-1)^\ell\ell$. The gap survives the uniform low-rank truncation error.
+
+The convergence and characterization question is thus resolved internally. The proofs have not undergone independent review, and historical priority is not certified. The original symbolic reward is retained as a historical assignment.
 
 ## Established identities
 
@@ -75,7 +97,7 @@ $$
 
 **Proof.** Matrix rows corresponding to integers with the same radical are identical (for every chosen column set). The rank is at most the number of distinct radicals represented in $S_n$. A radical $d$ is represented with probability $1-(1-p)^{m_n(d)}$. Sum the probabilities. $\square$
 
-These results establish a nontrivial arithmetic constraint and probabilistic concentration, but do not prove existence or determine the proposed limit.
+These preliminary identities and bounds do not alone establish convergence; the rank-limit theorem above resolves the question.
 
 ## Prior art
 
@@ -83,8 +105,10 @@ These results establish a nontrivial arithmetic constraint and probabilistic con
 2. T. Hilberdink, *The group of squarefree integers*, **Linear Algebra and its Applications** 457 (2014), 383–399, [doi:10.1016/j.laa.2014.05.037](https://doi.org/10.1016/j.laa.2014.05.037). Arithmetic matrix factorizations.
 3. A. Coja-Oghlan et al., *The rank of sparse random matrices*, **Random Structures & Algorithms** (2023), [doi:10.1002/rsa.21085](https://doi.org/10.1002/rsa.21085). Random rank limits in a different, sparsely generated matrix model.
 
-The rank of the full matrix is a known theorem, not an original discovery. The random principal-submatrix model has not been shown to be new or unresolved by the present literature comparison.
+The rank of the full matrix is a known theorem, not an original discovery. The random principal-submatrix model and the new rank-limit and characteristic-dependence theorems have not been certified as historically new. See the theorem note for further comparisons with Hilberdink's multiplicative tensor products and random sparse symmetric matrices.
 
 ## Verification
 
 [Deterministic finite-field rank sampler](../../experiments/P049_random_coprimality_rank.py).
+
+[Exact divisor truncation and rational block-integral verifier](../../experiments/P049_rank_limit.py).
