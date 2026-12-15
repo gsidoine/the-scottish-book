@@ -338,11 +338,114 @@ where both products range over primes. Take $K=\lceil p^{-1}(\log(1/p))^2\rceil$
 
 Since the expected number of retained indices is $pn$, the theorem shows that in the iterated limit (first $n\to\infty$, then $p\downarrow0$), the normalized rank per retained index tends to zero. The estimates do not determine its exact decay rate or the order of the differences between fields in this regime. The rank function is not concave on $[0,1]$: concavity and its endpoint values would imply $\rho_{\mathbb F}(p)\ge6p/\pi^2$, contrary to Theorem 4.
 
+### Refined dilute upper bound
+
+**Theorem 5.** Put $s=\log(1/p)$ and let $\delta$ be as in Theorem 4. Uniformly over fields, as $p\downarrow0$,
+
+$$
+\rho_{\mathbb F}(p)\ll
+\frac{p}{s^\delta(\log s)^{3/2-\delta}}.
+$$
+
+**Proof.** Set $T=s^\delta(\log s)^{3/2-\delta}$, $K=\lceil T/p\rceil$, $y=1/(pT)$ and $L=\lceil e^T\rceil$. All parameters are fixed when taking the limit in $n$. Use the truncated matrix $C_K$ of Theorem 4. We estimate separately its diagonal support and its off-diagonal support.
+
+Let $E_0$ contain the integers $i\le n/T$, the integers with no prime factor at most $L$, and the integers divisible by some prime power $r^k>\sqrt K$ with $r\le L$. By Mertens' product theorem and the union bound,
+
+$$
+\limsup_{n\to\infty}|E_0|/n
+\ll 1/T+L/\sqrt K\ll 1/T.
+$$
+
+For the prime-power bound, use only the smallest power of each prime $r\le L$ exceeding $\sqrt K$; for the last inequality use $T=o(s)$.
+
+Consider an integer $i\notin E_0$ whose truncated diagonal is nonzero in the field. Write $i=r^k m$, where $r$ is its least prime factor and $r^k$ is its exact $r$-part. Then $r\le L$, $r^k\le\sqrt K$, and $m$ has no prime factor at most $r$. Pair squarefree divisors of $i$ not divisible by $r$ with their multiples by $r$. If every pair cancels across the truncation, the diagonal is zero. Thus there is a squarefree divisor $d$ of $m$ with $d\le n/K<rd$. The divisor $h=m/d$ of $m$ satisfies
+
+$$
+\frac{Ki}{nr^k}\le h<\frac{Ki}{nr^{k-1}}.
+$$
+
+Partition the possible $i$ into intervals $(n/2^{j+1},n/2^j]$, with integers $j\ge0$ and $2^j<T$. For each fixed $r,k,j$, the integer $m$ is at most $X=n/(2^jr^k)$ and has a divisor in
+
+$$
+\left(\frac{K}{2^{j+1}r^k},\frac{K}{2^jr^{k-1}}\right].
+$$
+
+Cover this interval by $O(1+\log r)$ dyadic intervals $(z,2z]$. Each such lower endpoint satisfies $\sqrt K/(2T)\le z\le 2K$, so $\log z\asymp s$ and $\log\log z\asymp\log s$. For sufficiently large $n$ (with $p$ fixed), all satisfy $z\le\sqrt X$.
+
+We use Ford's rough-integer divisor-interval estimate [6, Theorem 1(ii) and Remark 1]. Write $\mathcal R_r$ for the integers with no prime factor at most $r$, and $\beta=\log\log r/\log\log z$. For $r\ge5$, the hypotheses hold for sufficiently small $p$: $4\le r\le z/8$ and
+
+$$
+0<\beta\le\delta+o(1)<1-1/\log 4.
+$$
+
+In particular $\beta$ is separated from the upper endpoint by an absolute positive constant. With $H(X,z,2z;\mathcal R_r)$ counting the integers in $\mathcal R_r$ at most $X$ with a divisor in $(z,2z]$, that estimate gives
+
+$$
+H(X,z,2z;\mathcal R_r)
+\ll
+\frac{X\log\log r}{(\log\log z)^{3/2}}
+(\log z)^{-\delta+\log(1-\beta)/\log2}.
+$$
+
+The inequality $\log(1-\beta)\le-\beta$ consequently gives
+
+$$
+H(X,z,2z;\mathcal R_r)
+\ll \frac{X}{s^\delta(\log s)^{3/2}}\,w(r),
+\qquad
+w(r)=\frac{\log\log r}{(\log r)^{1/\log2}}.
+$$
+
+For $r=2,3$, the same bound with $w(r)=1$ follows from the unrestricted estimate [5, Theorem 1(v)].
+
+Summing over the covering intervals and then over $j,k,r$, the number of nonzero diagonal positions outside $E_0$ is at most
+
+$$
+\frac{Cn}{s^\delta(\log s)^{3/2}}
+\sum_{r\ {\rm prime}}\frac{(1+\log r)w(r)}{r-1}.
+$$
+
+Here we used $\sum_{j\ge0}2^{-j}=2$ and $\sum_{k\ge1}r^{-k}=1/(r-1)$. The prime sum converges: on the range $e^h\le r<e^{h+1}$, the prime number theorem bounds its contribution by $O((\log h)/h^{1/\log2})$ for $h\ge2$, and $1/\log2>1$. The count is therefore $O(n/(s^\delta(\log s)^{3/2}))$ uniformly in the field.
+
+For the off-diagonal entries, additionally exclude the integers with a divisor in $(y,K]$. By Ford's full interval estimate [5, Theorem 1(v)], for $2y\le K\le y^2$ and $y\le\sqrt n$, their normalized count is
+
+$$
+\ll u^\delta(\log(2/u))^{-3/2},
+\qquad u=\frac{\log(K/y)}{\log y}.
+$$
+
+Our choice gives $u\asymp(\log s)/s$, hence the bound is $O(1/T)$. Let $E$ be the union of these excluded indices, $E_0$, and the diagonal support outside $E_0$. The preceding estimates show
+
+$$
+\limsup_{n\to\infty}|E|/n\ll 1/T.
+$$
+
+On the complement of $E$, the diagonal vanishes. Any nonzero off-diagonal entry requires a common divisor $d>n/K$ and quotients $a=i/d$, $b=i'/d$ with $a,b\le y$, since neither index has a divisor in $(y,K]$. As in Theorem 4, there are at most $2ny$ such ordered pairs. Sampling and restoring the excluded indices yields
+
+$$
+\frac{\mathbb E[\mathrm{rank}\,C(S_n)]}{n}
+\le \frac1K+2p|E|/n+2p^2y.
+$$
+
+Both $1/K$ and $p^2y$ are at most $p/T$. Taking the limit in $n$ completes the proof. $\square$
+
+Together with the lower bound of Theorem 4 this gives, for sufficiently small $p$,
+
+$$
+\frac{(e^{-\gamma}-o(1))p}{\log(1/p)}
+\le \rho_{\mathbb F}(p)
+\ll
+\frac{p}{(\log(1/p))^\delta
+(\log\log(1/p))^{3/2-\delta}}.
+$$
+
+The exponent in the upper bound is obtained using divisor-support estimates and does not establish the sharp order of the rank density.
+
 ## 6. Prior work and scope
 
 The divisibility factorization is classical; see Smith's determinant work and the arithmetic-matrix literature. Hilberdink's primewise tensor product theory gives a related decomposition of infinite multiplicative matrices [1]. The truncation here controls normalized rank on Bernoulli principal subsets, not the spectrum of an infinite tensor product. The characteristic dependence contrasts with the field-independent limit in the sparse symmetric Erdős–Rényi model studied by van der Hofstad, Müller and Zhu [2]. These comparisons do not certify historical priority for the present results.
 
-Theorems 1–4 are internal analytical proofs, without independent peer review or formal certification. The effective approximation answers P049's convergence and characterization question; a simpler closed formula for the full rank function and interior regularity are not asserted. The endpoint expansion uses the classical complementary-nullity identity and identifies its arithmetic first-order coefficient. The dilute bound combines the same rank truncation with the established divisor-interval estimate of Ford; the constant in that estimate is not a proved sharp exponent for the rank function.
+Theorems 1–5 are internal analytical proofs, without independent peer review or formal certification. The effective approximation answers P049's convergence and characterization question; a simpler closed formula for the full rank function and interior regularity are not asserted. The endpoint expansion uses the classical complementary-nullity identity and identifies its arithmetic first-order coefficient. The dilute bound combines the same rank truncation with the established divisor-interval estimate of Ford; the constant in that estimate is not a proved sharp exponent for the rank function.
 
 ## References
 
@@ -351,3 +454,4 @@ Theorems 1–4 are internal analytical proofs, without independent peer review o
 3. G. Strang and T. Nguyen, [The interplay of ranks of submatrices](https://doi.org/10.1137/S0036144503434381), *SIAM Review* **46** (2004), 637–646.
 4. NIST Digital Library of Mathematical Functions, [§25.10, Zeros of the Riemann zeta function](https://dlmf.nist.gov/25.10).
 5. K. Ford, [The distribution of integers with a divisor in a given interval](https://annals.math.princeton.edu/2008/168-2/p01), *Ann. of Math.* (2) **168** (2008), 367–433.
+6. K. Ford, [Rough integers with a divisor in a given interval](https://doi.org/10.1017/S1446788719000442), *J. Aust. Math. Soc.* **111** (2021), 17–36.

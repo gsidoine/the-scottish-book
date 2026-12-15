@@ -67,7 +67,7 @@ $$
 \lim_{p\downarrow0}\frac{\rho_{\mathbb F}(p)}p=0
 $$
 
-uniformly over fields. More precisely the theorem note gives an upper bound of order $p(\log(1/p))^{-\delta/2}(\log\log(1/p))^{-3/4}$, where $\delta$ is the Erdos–Tenenbaum–Ford divisor-interval constant, and a lower bound asymptotically at least $(e^{-\gamma}+o(1))p/\log(1/p)$. The sharp order is open.
+uniformly over fields. More precisely the theorem note gives an upper bound of order $p(\log(1/p))^{-\delta}(\log\log(1/p))^{\delta-3/2}$, where $\delta$ is the Erdos–Tenenbaum–Ford divisor-interval constant, and a lower bound asymptotically at least $(e^{-\gamma}+o(1))p/\log(1/p)$. The sharp order is open.
 
 The convergence and characterization question is thus resolved internally. The proofs have not undergone independent review, and historical priority is not certified. The original symbolic reward is retained as a historical assignment.
 
