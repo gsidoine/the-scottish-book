@@ -1710,7 +1710,13 @@
           "url": "https://arxiv.org/abs/1711.10876"
         }
       ],
-      "rewards": []
+      "rewards": [
+        {
+          "kind": "research-prize",
+          "condition": "A proof of the uniform linear gap above the minimum collinear-triple count, or a sequence of nonextremal permutations with sublinear excess.",
+          "status": "symbolic"
+        }
+      ]
     },
     {
       "id": "P055",
@@ -1736,7 +1742,13 @@
           "url": "https://bnaskrecki.faculty.wmi.amu.edu.pl/rigidity/kb/problem-dense-host-rigidity-hitting-time.html"
         }
       ],
-      "rewards": []
+      "rewards": [
+        {
+          "kind": "research-prize",
+          "condition": "A proof of the uniform rigidity hitting-time conjecture in every fixed dimension d≥2, or a host-graph sequence disproving it for some fixed d and positive degree margin.",
+          "status": "symbolic"
+        }
+      ]
     }
   ],
   "catalogue_policy": "Open to community contributions; proposed additions and status changes require source review"
