@@ -49,6 +49,18 @@ $$
 
 The strict difference follows by counting blocks containing a retained complete coprimality submatrix of order $\ell+1$, whose determinant is $(-1)^\ell\ell$. The gap survives the uniform low-rank truncation error.
 
+
+The same theorem note gives the exact left derivative at full retention in terms of the Mertens function $M(t)=\sum_{j\le t}\mu(j)$. For $q\downarrow0$,
+
+$$
+\rho_{\mathbb F}(1-q)=\frac6{\pi^2}-q
+\sum_{t\ge1}\frac{c_t}{t(t+1)}
+(1+\mathbf1_{\{M(t)=0\ {\rm in}\ \mathbb F\}})
++O\left(q^2(1+\log(1/q))^2\right),
+$$
+
+where $c_t$ is the density of squarefree integers having no prime divisor at most $t$. The coefficients imply strict first-order characteristic dependence and, with an [exact integer certificate](../../experiments/P049_endpoint_bounds.py), nonmonotonicity in the prime characteristic: $\rho_{\mathbb F_{19}}(p)>\rho_{\mathbb F_{23}}(p)>\rho_{\mathbb F_{17}}(p)$ for $p<1$ sufficiently close to one.
+
 The convergence and characterization question is thus resolved internally. The proofs have not undergone independent review, and historical priority is not certified. The original symbolic reward is retained as a historical assignment.
 
 ## Established identities
