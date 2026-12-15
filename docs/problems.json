@@ -1655,6 +1655,32 @@
         }
       ],
       "rewards": []
+    },
+    {
+      "id": "P053",
+      "title": "Thin primitive additive bases",
+      "area": "number theory",
+      "file": "problems/number-theory/P053-thin-primitive-additive-bases.md",
+      "question": "Does there exist a divisibility antichain A of positive integers with A(x)=O(sqrt(x)) such that every sufficiently large integer is a sum of two elements of A?",
+      "status": "proved internally",
+      "novelty": "historical priority unverified; classical thin additive bases and divisibility properties of additive bases are related",
+      "result": "Every finite primitive set avoiding 1 and 2 extends to a primitive asymptotic basis of order two at the optimal counting scale A(x)=Theta(sqrt(x)), with arbitrarily small added reciprocal mass; deleting finitely many elements preserves eventual coverage",
+      "verification": "Deductive construction via pairwise nonrepeating prime markers, Chinese remaindering and balanced local additive grids; no finite computation required; independent review pending",
+      "sources": [
+        {
+          "name": "Nathanson (2012), Thin bases in additive number theory",
+          "url": "https://doi.org/10.1016/j.disc.2012.03.026"
+        },
+        {
+          "name": "Nathanson (1986), Divisibility properties of additive bases",
+          "url": "https://www.theoryofnumbers.com/melnathanson/pdfs/nath1986-52.pdf"
+        },
+        {
+          "name": "NIST DLMF, Section 27.2: prime number theorem",
+          "url": "https://dlmf.nist.gov/27.2"
+        }
+      ],
+      "rewards": []
     }
   ],
   "catalogue_policy": "Open to community contributions; proposed additions and status changes require source review"
