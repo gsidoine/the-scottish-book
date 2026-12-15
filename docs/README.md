@@ -1,7 +1,7 @@
 # The Scottish Book — numbered catalogue
 
 <!-- SUMMARY:DOCS-COUNT:START -->
-The [online book](https://gsidoine.github.io/the-scottish-book/) contains **53 current research entries**, P001–P053. All entries appear in a single catalogue, ordered by identifier; filtering is by mathematical subject, formulation status and optional symbolic prize.
+The [online book](https://gsidoine.github.io/the-scottish-book/) contains **55 current research entries**, P001–P055. All entries appear in a single catalogue, ordered by identifier; filtering is by mathematical subject, formulation status and optional symbolic prize.
 <!-- SUMMARY:DOCS-COUNT:END -->
 
 Canonical problem records are in [data/problems.json](../data/problems.json), with the modern four-designation vocabulary in [data/rewards.json](../data/rewards.json) and the original symbolic designations retained in [data/rewards-historical.json](../data/rewards-historical.json). Derived copies are generated in this directory. The previous editorial partition in [data/curation.json](../data/curation.json) is retained as an **archival record**, not a current public classification or a statement of relative difficulty.
