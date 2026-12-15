@@ -186,7 +186,7 @@ Indeed, the inverse of the divisor-incidence matrix on the divisor-closed set $D
 Complementary nullity [3] gives
 
 $$
-N-\operatorname{rank}C[R]=2|T|-\operatorname{rank}B[T].
+N-\mathrm{rank}C[R]=2|T|-\mathrm{rank}B[T].
 $$
 
 For completeness, the map $x\mapsto Cx$ sends the kernel of $C[R]$, extended by zeros on $T$, bijectively to the kernel of $B[T]$, extended by zeros on $R$. The equality of their dimensions gives the displayed identity.
@@ -194,7 +194,7 @@ For completeness, the map $x\mapsto Cx$ sends the kernel of $C[R]$, extended by 
 We compare $B[T]$ with its diagonal. Fix an integer $K\ge2$. Removing the indices $d<n/K$ from $T$ changes the difference between the rank and the diagonal rank by at most three times their number. Its expected absolute contribution is at most $3qn/K$. For the remaining indices, the number of pairs of distinct indices with a potentially nonzero off-diagonal entry is $O(n(1+\log K)^2)$. In fact, $B_{d,e}\ne0$ requires $[d,e]\le n$, where $[d,e]$ denotes the least common multiple. Write $d=ga,e=gb$ with $(a,b)=1$. Then $a,b\le K$ and $g\le n/(ab)$. Summing over $a,b\le K$ proves the bound. Each such pair belongs to $T$ with probability at most $q^2$, and its two symmetric off-diagonal entries contribute rank at most two. Thus
 
 $$
-\left|\mathbb E\operatorname{rank} B[T]
+\left|\mathbb E\mathrm{rank} B[T]
 -\sum_{d\in D_n}q^{m_n(d)}\mathbf1_{\{B_{d,d}\ne0\}}\right|
 \ll n\left(q/K+q^2(1+\log K)^2\right).
 $$
@@ -229,10 +229,10 @@ The sum is positive because $|M(t)|$ is unbounded and successive values differ b
 
 **Corollary 2.** The coprimality rank limit is not monotone in the prime characteristic. In particular, for all $p<1$ sufficiently close to one,
 
-$
+$$
 \rho_{\mathbb F_{19}}(p)>\rho_{\mathbb F_{23}}(p)>
 \rho_{\mathbb F_{17}}(p).
-$
+$$
 
 **Proof.** The exact integer certificate [P049 endpoint bounds](../experiments/P049_endpoint_bounds.py) bounds $A_{\mathbb F}/(6/\pi^2)$ by summing the first $10^5$ terms with directed integer rounding at scale $10^{20}$. The remaining tail is at most $2(c_{10^5}/(6/\pi^2))/(10^5+1)$. The certified intervals, with endpoints divided by $10^{20}$, are
 
