@@ -107,6 +107,78 @@ def reward_text(problem, menu):
         descriptions.append(f"{label} ({status}) — {condition.strip()}")
     return "; ".join(descriptions) if descriptions else "—"
 
+
+STATUS_ROWS = (
+    ("candidate", "Candidate", "Precisely defined open question with a substantive unresolved mathematical target; novelty is not certified"),
+    ("reframe", "Reframe", "A predecessor or insufficiently independent target requires a stronger mathematical formulation"),
+    ("needs specification", "Needs specification", "A sharper quantified problem or nontrivial asymptotic target is required"),
+    ("proved internally", "Proved internally", "An internal proof is recorded; independent review, historical priority and publication are separate matters"),
+    ("known result", "Known result", "The statement is resolved by established mathematics; retained to preserve its permanent identifier"),
+    ("disproved", "Disproved", "A counterexample or negative theorem is recorded"),
+)
+
+
+def summary_block(text, name, body, indent=""):
+    """Replace a live summary, leaving historical material untouched."""
+    start = f"<!-- SUMMARY:{name}:START -->"
+    end = f"<!-- SUMMARY:{name}:END -->"
+    return replace_marked(text, start, end,
+                          start + "\n" + body + "\n" + indent + end)
+
+
+def render_readme_summary(text, records):
+    n = len(records)
+    last = records[-1]["id"]
+    if any(r["status"] not in {row[0] for row in STATUS_ROWS}
+           for r in records):
+        raise ValueError("Unknown formulation status")
+    lines = ["| Status | Entries | Meaning |", "|---|---:|---|"]
+    for key, label, meaning in STATUS_ROWS:
+        ids = [r["id"] for r in records if r["status"] == key]
+        count = str(len(ids))
+        if key != "candidate" and ids:
+            count += " (" + ", ".join(ids) + ")"
+        lines.append(f"| {label} | {count} | {meaning} |")
+    text = summary_block(
+        text, "ENTRY-COUNT",
+        f"This collection currently contains **{n} numbered research entries (P001–{last})**. "
+        "New proposals do not receive a permanent identifier until reviewed.")
+    text = summary_block(text, "STATUS-TABLE", "\n".join(lines))
+    return summary_block(
+        text, "CATALOGUE-COUNT",
+        f"This is the **single numbered catalogue of all {n} entries**. "
+        "The canonical catalogue is [data/problems.json](data/problems.json); "
+        "its derived tables and [GitHub Pages browser](https://gsidoine.github.io/the-scottish-book/) "
+        "are generated. [Searchable browser](https://gsidoine.github.io/the-scottish-book/).")
+
+
+def public_summary_views(records):
+    n = len(records)
+    last = records[-1]["id"]
+    entries = (
+        ("docs/README.md", "DOCS-COUNT",
+         "The [online book](https://gsidoine.github.io/the-scottish-book/) "
+         f"contains **{n} current research entries**, P001–{last}. "
+         "All entries appear in a single catalogue, ordered by identifier; filtering is by "
+         "mathematical subject, formulation status and optional symbolic prize.", ""),
+        ("audits/README.md", "AUDIT-COUNT",
+         "The [current catalogue](../README.md#problem-catalogue) and individual dossiers "
+         f"give the status of all {n} numbered entries. The [archived editorial allocation]"
+         "(../data/curation.json) records a historical partition of P001–P046, "
+         "not the present public classification.", ""),
+        ("literature-audits/README.md", "LITERATURE-COUNT",
+         f"The [current catalogue](../README.md#problem-catalogue) contains {n} numbered entries. "
+         "The dated reports refer to the subsets examined at the time of their preparation. "
+         "The individual dossiers contain subsequent results and amendments.", ""),
+        ("docs/index.html", "WEBSITE-RANGE",
+         f'      <div class="eyebrow">Mathematical problems · P001–{last}</div>', "      "),
+    )
+    for relative, name, body, indent in entries:
+        path = ROOT / relative
+        yield path, summary_block(path.read_text(encoding="utf-8"),
+                                  name, body, indent)
+
+
 def generate():
     obj = json.loads(DATA.read_text(encoding="utf-8"))
     records = obj["problems"]
@@ -139,6 +211,7 @@ def generate():
     old = README.read_text(encoding="utf-8")
     readme = replace_marked(old, START, END,
                             START + "\n" + "\n".join(lines) + "\n" + END)
+    readme = render_readme_summary(readme, records)
     browser = json.dumps(obj, ensure_ascii=False, indent=2) + "\n"
     historical = json.dumps(old_allocation, ensure_ascii=False, indent=2) + "\n"
     return readme, browser, historical
@@ -166,6 +239,7 @@ if __name__ == "__main__":
     views = [(README, readme), (BROWSER_DATA, browser),
              (BROWSER_CURATION, historical),
              (BROWSER_REWARDS, menu_view)] + list(dossier_views())
+    views += list(public_summary_views(json.loads(browser)["problems"]))
     if args.check:
         stale = [str(p.relative_to(ROOT)) for p, expected in views
                  if p.read_text(encoding="utf-8") != expected]

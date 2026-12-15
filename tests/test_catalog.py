@@ -10,7 +10,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from generate_catalog import generate, dossier_views, README, BROWSER_DATA, BROWSER_CURATION  # noqa: E402
+from generate_catalog import (generate, dossier_views, README, BROWSER_DATA,  # noqa: E402
+                              BROWSER_CURATION, public_summary_views, render_readme_summary)
 
 
 class CatalogueTests(unittest.TestCase):
@@ -52,6 +53,35 @@ class CatalogueTests(unittest.TestCase):
         self.assertEqual(README.read_text(encoding="utf-8"), readme)
         self.assertEqual(BROWSER_DATA.read_text(encoding="utf-8"), browser)
         self.assertEqual(BROWSER_CURATION.read_text(encoding="utf-8"), curation)
+
+    def test_public_summary_views_current(self):
+        for path, generated in public_summary_views(self.problems):
+            with self.subTest(path=str(path)):
+                self.assertEqual(path.read_text(encoding="utf-8"), generated)
+
+    def test_public_summaries_follow_new_entry_and_status_change(self):
+        records = [dict(p) for p in self.problems]
+        n = len(records) + 1
+        last = f"P{n:03d}"
+        candidate = next(p for p in records if p["status"] == "candidate")
+        candidate["status"] = "proved internally"
+        records.append({"id": last, "status": "proved internally"})
+        proved = sum(p["status"] == "proved internally" for p in records)
+        readme = render_readme_summary(README.read_text(encoding="utf-8"), records)
+        self.assertIn(f"**{n} numbered research entries (P001–{last})**", readme)
+        self.assertIn(f"all {n} entries**", readme)
+        self.assertIn(f"| Proved internally | {proved} (", readme)
+        proof_row = next(line for line in readme.splitlines()
+                         if line.startswith("| Proved internally |"))
+        self.assertIn(candidate["id"], proof_row)
+        self.assertIn(last, proof_row)
+        views = {path.relative_to(ROOT).as_posix(): content
+                 for path, content in public_summary_views(records)}
+        self.assertIn(f"**{n} current research entries**", views["docs/README.md"])
+        self.assertIn(f"P001–{last}", views["docs/index.html"])
+        for relative in ("audits/README.md", "literature-audits/README.md"):
+            self.assertIn(f"{n} numbered entries", views[relative])
+        self.assertIn("P001–P046", views["audits/README.md"])
 
     def test_every_dossier_summary_matches_canonical_data(self):
         views = list(dossier_views())

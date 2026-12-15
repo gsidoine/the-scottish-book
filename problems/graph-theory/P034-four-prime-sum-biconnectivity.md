@@ -196,3 +196,7 @@ possible route to the general conjecture.
 Both the original P034 problem and the critical-span structural conjecture are resolved internally. The latter extends to arbitrary finite offset sets with at least two offsets of each sign; every residue component is 2-vertex-connected at the sharp threshold.
 
 Historical novelty of the universal prime-sum theorem and the structural results requires specialist comparison with prime-sum Hamiltonicity and bounded-label graph constructions. Neither the universal prime-sum theorem nor the structural offset theorems have been formalized in Lean. Historical priority and publication remain separate matters.
+
+## Manuscript
+
+[Sharp edge connectivity of finite bipartite offset graphs](../../manuscripts/P034/README.md) was submitted to the *Journal of Graph Theory*. Submission does not imply acceptance or publication. The higher vertex-connectivity conjecture P051 remains open.

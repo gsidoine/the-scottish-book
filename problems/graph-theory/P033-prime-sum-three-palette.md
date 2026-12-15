@@ -132,3 +132,7 @@ This connectivity theorem is **not** the three-color problem: it allows all prim
 - [P009 two-prime sum-palette pairings](../number-theory/P009-two-prime-palette-pairings.md): a **perfect matching** uses one or two sum colors, while this problem requires the **union** of a few prime-color matchings to be connected. These are different combinatorial questions.
 
 Historical priority of the new all-order connected-palette theorem remains unverified. Compare particularly the Hamiltonian-prime-set constructions in Chen–Fu–Guo (2021), prime-sum graph Hamiltonicity in She (2026), and related affine-reflection arguments; unrestricted Hamiltonicity does not impose a three-color constraint.
+
+## Manuscript
+
+[Three prime sums suffice to connect every initial interval](../../manuscripts/P033/README.md) was submitted to *Mathematika*. Submission does not imply acceptance or publication.

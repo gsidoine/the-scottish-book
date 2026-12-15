@@ -155,3 +155,18 @@ jobs:
         run: python experiments/P041_random_divisibility_order.py
       - name: Verify P040 coprime local matching resilience exact small cases
         run: python experiments/P040_coprime_matching_resilience.py --max-n 10
+
+  website:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install browser test dependencies
+        run: |
+          python -m pip install -r scripts/requirements-website.txt
+          python -m playwright install --with-deps chromium
+      - name: Check website rendering, catalogue and filters
+        run: python scripts/check_website.py

@@ -44,7 +44,7 @@ All displayed prize designations are symbolic unless an independently documented
 
 The canonical numbered catalogue is [data/problems.json](data/problems.json). The controlled [reward vocabulary](data/rewards.json) defines four modern designations and explicit states, with the historical vocabulary preserved in [the archive](data/rewards-historical.json); each problem's `rewards` array contains only editorially approved prizes with specific conditions and documented states. The earlier editorial allocation in [data/curation.json](data/curation.json) is an archival record and is not displayed as a public ranking. The pilot per-problem metadata contains additional provenance and formalization information; canonical IDs, mathematical statuses and public prizes are edited in the catalogue.
 
-Regenerate derived views and run checks:
+Regenerate derived views (including public counts, status table, website range and dossier summaries) and run checks. Do not manually edit the marked generated blocks. Dated historical audits remain unchanged:
 
 ```bash
 python scripts/generate_catalog.py
@@ -53,3 +53,13 @@ python -m unittest discover -s tests -v
 ```
 
 The [problem template](PROBLEM_TEMPLATE.md) describes the compact entry-page format. The submitted [P010 PDF](manuscripts/P010/coprime_adjacencies.pdf) and its original disclosure remain unchanged.
+
+For a local browser smoke test, install the optional browser-test dependency and Chromium, then run:
+
+```sh
+python -m pip install -r scripts/requirements-website.txt
+python -m playwright install chromium
+python scripts/check_website.py
+```
+
+The browser check is also run in GitHub Actions. It serves the website locally and does not require access to external sites.
