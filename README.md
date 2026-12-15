@@ -20,7 +20,9 @@ The collection also retains a historical encouragement to problem formulation:
 
 > “The purpose of life is to prove and to conjecture.” — Paul Erdős ([MacTutor, University of St Andrews](https://mathshistory.st-andrews.ac.uk/Biographies/Erdos/quotations/))
 
+<!-- SUMMARY:ENTRY-COUNT:START -->
 This collection currently contains **53 numbered research entries (P001–P053)**. New proposals do not receive a permanent identifier until reviewed.
+<!-- SUMMARY:ENTRY-COUNT:END -->
 
 ## Catalogue
 
@@ -30,14 +32,16 @@ The catalogue contains all numbered entries in a single sequence. Mathematical f
 
 ## Status and scope
 
+<!-- SUMMARY:STATUS-TABLE:START -->
 | Status | Entries | Meaning |
 |---|---:|---|
 | Candidate | 35 | Precisely defined open question with a substantive unresolved mathematical target; novelty is not certified |
 | Reframe | 8 (P007, P009, P012, P013, P025, P029, P032, P037) | A predecessor or insufficiently independent target requires a stronger mathematical formulation |
 | Needs specification | 2 (P008, P022) | A sharper quantified problem or nontrivial asymptotic target is required |
-| Proved internally | 6 (P005, P010, P033, P034, P049, P053) | P005 and P010 have complete Lean certificates; P033 and the original P034 prime-sum theorem have effective all-order proofs with exact finite computer-assisted certificates; P034 also includes a computation-free sharp edge-connectivity theorem; P049 has an analytical rank-limit theorem; P053 establishes the optimal growth exponent for primitive asymptotic additive bases of order two. Historical priority and publication remain separate matters |
+| Proved internally | 6 (P005, P010, P033, P034, P049, P053) | An internal proof is recorded; independent review, historical priority and publication are separate matters |
 | Known result | 1 (P048) | The statement is resolved by established mathematics; retained to preserve its permanent identifier |
-| Disproved | 1 (P030) | Congruence matching bound and explicit Hall counterexample; historical priority unverified |
+| Disproved | 1 (P030) | A counterexample or negative theorem is recorded |
+<!-- SUMMARY:STATUS-TABLE:END -->
 
 Computational verification establishes only the stated finite cases. An internal proof is not a claim of verified historical novelty. The full collection is open to mathematical corrections and independent assessments.
 
@@ -56,6 +60,10 @@ The [P053 thin primitive basis theorem](theorems/P053-thin-primitive-additive-ba
 ## Manuscript record
 
 **[P010 — Minimum coprime adjacencies](problems/graph-theory/P010-minimum-coprime-adjacencies.md)** has a [complete Lean-verified exact theorem](formal/P010/README.md), checked without nonfoundational axioms. The [submitted manuscript](manuscripts/P010/coprime_adjacencies.pdf) was submitted to the journal _Integers_; submission does not imply acceptance or publication. The archived PDF, the accompanying manuscript record, and its factual AI-use statement are preserved. The journal's [current AI-use policy](https://math.colgate.edu/~integers/submit.html) **excludes AI-produced mathematics, code, bibliography, or other substantive content** (except basic spelling and grammar tools); substantive AI involvement in the P010 project is documented. Editorial eligibility has **not** been established by the acknowledgement of submission. See the [corrected submission-policy note](manuscripts/P010-2026-10-29-submission-snapshot-and-policy-audit.md).
+
+**[P033 — Three prime sums suffice to connect every initial interval](manuscripts/P033/README.md).** Submitted to _Mathematika_. The [theorem](theorems/P033-universal-three-prime-sum-connectivity.md) and [finite certificate](experiments/P033-certificate-v1) are available separately.
+
+**[P034 — Sharp edge connectivity of finite bipartite offset graphs](manuscripts/P034/README.md).** Submitted to the _Journal of Graph Theory_. The [deductive proof](theorems/P034-sharp-edge-connectivity.md) is available separately. These submissions have not been reported as accepted or published.
 
 ## Problem folders
 
@@ -85,7 +93,9 @@ The [P001–P041 literature comparison](audits/literature-comparison-P001-P041.m
 
 ## Problem catalogue
 
+<!-- SUMMARY:CATALOGUE-COUNT:START -->
 This is the **single numbered catalogue of all 53 entries**. The canonical catalogue is [data/problems.json](data/problems.json); its derived tables and [GitHub Pages browser](https://gsidoine.github.io/the-scottish-book/) are generated. [Searchable browser](https://gsidoine.github.io/the-scottish-book/).
+<!-- SUMMARY:CATALOGUE-COUNT:END -->
 
 <!-- CATALOG:START -->
 | ID | Question | Area | Formulation | Novelty | Reward |
