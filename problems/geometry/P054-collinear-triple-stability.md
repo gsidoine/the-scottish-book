@@ -5,7 +5,7 @@
 > **Formulation:** candidate. **Novelty:** stability refinement of the Cooper–Hyatt extremal classification; historical priority unverified; related odd-secant and finite-plane Kakeya stability results require comparison.  
 > **Verified/known progress:** Minimum (q-1)/2 and extremizers known; elementary secant bound yields a linear gap for permutations at sublinear Hamming distance from an extremizer; a transposition gives second minimum at most q+O(1).  
 > **Finite evidence:** Deductive local conic estimate and transposition construction; global gap unresolved; no computational evidence claimed.  
-> **Symbolic prize:** —  
+> **Symbolic prize:** A Research Prize (symbolic) — A proof of the uniform linear gap above the minimum collinear-triple count, or a sequence of nonextremal permutations with sublinear excess.  
 > **Navigation:** [Full problem catalogue](../../README.md#problem-catalogue) · [Status and scope](../../README.md#status-and-scope) · [Literature and audits](../../README.md#literature-and-audits)
 <!-- /DOSSIER-SUMMARY -->
 
